@@ -94,7 +94,7 @@ export async function restorePhoto({
         "Replicate prediction failed",
       );
       throw new RestorationError(
-        `Restoration failed: ${status.error || status.status}`,
+        `Restoration failed: ${typeof status.error === "string" && status.error ? status.error : status.status}`,
         status.status,
       );
     }
