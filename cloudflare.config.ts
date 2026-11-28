@@ -3,13 +3,15 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 export default defineConfig({
   worker: defineWorker({
     name: "magic-memory",
-    entrypoint: "vinext/server/fetch-handler",
+    entrypoint: "./worker/index.ts",
     compatibilityDate: "2026-11-07",
     compatibilityFlags: ["nodejs_compat"],
-    observability: { enabled: true },
+    observability: {
+      enabled: true,
+      // https://developers.cloudflare.com/workers/observability/exporting-opentelemetry-data/ (logs also go to Better Stack, source "Magic Memory (Cloudflare Worker)")
+      logs: { enabled: true, destinations: ["betterstack-magic-memory"] },
+    },
     domains: ["magic-memory.dev"],
-    // magic-memory.dev is the only public address. workers.dev would skip the
-    // zone's rules and serve a duplicate site where Clerk sign-in fails.
     workersDev: false,
     assets: {
       htmlHandling: "none",
@@ -19,12 +21,8 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
-      // Only declared names reach the Worker's process.env. Values come from
-      // .env.<mode>.local locally and from Worker secrets once deployed.
       CLERK_SECRET_KEY: bindings.secret(),
       CLERK_WEBHOOK_SECRET: bindings.secret(),
-      // Not really secret. To make it bindings.text("info"), first delete the
-      // remote LOG_LEVEL secret, or cf deploy aborts on the name clash.
       LOG_LEVEL: bindings.secret(),
       REPLICATE_API_TOKEN: bindings.secret(),
       RESEND_API_KEY: bindings.secret(),

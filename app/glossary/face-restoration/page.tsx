@@ -29,7 +29,7 @@ const faqs: FAQItem[] = [
   {
     question: "What is face restoration?",
     answer:
-      "Face restoration is a subset of photo restoration that focuses specifically on recovering facial detail in degraded photographs. AI face restoration uses neural networks trained on millions of high-quality face images to reconstruct sharp features from blurry, low-resolution, or damaged inputs. The most common models are GFPGAN and CodeFormer.",
+      "Face restoration is a subset of photo restoration that focuses specifically on recovering facial detail in degraded photographs. AI face restoration uses neural networks trained on large sets of high-quality face photos (GFPGAN and CodeFormer both use FFHQ, 70,000 images) to reconstruct sharp features from blurry, low-resolution, or damaged inputs. The most common models are GFPGAN and CodeFormer.",
   },
   {
     question: "How is face restoration different from photo enhancement?",
@@ -135,7 +135,7 @@ export default function GlossaryFaceRestorationPage() {
             <div className="rounded-2xl border border-paper/15 bg-paper/[0.04] p-6 mb-12">
               <h2 className="font-serif text-2xl text-paper mb-3">Try Face Restoration</h2>
               <p className="text-paper/70 mb-4">
-                Magic Memory uses GFPGAN to restore faces in any photo. Upload a portrait, get a restored version in under 15 seconds. One-time credits that never expire, no subscription.
+                Magic Memory uses GFPGAN to restore faces in any photo. Upload a portrait, get a restored version in under a minute. One-time credits that never expire, no subscription.
               </p>
               <Button asChild>
                 <Link href="/restore">

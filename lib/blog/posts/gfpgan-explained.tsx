@@ -25,7 +25,7 @@ export function GFPGANExplainedContent() {
 
       <h3>1. The Facial Prior (the &quot;knowledge bank&quot;)</h3>
       <p>
-        Before GFPGAN was trained for restoration, a separate model called StyleGAN2 was trained on millions of high-resolution face photos. StyleGAN2 learned to generate realistic faces — it developed a rich internal representation of what faces look like: how eyes are shaped, how hair falls, the texture of skin, the geometry of facial structure.
+        Before GFPGAN was trained for restoration, a separate model called StyleGAN2 was trained on FFHQ, a dataset of 70,000 high-quality face photos. StyleGAN2 learned to generate realistic faces — it developed a rich internal representation of what faces look like: how eyes are shaped, how hair falls, the texture of skin, the geometry of facial structure.
       </p>
       <p>
         GFPGAN uses this knowledge (the &quot;generative facial prior&quot;) when restoring your photo. Rather than trying to guess what is in a blurry area of your photo, it consults its learned model of faces to reconstruct plausible, realistic detail.
@@ -44,7 +44,7 @@ export function GFPGANExplainedContent() {
         <li><strong>Face restoration:</strong> Recovering sharp, detailed faces from blurry or low-resolution inputs — its primary strength</li>
         <li><strong>Film grain removal:</strong> Distinguishing grain from actual facial detail and removing the former</li>
         <li><strong>Old photo degradation:</strong> Handling the specific types of blur and noise common in vintage and old photos</li>
-        <li><strong>Speed:</strong> Processes a photo in 5–15 seconds — suitable for consumer applications</li>
+        <li><strong>Speed:</strong> Processes a photo in seconds on a cloud GPU — suitable for consumer applications</li>
         <li><strong>Blind restoration:</strong> Works without knowing the specific type of degradation — it handles multiple degradation types simultaneously</li>
       </ul>
 
@@ -67,9 +67,33 @@ export function GFPGANExplainedContent() {
         <li>Your photo is sent securely to the processing server</li>
         <li>GFPGAN detects faces in the image and applies facial restoration to detected face regions</li>
         <li>The restored face regions are composited back into the full image</li>
-        <li>The output is returned to you in 5–15 seconds</li>
+        <li>The output is returned to you, usually in under a minute</li>
         <li>Your original photo is not retained after processing</li>
       </ol>
+
+      <h2>How to Use GFPGAN</h2>
+      <p>
+        There are three ways to run GFPGAN on your own photos:
+      </p>
+      <ul>
+        <li><strong>Run it yourself.</strong> Clone the <a href="https://github.com/TencentARC/GFPGAN" rel="noopener noreferrer" target="_blank">TencentARC/GFPGAN</a> repository. The README asks for Python 3.7 or newer and PyTorch 1.7 or newer; an NVIDIA GPU with CUDA is optional. A typical command is <code>python inference_gfpgan.py -i inputs/whole_imgs -o results -v 1.3 -s 2</code>, where <code>-v</code> picks the model version and <code>-s</code> the upscaling factor.</li>
+        <li><strong>Call a hosted model.</strong> The README links online demos on Replicate and Hugging Face, so you can try it in a browser or through an API without installing anything.</li>
+        <li><strong>Use an app built on it.</strong> Magic Memory runs GFPGAN for you: upload a photo, get the restored version back, no setup.</li>
+      </ul>
+
+      <h2>GFPGAN Versions: 1.2, 1.3 and 1.4</h2>
+      <p>
+        The repository ships several model versions. According to its README:
+      </p>
+      <ul>
+        <li><strong>V1</strong> is the model from the paper, with colorization.</li>
+        <li><strong>V1.2</strong> has no colorization and needs no CUDA extensions.</li>
+        <li><strong>V1.3</strong> builds on V1.2 with more natural results, and handles very low-quality and high-quality inputs better. The README notes it is not always better than V1.2.</li>
+        <li><strong>V1.4</strong> produces slightly more detail and better identity than V1.3.</li>
+      </ul>
+      <p>
+        Magic Memory runs <strong>GFPGAN v1.4 with a 2x upscale</strong> on every photo.
+      </p>
 
       <h2>GFPGAN vs. Earlier Approaches</h2>
       <p>
@@ -88,7 +112,7 @@ export function GFPGANExplainedContent() {
 
       <h3>Is GFPGAN open source?</h3>
       <p>
-        Yes. The original GFPGAN implementation is open source and available on GitHub under the Tencent organization. The research paper is publicly accessible. Magic Memory uses a hosted version of the model via Replicate.
+        Yes. The original GFPGAN implementation is open source under the Apache License 2.0 and available on GitHub under the TencentARC organization. The research paper is publicly accessible. Magic Memory uses a hosted version of the model via Replicate.
       </p>
 
       <h3>What is the difference between GFPGAN and CodeFormer?</h3>
