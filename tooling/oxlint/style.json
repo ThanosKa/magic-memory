@@ -1,0 +1,71 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "unicorn"],
+  "jsPlugins": ["./plugins/local-rules.js"],
+  "rules": {
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "import/no-default-export": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^\\.\\./",
+            "message": "Import with `@/` instead of `../`, so the import survives a move."
+          }
+        ]
+      }
+    ],
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "local/no-barrel-files": "error",
+    "local/no-comments": "error",
+    "local/object-arguments": "error",
+    "no-console": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/app/**/{page,layout,template,loading,error,global-error,not-found,global-not-found,forbidden,unauthorized,default}.{js,jsx,ts,tsx}",
+        "**/app/**/{opengraph-image,twitter-image,icon,apple-icon}.{js,jsx,ts,tsx}",
+        "**/app/**/{sitemap,robots,manifest}.{js,ts}",
+        "{src/,}{middleware,proxy}.{js,ts}",
+        "{src/,}pages/**",
+        "**/*.config.{js,cjs,mjs,ts,cts,mts}",
+        "**/*.stories.{js,jsx,ts,tsx}",
+        "**/*.d.ts",
+        "**/emails/*.{jsx,tsx}",
+        "tooling/oxlint/plugins/*.js"
+      ],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["{src/,}pages/**"],
+      "rules": {
+        "unicorn/filename-case": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.{test,spec}.{js,jsx,ts,tsx,mjs,mts}",
+        "**/__tests__/**",
+        "{test,tests,e2e}/**",
+        "**/{vitest,jest,playwright}.setup.{js,ts}"
+      ],
+      "rules": {
+        "local/object-arguments": "off"
+      }
+    },
+    {
+      "files": [
+        "**/scripts/**",
+        "**/{seed,seeds}/**",
+        "**/{seed,*.seed}.{js,mjs,cjs,ts,mts}"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}
