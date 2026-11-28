@@ -15,15 +15,16 @@ function fakeClient(result: unknown) {
     eq: vi.fn(() => query),
     maybeSingle: vi.fn().mockResolvedValue(result),
   };
-  const supabase = { from: vi.fn(() => query) };
-  return { supabase: supabase as unknown as SupabaseClient, query };
+  const from = vi.fn(() => query);
+  const supabase = { from };
+  return { supabase: supabase as unknown as SupabaseClient, from, query };
 }
 
 describe("findUser", () => {
   it("reads the users row by Clerk id and returns it as found", async () => {
-    const { supabase, query } = fakeClient({ data: row, error: null });
+    const { supabase, from, query } = fakeClient({ data: row, error: null });
     const r = await findUser({ clerkUserId: "clerk_1", supabase });
-    expect(supabase.from).toHaveBeenCalledWith("users");
+    expect(from).toHaveBeenCalledWith("users");
     expect(query.select).toHaveBeenCalledWith("*");
     expect(query.eq).toHaveBeenCalledWith("clerk_user_id", "clerk_1");
     expect(r).toEqual({ status: "found", user: row });

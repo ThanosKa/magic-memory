@@ -1,6 +1,6 @@
 # Coding Standards
 
-The rules every diff in this repo is checked against, one per line. Writing code: every rule that touches the files you change holds before you finish. Reviewing: check the diff against every rule in turn. Lint enforces `any`, type assertions (`as const` aside), non-null `!`, `console`, exhaustive `switch`, positional parameters, comments, `type` over `interface`, named exports, no barrel files, `@/` imports and kebab-case file names: resolve each lint error in the code itself.
+The rules every diff in this repo is checked against, one per line. Writing code: every rule that touches the files you change holds before you finish. Reviewing: check the diff against every rule in turn. Lint enforces floating and misused promises, deprecated APIs, `any`, type assertions (`as const` aside), non-null `!`, `console`, exhaustive `switch`, positional parameters, comments, `type` over `interface`, named exports, no barrel files, `@/` imports and kebab-case file names: resolve each lint error in the code itself.
 
 ## API routes
 

@@ -47,14 +47,12 @@ const PricingCards = dynamic(
 
 const { starter, growth, premium } = CREDIT_PACKAGES;
 
-const PRICING_OFFERS = [
-  ...Object.values(CREDIT_PACKAGES).map((pkg) => ({
-    name: `${pkg.name} Plan`,
-    description: `${pkg.credits} restoration credits that never expire`,
-    price: pkg.price / 100,
-    credits: pkg.credits,
-  })),
-];
+const PRICING_OFFERS = Object.values(CREDIT_PACKAGES).map((pkg) => ({
+  name: `${pkg.name} Plan`,
+  description: `${pkg.credits} restoration credits that never expire`,
+  price: pkg.price / 100,
+  credits: pkg.credits,
+}));
 
 const pricingFaqs: FAQItem[] = [
   {

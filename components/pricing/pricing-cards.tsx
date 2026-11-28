@@ -142,7 +142,7 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
                 <Button
                   tone={pkg.popular ? "dark" : "paper"}
                   className="w-full"
-                  onClick={() => handlePurchase(key)}
+                  onClick={() => void handlePurchase(key)}
                   disabled={loading === key}
                 >
                   {loading === key ? "Loading..." : `Purchase ${pkg.name}`}

@@ -7,15 +7,13 @@ import { PlanCell, PlanGrid } from "@/components/pricing/plan-grid";
 import { CREDIT_PACKAGES, perPhotoPrice } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const PLANS = [
-  ...Object.values(CREDIT_PACKAGES).map((pkg) => ({
-    name: pkg.name,
-    price: pkg.priceDisplay,
-    amount: `${pkg.credits} photos`,
-    detail: `${perPhotoPrice(pkg)} per photo, paid once`,
-    popular: pkg.popular,
-  })),
-];
+const PLANS = Object.values(CREDIT_PACKAGES).map((pkg) => ({
+  name: pkg.name,
+  price: pkg.priceDisplay,
+  amount: `${pkg.credits} photos`,
+  detail: `${perPhotoPrice(pkg)} per photo, paid once`,
+  popular: pkg.popular,
+}));
 
 const PROMISES = [
   { Icon: ShieldCheck, text: "Photos aren’t kept after processing" },

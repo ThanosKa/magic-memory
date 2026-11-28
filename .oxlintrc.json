@@ -1,10 +1,11 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./tooling/oxlint/base.json", "./tooling/oxlint/style.json"],
+  "extends": [
+    "./tooling/oxlint/base.json",
+    "./tooling/oxlint/style.json",
+    "./tooling/oxlint/bugs.json"
+  ],
   "plugins": ["typescript", "import", "react", "nextjs"],
-  "options": {
-    "typeAware": true
-  },
   "env": {
     "builtin": true,
     "es2024": true,
@@ -145,14 +146,6 @@
       }
     ],
     "prefer-const": "warn",
-    "typescript/no-non-null-assertion": "error",
-    "typescript/consistent-type-assertions": [
-      "error",
-      {
-        "assertionStyle": "never"
-      }
-    ],
-    "typescript/switch-exhaustiveness-check": "error",
     "react/no-unknown-property": "error"
   },
   "overrides": [
@@ -167,8 +160,6 @@
       ],
       "rules": {
         "typescript/no-explicit-any": "off",
-        "typescript/consistent-type-assertions": "off",
-        "typescript/no-non-null-assertion": "off",
         "nextjs/no-img-element": "off"
       }
     },

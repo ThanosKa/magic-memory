@@ -48,6 +48,13 @@ async function validateImageDimensions(
   return { valid: true };
 }
 
+function describeCause(cause: unknown): string | undefined {
+  if (cause === undefined || cause === null) return undefined;
+  if (typeof cause === "string") return cause || undefined;
+  if (cause instanceof Error) return cause.message;
+  return JSON.stringify(cause);
+}
+
 export async function POST(request: NextRequest) {
   noStore();
 
@@ -234,7 +241,7 @@ export async function POST(request: NextRequest) {
     const errorMessage =
       error instanceof Error ? error.message : "Failed to restore image";
     const errorCause =
-      error instanceof Error && error.cause ? String(error.cause) : undefined;
+      error instanceof Error ? describeCause(error.cause) : undefined;
     logger.error(
       { userId, error: errorMessage, cause: errorCause },
       "Restoration error",
