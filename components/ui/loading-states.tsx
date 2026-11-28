@@ -1,41 +1,48 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { Loader2 } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type LoadingSpinnerProps = {
-  size?: "sm" | "md" | "lg"
-  tone?: "ember" | "paper"
-  className?: string
-}
+  size?: "sm" | "md" | "lg";
+  tone?: "ember" | "paper";
+  className?: string;
+};
 
 const sizeClasses = {
   sm: "size-4",
   md: "size-6",
   lg: "size-8",
-}
+};
 
-export function LoadingSpinner({ size = "md", tone = "ember", className }: LoadingSpinnerProps) {
+export function LoadingSpinner({
+  size = "md",
+  tone = "ember",
+  className,
+}: LoadingSpinnerProps) {
   return (
     <Loader2
       className={cn(
         "animate-spin",
         tone === "ember" ? "text-ember" : "text-paper/80",
         sizeClasses[size],
-        className
+        className,
       )}
     />
-  )
+  );
 }
 
 type LoadingOverlayProps = {
-  message?: string
-  submessage?: string
-}
+  message?: string;
+  submessage?: string;
+};
 
-export function LoadingOverlay({ message = "Loading...", submessage }: LoadingOverlayProps) {
+export function LoadingOverlay({
+  message = "Loading...",
+  submessage,
+}: LoadingOverlayProps) {
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center bg-ink/80 backdrop-blur-sm">
       <div className="flex flex-col items-center gap-4">
@@ -46,36 +53,50 @@ export function LoadingOverlay({ message = "Loading...", submessage }: LoadingOv
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 type LoadingCardProps = {
-  title: string
-  description?: string
-}
+  title: string;
+  description?: string;
+};
 
 export function LoadingCard({ title, description }: LoadingCardProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-paper/20 bg-surface p-8">
       <LoadingSpinner size="lg" />
       <p className="mt-4 font-medium text-paper">{title}</p>
-      {description && <p className="mt-1 text-sm text-paper/60">{description}</p>}
+      {description && (
+        <p className="mt-1 text-sm text-paper/60">{description}</p>
+      )}
     </div>
-  )
+  );
 }
 
 type ProgressLoadingProps = {
-  progress?: number
-  message: string
-  submessage?: string
-}
+  progress?: number;
+  message: string;
+  submessage?: string;
+};
 
-export function ProgressLoading({ progress, message, submessage }: ProgressLoadingProps) {
+export function ProgressLoading({
+  progress,
+  message,
+  submessage,
+}: ProgressLoadingProps) {
   return (
     <div className="flex flex-col items-center gap-4 p-8">
       <div className="relative size-16">
         <svg className="size-16 -rotate-90" viewBox="0 0 64 64">
-          <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-paper/10" />
+          <circle
+            cx="32"
+            cy="32"
+            r="28"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4"
+            className="text-paper/10"
+          />
           {progress !== undefined && (
             <circle
               cx="32"
@@ -92,7 +113,9 @@ export function ProgressLoading({ progress, message, submessage }: ProgressLoadi
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           {progress !== undefined ? (
-            <span className="font-mono text-[12px] text-paper">{Math.round(progress)}%</span>
+            <span className="font-mono text-[12px] text-paper">
+              {Math.round(progress)}%
+            </span>
           ) : (
             <LoadingSpinner size="sm" />
           )}
@@ -103,7 +126,7 @@ export function ProgressLoading({ progress, message, submessage }: ProgressLoadi
         {submessage && <p className="text-sm text-paper/60">{submessage}</p>}
       </div>
     </div>
-  )
+  );
 }
 
 export function ButtonLoading({ children }: { children: React.ReactNode }) {
@@ -112,7 +135,7 @@ export function ButtonLoading({ children }: { children: React.ReactNode }) {
       <LoadingSpinner size="sm" className="text-current" />
       {children}
     </span>
-  )
+  );
 }
 
 export function SkeletonCard() {
@@ -124,7 +147,7 @@ export function SkeletonCard() {
         <div className="h-24 animate-pulse rounded bg-surface-3" />
       </div>
     </div>
-  )
+  );
 }
 
 export function CreditsSkeleton() {
@@ -133,5 +156,5 @@ export function CreditsSkeleton() {
       <div className="size-5 animate-pulse rounded-full bg-paper/10" />
       <div className="h-4 w-24 animate-pulse rounded bg-paper/10" />
     </div>
-  )
+  );
 }

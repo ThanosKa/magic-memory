@@ -6,7 +6,10 @@ type UseCaseRelatedProps = {
   title?: string;
 };
 
-export function UseCaseRelated({ links, title = "Related Restorations" }: UseCaseRelatedProps) {
+export function UseCaseRelated({
+  links,
+  title = "Related Restorations",
+}: UseCaseRelatedProps) {
   return (
     <section className="border-t border-paper/10">
       <PageContainer className="py-20 md:py-24">

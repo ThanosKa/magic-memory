@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest"
-import { getCanonicalUrl, getOgImageUrl } from "@/lib/seo/metadata-helpers"
-import { pageMetadata } from "@/lib/seo/page-metadata"
+import { describe, expect, it } from "vitest";
+import { getCanonicalUrl, getOgImageUrl } from "@/lib/seo/metadata-helpers";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 const input = {
   path: "/some-page",
@@ -11,7 +11,7 @@ const input = {
     description: "Social blurb.",
     imageAlt: "Some alt",
   },
-}
+};
 
 describe("pageMetadata", () => {
   it("returns the metadata a page exports today, without a twitter card", () => {
@@ -28,28 +28,28 @@ describe("pageMetadata", () => {
         ],
       },
       robots: { index: true, follow: true },
-    })
-    expect(pageMetadata(input)).not.toHaveProperty("twitter")
-  })
+    });
+    expect(pageMetadata(input)).not.toHaveProperty("twitter");
+  });
 
   it("adds the large-image card when twitter is passed", () => {
     expect(
       pageMetadata({
         ...input,
         twitter: { title: "Tw title", description: "Tw blurb." },
-      }).twitter
+      }).twitter,
     ).toEqual({
       card: "summary_large_image",
       title: "Tw title",
       description: "Tw blurb.",
       images: [getOgImageUrl()],
-    })
-  })
+    });
+  });
 
   it("keeps the canonical equal to the Open Graph URL", () => {
-    const metadata = pageMetadata(input)
+    const metadata = pageMetadata(input);
     expect(metadata.alternates?.canonical).toBe(
-      (metadata.openGraph as { url: string }).url
-    )
-  })
-})
+      (metadata.openGraph as { url: string }).url,
+    );
+  });
+});

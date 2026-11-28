@@ -12,7 +12,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-paper text-ink hover:bg-paper-deep",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-paper/20 bg-transparent text-paper hover:border-paper hover:bg-paper hover:text-ink",
         secondary: "bg-surface-3 text-paper hover:bg-paper/10",
@@ -28,20 +29,33 @@ const buttonVariants = cva(
         "icon-lg": "size-12",
       },
       tone: {
-        "dark": "",
-        "paper": "",
+        dark: "",
+        paper: "",
       } satisfies Record<Tone, string>,
     },
     compoundVariants: [
       { variant: "link", class: "h-auto rounded-none px-0 active:scale-100" },
-      { tone: "paper", variant: "default", class: "bg-ink text-paper hover:bg-surface-3" },
+      {
+        tone: "paper",
+        variant: "default",
+        class: "bg-ink text-paper hover:bg-surface-3",
+      },
       {
         tone: "paper",
         variant: "outline",
-        class: "border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper",
+        class:
+          "border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper",
       },
-      { tone: "paper", variant: "secondary", class: "bg-ink/[0.06] text-ink hover:bg-ink/10" },
-      { tone: "paper", variant: "ghost", class: "text-ink/75 hover:bg-ink/[0.06] hover:text-ink" },
+      {
+        tone: "paper",
+        variant: "secondary",
+        class: "bg-ink/[0.06] text-ink hover:bg-ink/10",
+      },
+      {
+        tone: "paper",
+        variant: "ghost",
+        class: "text-ink/75 hover:bg-ink/[0.06] hover:text-ink",
+      },
       { tone: "paper", variant: "link", class: "text-ink/75 hover:text-ink" },
     ],
     defaultVariants: {
@@ -49,7 +63,7 @@ const buttonVariants = cva(
       size: "default",
       tone: "dark",
     },
-  }
+  },
 );
 
 type ButtonProps = React.ComponentProps<"button"> &
@@ -57,7 +71,14 @@ type ButtonProps = React.ComponentProps<"button"> &
     asChild?: boolean;
   };
 
-function Button({ className, variant, size, tone, asChild = false, ...props }: ButtonProps) {
+function Button({
+  className,
+  variant,
+  size,
+  tone,
+  asChild = false,
+  ...props
+}: ButtonProps) {
   const Comp = asChild ? Slot : "button";
 
   return (
@@ -72,7 +93,10 @@ function Button({ className, variant, size, tone, asChild = false, ...props }: B
 function ButtonArrow({ className }: { className?: string }) {
   return (
     <ArrowRight
-      className={cn("size-4 transition-transform duration-200 group-hover/button:translate-x-1", className)}
+      className={cn(
+        "size-4 transition-transform duration-200 group-hover/button:translate-x-1",
+        className,
+      )}
       aria-hidden="true"
     />
   );

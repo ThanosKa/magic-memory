@@ -11,7 +11,16 @@ const LEVEL_PATTERN = /"level":"(\w+)"/;
 const OPTIONS: LoggerOptions = {
   level: process.env.LOG_LEVEL || (IS_DEV ? "debug" : "info"),
   redact: {
-    paths: ["password", "token", "apiKey", "secret", "authorization", "cookie", "email", "to"],
+    paths: [
+      "password",
+      "token",
+      "apiKey",
+      "secret",
+      "authorization",
+      "cookie",
+      "email",
+      "to",
+    ],
     censor: "[REDACTED]",
   },
 };

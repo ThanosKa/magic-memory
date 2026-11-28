@@ -131,8 +131,12 @@ export function BeforeAfterSlider({
             />
           </div>
 
-          <span className={cn(tagClass, "left-3 sm:left-4")}>{before.label}</span>
-          <span className={cn(tagClass, "right-3 sm:right-4")}>{after.label}</span>
+          <span className={cn(tagClass, "left-3 sm:left-4")}>
+            {before.label}
+          </span>
+          <span className={cn(tagClass, "right-3 sm:right-4")}>
+            {after.label}
+          </span>
 
           <div
             className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-scrim-foreground/90"

@@ -1,17 +1,8 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": [
-    "./tooling/oxlint/base.json"
-  ],
-  "plugins": [
-    "typescript",
-    "import",
-    "react",
-    "nextjs"
-  ],
-  "jsPlugins": [
-    "./tooling/oxlint/plugins/local-rules.js"
-  ],
+  "extends": ["./tooling/oxlint/base.json"],
+  "plugins": ["typescript", "import", "react", "nextjs"],
+  "jsPlugins": ["./tooling/oxlint/plugins/local-rules.js"],
   "options": {
     "typeAware": true
   },
@@ -157,10 +148,7 @@
     "no-console": [
       "error",
       {
-        "allow": [
-          "warn",
-          "error"
-        ]
+        "allow": ["warn", "error"]
       }
     ],
     "prefer-const": "warn",
@@ -189,10 +177,7 @@
         "lib/validations/**/*.ts"
       ],
       "rules": {
-        "no-console": [
-          "error",
-          {}
-        ]
+        "no-console": ["error", {}]
       }
     },
     {

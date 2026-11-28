@@ -39,7 +39,11 @@ function HeroPrint({ src, alt, label }: HeroPrintProps) {
   );
 }
 
-export function UseCaseHero({ headline, subheadline, ctaHref = "/" }: UseCaseHeroProps) {
+export function UseCaseHero({
+  headline,
+  subheadline,
+  ctaHref = "/",
+}: UseCaseHeroProps) {
   return (
     <section className="relative overflow-hidden">
       <PageContainer className="grid items-center gap-12 pb-20 pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pb-28 lg:pt-16">
@@ -64,8 +68,16 @@ export function UseCaseHero({ headline, subheadline, ctaHref = "/" }: UseCaseHer
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <HeroPrint src="/couple-before.jpg" alt="Old photo before AI restoration" label="Before" />
-          <HeroPrint src="/couple-after.png" alt="Photo after AI restoration" label="After" />
+          <HeroPrint
+            src="/couple-before.jpg"
+            alt="Old photo before AI restoration"
+            label="Before"
+          />
+          <HeroPrint
+            src="/couple-after.png"
+            alt="Photo after AI restoration"
+            label="After"
+          />
         </div>
       </PageContainer>
     </section>

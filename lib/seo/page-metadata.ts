@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
-import { getCanonicalUrl, getOgImageUrl } from "@/lib/seo/metadata-helpers"
+import type { Metadata } from "next";
+import { getCanonicalUrl, getOgImageUrl } from "@/lib/seo/metadata-helpers";
 
 type PageMetadataInput = {
-  path: string
-  title: string
-  description: string
-  social: { title: string; description: string; imageAlt: string }
-  twitter?: { title: string; description: string }
-}
+  path: string;
+  title: string;
+  description: string;
+  social: { title: string; description: string; imageAlt: string };
+  twitter?: { title: string; description: string };
+};
 
 export function pageMetadata({
   path,
@@ -16,7 +16,7 @@ export function pageMetadata({
   social,
   twitter,
 }: PageMetadataInput): Metadata {
-  const canonical = getCanonicalUrl(path)
+  const canonical = getCanonicalUrl(path);
   return {
     title,
     description,
@@ -26,7 +26,12 @@ export function pageMetadata({
       description: social.description,
       url: canonical,
       images: [
-        { url: getOgImageUrl(), width: 1200, height: 630, alt: social.imageAlt },
+        {
+          url: getOgImageUrl(),
+          width: 1200,
+          height: 630,
+          alt: social.imageAlt,
+        },
       ],
     },
     ...(twitter && {
@@ -38,5 +43,5 @@ export function pageMetadata({
       },
     }),
     robots: { index: true, follow: true },
-  }
+  };
 }

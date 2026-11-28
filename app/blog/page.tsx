@@ -6,8 +6,14 @@ import { blogPosts } from "@/lib/blog/posts";
 import { PageContainer } from "@/components/layout/page-container";
 import { BlogCard } from "@/components/blog/blog-card";
 
-const Header = dynamic(() => import("@/components/header").then((m) => m.Header), { ssr: true });
-const Footer = dynamic(() => import("@/components/footer").then((m) => m.Footer), { ssr: true });
+const Header = dynamic(
+  () => import("@/components/header").then((m) => m.Header),
+  { ssr: true },
+);
+const Footer = dynamic(
+  () => import("@/components/footer").then((m) => m.Footer),
+  { ssr: true },
+);
 
 export const metadata: Metadata = {
   title: "Blog — AI Photo Restoration Tips and Guides",
@@ -30,7 +36,9 @@ export default function BlogPage() {
         <section className="py-16 sm:py-24">
           <PageContainer>
             <nav className="mb-8 flex items-center gap-2 text-sm text-paper/60">
-              <Link href="/" className="focus-ring hover:text-paper">Home</Link>
+              <Link href="/" className="focus-ring hover:text-paper">
+                Home
+              </Link>
               <span>/</span>
               <span className="text-paper">Blog</span>
             </nav>
@@ -40,7 +48,8 @@ export default function BlogPage() {
                 AI Photo Restoration Blog
               </h1>
               <p className="text-lg text-paper/70 max-w-2xl">
-                Guides, tutorials, and tips for restoring old photos with AI — from scanning advice to tool comparisons.
+                Guides, tutorials, and tips for restoring old photos with AI —
+                from scanning advice to tool comparisons.
               </p>
             </div>
 

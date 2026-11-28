@@ -7,7 +7,11 @@ import { toast } from "sonner";
 import { PlanCell, PlanGrid } from "@/components/pricing/plan-grid";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CREDIT_PACKAGES, isPackageType, type PackageType } from "@/lib/constants";
+import {
+  CREDIT_PACKAGES,
+  isPackageType,
+  type PackageType,
+} from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 type PricingCardsProps = {
@@ -20,7 +24,11 @@ type FeatureListProps = {
   emphasizeFirst?: boolean;
 };
 
-function FeatureList({ items, popular = false, emphasizeFirst = false }: FeatureListProps) {
+function FeatureList({
+  items,
+  popular = false,
+  emphasizeFirst = false,
+}: FeatureListProps) {
   return (
     <ul className="mt-6 space-y-3">
       {items.map((item, i) => (
@@ -30,11 +38,14 @@ function FeatureList({ items, popular = false, emphasizeFirst = false }: Feature
             "flex items-start gap-2.5 text-[14px] leading-[1.5]",
             popular ? "text-paper/80" : "text-ink/75",
             emphasizeFirst && i === 0 && "text-[15px] font-medium",
-            emphasizeFirst && i === 0 && (popular ? "text-paper" : "text-ink")
+            emphasizeFirst && i === 0 && (popular ? "text-paper" : "text-ink"),
           )}
         >
           <Check
-            className={cn("mt-0.5 size-4 shrink-0", popular ? "text-ember" : "text-ink")}
+            className={cn(
+              "mt-0.5 size-4 shrink-0",
+              popular ? "text-ember" : "text-ink",
+            )}
             strokeWidth={1.8}
             aria-hidden="true"
           />
@@ -69,7 +80,7 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
         toast.error(
           typeof data.error === "string"
             ? data.error
-            : "Could not start checkout. Please try again."
+            : "Could not start checkout. Please try again.",
         );
       }
     } catch (error) {
@@ -93,7 +104,7 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
               <h3
                 className={cn(
                   "font-mono text-[11px] uppercase tracking-[0.2em]",
-                  pkg.popular ? "text-paper/70" : "text-ink/65"
+                  pkg.popular ? "text-paper/70" : "text-ink/65",
                 )}
               >
                 {pkg.name}
@@ -105,20 +116,28 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
               <span
                 className={cn(
                   "font-sans text-[15px] tracking-normal",
-                  pkg.popular ? "text-paper/70" : "text-ink/65"
+                  pkg.popular ? "text-paper/70" : "text-ink/65",
                 )}
               >
                 {" "}
                 one-time
               </span>
             </p>
-            <p className={cn("mt-5 text-[14px]", pkg.popular ? "text-paper/70" : "text-ink/65")}>
+            <p
+              className={cn(
+                "mt-5 text-[14px]",
+                pkg.popular ? "text-paper/70" : "text-ink/65",
+              )}
+            >
               {pkg.description}
             </p>
             <FeatureList
               popular={pkg.popular}
               emphasizeFirst
-              items={[`${pkg.credits} photo restorations`, ...pkg.features.slice(1)]}
+              items={[
+                `${pkg.credits} photo restorations`,
+                ...pkg.features.slice(1),
+              ]}
             />
             <div className="mt-auto pt-8">
               {isSignedIn ? (
@@ -132,7 +151,10 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
                 </Button>
               ) : (
                 <SignUpButton mode="modal">
-                  <Button tone={pkg.popular ? "dark" : "paper"} className="w-full">
+                  <Button
+                    tone={pkg.popular ? "dark" : "paper"}
+                    className="w-full"
+                  >
                     {isLoaded ? "Sign Up to Purchase" : "Loading..."}
                   </Button>
                 </SignUpButton>

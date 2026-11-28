@@ -20,7 +20,10 @@ export type UserRow = {
   paid_credits: number | null;
 };
 
-export type WelcomeEmailSender = (args: { to: string; name: string | null }) => Promise<unknown>;
+export type WelcomeEmailSender = (args: {
+  to: string;
+  name: string | null;
+}) => Promise<unknown>;
 
 export type ProvisionOutcome = "created" | "already_existed" | "relinked";
 
@@ -72,7 +75,7 @@ export async function provisionUser({
         paid_credits: SIGNUP_CREDITS,
         ...(imageUrl !== undefined && { profile_image: imageUrl }),
       },
-      { onConflict: "clerk_user_id", ignoreDuplicates: true }
+      { onConflict: "clerk_user_id", ignoreDuplicates: true },
     )
     .select()
     .maybeSingle();
@@ -83,7 +86,7 @@ export async function provisionUser({
     } catch (err) {
       logger.error(
         { error: err instanceof Error ? err.message : String(err), to: email },
-        "Welcome email sender threw"
+        "Welcome email sender threw",
       );
     }
     return { ok: true, user: created, outcome: "created" };
@@ -99,20 +102,26 @@ export async function provisionUser({
     if (readError || !existing) {
       return {
         ok: false,
-        message: readError?.message ?? "User row not found after insert conflict",
+        message:
+          readError?.message ?? "User row not found after insert conflict",
       };
     }
     return { ok: true, user: existing, outcome: "already_existed" };
   }
 
   const isEmailConflict =
-    error?.code === UNIQUE_VIOLATION && error.message.includes("users_email_key");
+    error?.code === UNIQUE_VIOLATION &&
+    error.message.includes("users_email_key");
   if (!isEmailConflict) {
     return { ok: false, message: error?.message ?? "Unknown error" };
   }
 
   if (emailVerified !== true || email === "") {
-    return { ok: false, message: "Email belongs to another user and is not verified for re-linking" };
+    return {
+      ok: false,
+      message:
+        "Email belongs to another user and is not verified for re-linking",
+    };
   }
 
   const { data: relinked, error: relinkError } = await supabase

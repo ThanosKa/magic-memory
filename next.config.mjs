@@ -14,10 +14,7 @@ const nextConfig = {
       { protocol: "https", hostname: "replicate.delivery" },
       { protocol: "https", hostname: "pbxt.replicate.delivery" },
     ],
-    localPatterns: [
-      { pathname: "/**", search: "" },
-      { pathname: "/**" },
-    ],
+    localPatterns: [{ pathname: "/**", search: "" }, { pathname: "/**" }],
   },
   turbopack: {
     root: path.join(__dirname, "."),

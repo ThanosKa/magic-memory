@@ -19,12 +19,12 @@ export async function getSupabaseServerClient() {
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
+            cookieStore.set(name, value, options),
           );
         } catch (error) {
           logger.error(
             { error: error instanceof Error ? error.message : "Unknown error" },
-            "Failed to set Supabase cookies"
+            "Failed to set Supabase cookies",
           );
         }
       },

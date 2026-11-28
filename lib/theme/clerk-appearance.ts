@@ -1,7 +1,9 @@
-import type { ComponentProps } from "react"
-import type { ClerkProvider } from "@clerk/nextjs"
+import type { ComponentProps } from "react";
+import type { ClerkProvider } from "@clerk/nextjs";
 
-type Appearance = NonNullable<ComponentProps<typeof ClerkProvider>["appearance"]>
+type Appearance = NonNullable<
+  ComponentProps<typeof ClerkProvider>["appearance"]
+>;
 
 export const clerkAppearance: Appearance = {
   variables: {
@@ -26,4 +28,4 @@ export const clerkAppearance: Appearance = {
     footerActionLink: "text-ember hover:text-ember",
     userButtonPopoverCard: "border border-border",
   },
-}
+};

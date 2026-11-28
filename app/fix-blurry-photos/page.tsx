@@ -37,7 +37,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "Fix Blurry Photos Online",
-    description: "Fix blurry photos with AI. Results usually in under a minute.",
+    description:
+      "Fix blurry photos with AI. Results usually in under a minute.",
   },
 });
 
@@ -102,11 +103,12 @@ export default function FixBlurryPhotosPage() {
             fundamentally different.
           </p>
           <p>
-            The model was trained on FFHQ, a set of 70,000 high-quality face photos. It
-            learned what sharp, detailed faces look like at a structural level —
-            pores, eyelashes, hair strands, the curve of an ear. When it
-            processes your blurry photo, it compares the degraded input to its
-            learned model and reconstructs the fine detail that was lost.
+            The model was trained on FFHQ, a set of 70,000 high-quality face
+            photos. It learned what sharp, detailed faces look like at a
+            structural level — pores, eyelashes, hair strands, the curve of an
+            ear. When it processes your blurry photo, it compares the degraded
+            input to its learned model and reconstructs the fine detail that was
+            lost.
           </p>
           <p>
             The result is not just a sharper-looking version of your original —

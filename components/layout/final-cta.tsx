@@ -8,7 +8,11 @@ type FinalCtaProps = {
   action?: ReactNode;
 };
 
-export function FinalCta({ title, note, action = <StartButton /> }: FinalCtaProps) {
+export function FinalCta({
+  title,
+  note,
+  action = <StartButton />,
+}: FinalCtaProps) {
   return (
     <section className="border-t border-paper/10">
       <PageContainer className="flex flex-col items-center py-28 text-center md:py-40">
@@ -20,7 +24,9 @@ export function FinalCta({ title, note, action = <StartButton /> }: FinalCtaProp
         <div className="mt-10 flex flex-col items-center gap-5">
           {action}
           {note && (
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">{note}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
+              {note}
+            </p>
           )}
         </div>
       </PageContainer>

@@ -37,7 +37,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "AI Portrait Photo Restoration",
-    description: "Restore old portraits with AI precision. Results usually in under a minute.",
+    description:
+      "Restore old portraits with AI precision. Results usually in under a minute.",
   },
 });
 
@@ -99,8 +100,8 @@ export default function RestorePortraitPhotosPage() {
           <p>
             GFPGAN stands for Generative Facial Prior GAN. The &quot;facial
             prior&quot; is the key — the model encodes a deep understanding of
-            facial structure derived from training on 70,000
-            high-quality face photos (the FFHQ dataset). This prior knowledge allows it to
+            facial structure derived from training on 70,000 high-quality face
+            photos (the FFHQ dataset). This prior knowledge allows it to
             reconstruct plausible, accurate facial detail even when the input
             photo is severely degraded.
           </p>

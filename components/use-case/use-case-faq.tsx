@@ -16,7 +16,10 @@ type UseCaseFAQProps = {
   title?: string;
 };
 
-export function UseCaseFAQ({ faqs, title = "Frequently Asked Questions" }: UseCaseFAQProps) {
+export function UseCaseFAQ({
+  faqs,
+  title = "Frequently Asked Questions",
+}: UseCaseFAQProps) {
   return (
     <section className="border-t border-paper/10">
       <PageContainer className="py-24 md:py-32">
@@ -35,7 +38,11 @@ export function UseCaseFAQ({ faqs, title = "Frequently Asked Questions" }: UseCa
             </>
           }
         >
-          <Accordion type="single" collapsible className="w-full border-t border-border">
+          <Accordion
+            type="single"
+            collapsible
+            className="w-full border-t border-border"
+          >
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger>{faq.question}</AccordionTrigger>

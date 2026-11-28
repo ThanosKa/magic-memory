@@ -8,7 +8,11 @@ import { Sprockets } from "@/components/layout/film";
 function UploadVisual() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 rounded-[3px] border border-dashed border-paper/25 bg-paper/[0.03] px-4 text-center">
-      <ImageUp className="size-7 text-paper/70" strokeWidth={1.5} aria-hidden="true" />
+      <ImageUp
+        className="size-7 text-paper/70"
+        strokeWidth={1.5}
+        aria-hidden="true"
+      />
       <p className="text-[14px] text-paper/80">Drop a photo here</p>
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">
         JPEG · PNG · WebP · up to 10&nbsp;MB
@@ -38,7 +42,10 @@ function RestoreVisual() {
           />
         </div>
       </div>
-      <div className="absolute inset-y-0 left-1/2 w-px bg-ember" aria-hidden="true" />
+      <div
+        className="absolute inset-y-0 left-1/2 w-px bg-ember"
+        aria-hidden="true"
+      />
       <span className="font-mono absolute bottom-2.5 left-2.5 rounded-full bg-scrim/70 px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-scrim-foreground/90">
         Rebuilding faces
       </span>
@@ -89,7 +96,13 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <StackedSection tone="paper" id="how-it-works">
-      <SectionColumns aside={<SectionLabel index="02" tone="paper">How it works</SectionLabel>}>
+      <SectionColumns
+        aside={
+          <SectionLabel index="02" tone="paper">
+            How it works
+          </SectionLabel>
+        }
+      >
         <h2 className="font-serif text-[clamp(2.75rem,5.6vw,5.5rem)] leading-[0.95] tracking-[-0.02em]">
           Upload. <span className="italic text-ink/55">Breathe.</span> Download.
         </h2>
@@ -100,7 +113,10 @@ export function HowItWorks() {
           <Sprockets />
           <ol className="grid gap-3 py-2 md:grid-cols-3">
             {STEPS.map(({ frame, title, body, Visual }) => (
-              <li key={frame} className="flex flex-col gap-5 rounded-[3px] bg-surface-2 p-4 sm:p-5">
+              <li
+                key={frame}
+                className="flex flex-col gap-5 rounded-[3px] bg-surface-2 p-4 sm:p-5"
+              >
                 <div className="aspect-[4/3]">
                   <Visual />
                 </div>
@@ -111,7 +127,9 @@ export function HowItWorks() {
                   <h3 className="mt-2 text-[20px] font-medium tracking-[-0.01em] text-paper">
                     {title}
                   </h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-paper/60">{body}</p>
+                  <p className="mt-2 text-[15px] leading-[1.6] text-paper/60">
+                    {body}
+                  </p>
                 </div>
               </li>
             ))}

@@ -19,11 +19,11 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) {
       logger.warn(
         { errors: parsed.error.flatten() },
-        "Invalid web vitals payload"
+        "Invalid web vitals payload",
       );
       return NextResponse.json(
         { success: false, error: "Invalid payload" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
     logger.error({ error, message: "Failed to process web vitals" });
     return NextResponse.json(
       { success: false, error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

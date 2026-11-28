@@ -31,11 +31,16 @@ describe("findUser", () => {
 
   it("answers missing when no row exists", async () => {
     const { supabase } = fakeClient({ data: null, error: null });
-    expect(await findUser({ clerkUserId: "clerk_1", supabase })).toEqual({ status: "missing" });
+    expect(await findUser({ clerkUserId: "clerk_1", supabase })).toEqual({
+      status: "missing",
+    });
   });
 
   it("answers error, never missing, when the read fails", async () => {
-    const { supabase } = fakeClient({ data: null, error: { message: "db down" } });
+    const { supabase } = fakeClient({
+      data: null,
+      error: { message: "db down" },
+    });
     expect(await findUser({ clerkUserId: "clerk_1", supabase })).toEqual({
       status: "error",
       message: "db down",

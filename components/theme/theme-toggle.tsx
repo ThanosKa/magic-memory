@@ -27,7 +27,7 @@ export function ThemeToggle({ variant = "icon", className }: ThemeToggleProps) {
         aria-label={label}
         className={cn(
           "focus-ring flex min-h-11 w-full items-center justify-between rounded-full border border-paper/15 px-4 text-sm text-paper/80 transition-colors hover:border-paper/40 hover:text-paper",
-          className
+          className,
         )}
       >
         <span>{isLight ? "Dark theme" : "Light theme"}</span>
@@ -44,7 +44,7 @@ export function ThemeToggle({ variant = "icon", className }: ThemeToggleProps) {
       title={label}
       className={cn(
         "focus-ring inline-flex size-11 items-center justify-center rounded-full text-paper/70 transition-colors hover:bg-paper/[0.06] hover:text-paper",
-        className
+        className,
       )}
     >
       <Icon className="size-[18px]" aria-hidden="true" />

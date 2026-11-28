@@ -8,7 +8,11 @@ import { AudienceSection } from "@/components/home/audience-section";
 import { PricingPreview } from "@/components/home/pricing-preview";
 import { HomeFaq } from "@/components/home/home-faq";
 import { FinalCta } from "@/components/layout/final-cta";
-import { getCanonicalUrl, getOgImageUrl, faqPageJsonLd } from "@/lib/seo/metadata-helpers";
+import {
+  getCanonicalUrl,
+  getOgImageUrl,
+  faqPageJsonLd,
+} from "@/lib/seo/metadata-helpers";
 import { homepageFaqs } from "@/lib/seo/faq-data";
 
 export const metadata: Metadata = {
@@ -49,7 +53,8 @@ const howToJsonLd = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   name: "How to Restore Old Photos with AI",
-  description: "Restore old, blurry, or damaged photos using Magic Memory's GFPGAN AI in three simple steps.",
+  description:
+    "Restore old, blurry, or damaged photos using Magic Memory's GFPGAN AI in three simple steps.",
   totalTime: "PT1M",
   step: [
     {

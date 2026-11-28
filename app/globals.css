@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root, :root[data-theme="dark"] {
+:root,
+:root[data-theme="dark"] {
   --ink: #0d0b09;
   --surface: #14110e;
   --surface-2: #16130f;
@@ -63,7 +64,8 @@
 @theme inline {
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), "Times New Roman", Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-ink: var(--ink);
   --color-surface: var(--surface);
