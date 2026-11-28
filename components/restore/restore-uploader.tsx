@@ -222,7 +222,8 @@ export function RestoreUploader() {
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
+    onDrop: (acceptedFiles, rejectedFiles) =>
+      void onDrop(acceptedFiles, rejectedFiles),
     accept: {
       "image/jpeg": [".jpg", ".jpeg"],
       "image/png": [".png"],
@@ -276,7 +277,7 @@ export function RestoreUploader() {
       setRestoredImage(restoreData.data.restoredImageUrl);
       setStage("complete");
       completeProgress();
-      mutate("/api/credits");
+      void mutate("/api/credits");
     } catch {
       setError({
         type: "generic",
@@ -300,7 +301,7 @@ export function RestoreUploader() {
     setProgress(0);
     setOriginalFilename("photo");
     setImageDimensions(null);
-    mutate("/api/credits");
+    void mutate("/api/credits");
   };
 
   const handleClear = () => {
@@ -377,7 +378,11 @@ export function RestoreUploader() {
               message={error.message}
               freeResetTime={freeResetTime}
               onDismiss={() => setError(null)}
-              onRetry={error.type === "generic" ? handleRestore : undefined}
+              onRetry={
+                error.type === "generic"
+                  ? () => void handleRestore()
+                  : undefined
+              }
             />
           </div>
         )}
@@ -436,7 +441,7 @@ export function RestoreUploader() {
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {!restoredImage ? (
                 <>
-                  <Button size="lg" onClick={handleRestore}>
+                  <Button size="lg" onClick={() => void handleRestore()}>
                     <ImageIcon aria-hidden="true" />
                     Restore Photo
                   </Button>
@@ -446,7 +451,7 @@ export function RestoreUploader() {
                 </>
               ) : (
                 <>
-                  <Button size="lg" onClick={handleDownload}>
+                  <Button size="lg" onClick={() => void handleDownload()}>
                     <Download aria-hidden="true" />
                     Download
                   </Button>
