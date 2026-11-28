@@ -172,8 +172,9 @@ pnpm dev
 
 ### Testing
 
-- `pnpm lint` — ESLint quality gate.
-- `pnpm type-check` — TypeScript without emit.
+- `pnpm lint` — Oxlint quality gate (`pnpm lint:fix` fixes what it can).
+- `pnpm format:check` — oxfmt check (`pnpm format` writes).
+- `pnpm typecheck` — TypeScript without emit.
 - `pnpm test:run` — Vitest suite used in CI.
 - `pnpm test:coverage` — Vitest with coverage.
 
@@ -271,7 +272,7 @@ Uptime is public at [thanoska.betteruptime.com](https://thanoska.betteruptime.co
 
 ## CI
 
-`.github/workflows/ci.yml` runs two jobs. On Node 20: lint, type-check, Vitest and the Next.js build. On Node 24: Vitest and `pnpm build:vinext`, the build that production runs. Neither job deploys; `deploy.yml` does that after they pass.
+`.github/workflows/ci.yml` runs two jobs. On Node 20: lint, format check, typecheck, Vitest and the Next.js build. On Node 24: Vitest and `pnpm build:vinext`, the build that production runs. Neither job deploys; `deploy.yml` does that after they pass.
 
 ## Contributing
 

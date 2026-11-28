@@ -40,6 +40,8 @@ export const metadata: Metadata = {
 
 import { breadcrumbJsonLd } from "@/lib/seo/metadata-helpers";
 
+const lastUpdated = new Date().toLocaleDateString();
+
 export default function PrivacyPage() {
   const jsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
@@ -60,7 +62,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="font-mono mt-4 text-xs uppercase tracking-[0.14em] text-paper/60">
-              Last updated: {new Date().toLocaleDateString()}
+              Last updated: {lastUpdated}
             </p>
 
             <div className="article-body mt-10">

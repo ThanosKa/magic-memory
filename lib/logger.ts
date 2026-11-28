@@ -29,11 +29,11 @@ const CONSOLE_DESTINATION: DestinationStream = {
   write(line) {
     const level = LEVEL_PATTERN.exec(line)?.[1] ?? "info";
     const text = line.trimEnd();
-    /* eslint-disable no-console -- the one place server logs reach the console */
+    /* oxlint-disable no-console -- the one place server logs reach the console */
     if (ERROR_LEVELS.has(level)) console.error(text);
     else if (level === "warn") console.warn(text);
     else console.log(text);
-    /* eslint-enable no-console */
+    /* oxlint-enable no-console */
   },
 };
 

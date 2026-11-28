@@ -21,7 +21,6 @@ vi.mock("react-dropzone", () => ({
 }))
 
 vi.mock("next/image", () => ({
-  // eslint-disable-next-line @next/next/no-img-element
   default: (props: { src: string; alt: string }) => <img src={props.src} alt={props.alt} />,
 }))
 

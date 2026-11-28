@@ -25,7 +25,7 @@ const RULES: Rule[] = [
   },
   {
     name: "dark: variant (theming happens in tokens only)",
-    pattern: /(?<![\w-])dark:/g,
+    pattern: /(?<![\w-])dark:(?=\S)/g,
   },
 ]
 
@@ -46,7 +46,8 @@ const DARK_SELECTOR = ':root, :root[data-theme="dark"]'
 const LIGHT_SELECTOR = ':root[data-theme="light"]'
 const PALETTE = ["--ink", "--surface", "--surface-2", "--surface-3", "--paper", "--paper-deep", "--ember"]
 
-function declarations(css: string, selector: string): Record<string, string> {
+function declarations(source: string, selector: string): Record<string, string> {
+  const css = source.replace(/,\n/g, ", ")
   const start = css.indexOf(`\n${selector} {`)
   if (start === -1) return {}
   const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start))
