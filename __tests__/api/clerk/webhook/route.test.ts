@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { POST } from "@/app/api/clerk/webhook/route";
 import { sendWelcomeEmail } from "@/lib/email";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { provisionUser } from "@/lib/users";
 
 vi.mock("@/lib/supabase/server");

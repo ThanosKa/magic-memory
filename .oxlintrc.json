@@ -171,6 +171,12 @@
         "typescript/no-non-null-assertion": "off",
         "nextjs/no-img-element": "off"
       }
+    },
+    {
+      "files": ["worker/index.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
     }
   ]
 }

@@ -8,6 +8,7 @@ import { PRINT_FRAME_CLASS } from "@/components/layout/film";
 import { cn } from "@/lib/utils";
 
 declare module "react" {
+  // oxlint-disable-next-line typescript/consistent-type-definitions -- augments react's CSSProperties type
   interface CSSProperties {
     "--split"?: string;
   }

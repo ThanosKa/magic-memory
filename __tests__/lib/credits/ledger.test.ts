@@ -1,5 +1,5 @@
 import { describe, it, expect, expectTypeOf, vi, beforeEach } from "vitest";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import {
   asClerkUserId,
   asUserId,
@@ -14,7 +14,7 @@ import type {
 } from "@/lib/credits/ledger-db";
 
 vi.mock("@/lib/logger", () => ({
-  default: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
+  logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
 }));
 
 type Answer = { data: unknown; error: string | null } | Error;

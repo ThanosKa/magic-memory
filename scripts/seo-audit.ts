@@ -1,19 +1,19 @@
 import fs from "fs";
 import path from "path";
 
-interface SEOCheck {
+type SEOCheck = {
   name: string;
   description: string;
   check: (content: string, filePath: string) => boolean;
   severity: "error" | "warning";
-}
+};
 
-interface AuditResult {
+type AuditResult = {
   file: string;
   passed: string[];
   failed: string[];
   warnings: string[];
-}
+};
 
 function pageMetadataCall(content: string): string | null {
   const start = content.indexOf("pageMetadata(");

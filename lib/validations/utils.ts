@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { z, ZodError } from "zod";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 export async function parseRequestBody<T extends z.ZodType>({
   request,

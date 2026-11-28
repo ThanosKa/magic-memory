@@ -4,7 +4,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { POST } from "@/app/api/stripe/webhook/route";
 import { CREDIT_PACKAGES } from "@/lib/constants";
 import { sendPurchaseEmail } from "@/lib/email";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 vi.mock("@/lib/supabase/server");
 vi.mock("@/lib/logger");

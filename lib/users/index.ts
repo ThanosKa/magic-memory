@@ -1,4 +1,4 @@
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const SIGNUP_CREDITS = 1;

@@ -260,8 +260,6 @@ export function RestoreUploader() {
       const restoreData = await restoreResponse.json();
 
       if (!restoreData.success) {
-        console.error("Restore failed", restoreData.error);
-
         if (restoreData.error?.includes("No credits")) {
           setError({ type: "out_of_credits", message: restoreData.error });
         } else if (restoreResponse.status === 401) {
@@ -279,8 +277,7 @@ export function RestoreUploader() {
       setStage("complete");
       completeProgress();
       mutate("/api/credits");
-    } catch (err) {
-      console.error("Restore error", err);
+    } catch {
       setError({
         type: "generic",
         message: FRIENDLY_RESTORE_ERROR,

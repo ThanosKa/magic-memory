@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { POST } from "@/app/api/vitals/route";
 
 function vitalsRequest(rating: "good" | "needs-improvement" | "poor") {

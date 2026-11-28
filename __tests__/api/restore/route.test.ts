@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { POST } from "@/app/api/restore/route";
 import { getRedisClient } from "@/lib/redis";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import type { CreditLedger } from "@/lib/credits/ledger";
 
 const ledger = vi.hoisted(() => ({

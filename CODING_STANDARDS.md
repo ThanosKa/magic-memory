@@ -1,6 +1,6 @@
 # Coding Standards
 
-The rules every diff in this repo is checked against, one per line. Writing code: every rule that touches the files you change holds before you finish. Reviewing: check the diff against every rule in turn. Lint enforces `any`, type assertions (`as const` aside), non-null `!`, `console`, exhaustive `switch`, positional parameters and comments: resolve each lint error in the code itself.
+The rules every diff in this repo is checked against, one per line. Writing code: every rule that touches the files you change holds before you finish. Reviewing: check the diff against every rule in turn. Lint enforces `any`, type assertions (`as const` aside), non-null `!`, `console`, exhaustive `switch`, positional parameters, comments, `type` over `interface`, named exports, no barrel files, `@/` imports and kebab-case file names: resolve each lint error in the code itself.
 
 ## API routes
 
@@ -9,7 +9,7 @@ The rules every diff in this repo is checked against, one per line. Writing code
 - Scope every query on user-owned rows by the `userId` from `auth()`, matched against `users.clerk_user_id`; the admin client bypasses row-level security, so this filter is the only protection.
 - Return `{ success: true, data }` or `{ success: false, error }`. The one exception is `create-checkout`, which returns `{ success: true, url }` because `components/pricing/pricing-cards.tsx` reads `data.url`.
 - Wrap the handler in try/catch and check `error` on every Supabase call.
-- Log server-side through `logger` from `lib/logger.ts`, context first: `logger.error({ userId, error: message }, "Failed to deduct credit")`. Pass `error.message`, because a raw `Error` under the `error` key serialises to `{}`. Client components use `console.error`.
+- Log server-side through `logger` from `lib/logger.ts`, context first: `logger.error({ userId, error: message }, "Failed to deduct credit")`. Pass `error.message`, because a raw `Error` under the `error` key serialises to `{}`. Client components do not log: show a toast or an error state.
 - Put writes that must land together in a SQL function called through `.rpc()`; the Supabase client has no transactions.
 
 ## TypeScript

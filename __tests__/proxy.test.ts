@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type NextFetchEvent, NextRequest } from "next/server";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { proxy } from "@/proxy";
 
 async function runProxy(path: string) {

@@ -3,7 +3,7 @@ import {
   type NextRequest,
   NextResponse,
 } from "next/server";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 const PROTECTED_ROUTES = [
   "/restore",

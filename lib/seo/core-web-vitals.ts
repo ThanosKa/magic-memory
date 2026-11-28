@@ -32,14 +32,7 @@ const sendToAnalytics = (metric: Metric): void => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
       keepalive: true,
-    }).catch(console.error);
-  }
-
-  if (process.env.NODE_ENV === "development") {
-    console.warn("[Web Vitals]", metric.name, {
-      value: Math.round(metric.value),
-      rating: metric.rating,
-    });
+    }).catch(() => undefined);
   }
 };
 
@@ -50,8 +43,8 @@ export function initWebVitals(): void {
     onLCP(sendToAnalytics);
     onCLS(sendToAnalytics);
     onINP(sendToAnalytics);
-  } catch (error) {
-    console.error("[Web Vitals] Error initializing:", error);
+  } catch {
+    return;
   }
 }
 

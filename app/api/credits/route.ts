@@ -3,7 +3,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
 import { findUser, provisionUser } from "@/lib/users";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { z } from "zod";
 
 const creditResponseSchema = z.object({
