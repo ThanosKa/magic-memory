@@ -1,9 +1,16 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
-import { getCanonicalUrl, getOgImageUrl, breadcrumbJsonLd } from "@/lib/seo/metadata-helpers";
+import {
+  getCanonicalUrl,
+  getOgImageUrl,
+  breadcrumbJsonLd,
+} from "@/lib/seo/metadata-helpers";
 import { blogPosts, getBlogPost } from "@/lib/blog/posts";
-import { listicleItemListJsonLd, listicleFaqJsonLd } from "@/lib/seo/listicle-schema";
+import {
+  listicleItemListJsonLd,
+  listicleFaqJsonLd,
+} from "@/lib/seo/listicle-schema";
 import { BlogPostLayout } from "@/components/blog/blog-post-layout";
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://magic-memory.dev";
@@ -15,8 +22,14 @@ import { RestoreOldFamilyPhotosTipsContent } from "@/lib/blog/posts/restore-old-
 import { PhotoRestorationBeforeAfterContent } from "@/lib/blog/posts/photo-restoration-before-after";
 import { AIPhotoRestorationVsPhotoshopContent } from "@/lib/blog/posts/ai-photo-restoration-vs-photoshop";
 
-const Header = dynamic(() => import("@/components/header").then((m) => m.Header), { ssr: true });
-const Footer = dynamic(() => import("@/components/footer").then((m) => m.Footer), { ssr: true });
+const Header = dynamic(
+  () => import("@/components/header").then((m) => m.Header),
+  { ssr: true },
+);
+const Footer = dynamic(
+  () => import("@/components/footer").then((m) => m.Footer),
+  { ssr: true },
+);
 
 const contentMap: Record<string, React.ComponentType> = {
   "how-to-restore-old-photos": HowToRestoreOldPhotosContent,
@@ -35,7 +48,9 @@ export async function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
@@ -51,7 +66,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified,
-      images: [{ url: getOgImageUrl(), width: 1200, height: 630, alt: post.title }],
+      images: [
+        { url: getOgImageUrl(), width: 1200, height: 630, alt: post.title },
+      ],
     },
     twitter: {
       card: "summary_large_image",

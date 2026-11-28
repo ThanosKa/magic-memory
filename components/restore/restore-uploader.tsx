@@ -39,7 +39,7 @@ async function loadImage(file: File): Promise<HTMLImageElement> {
 }
 
 async function compressImage(
-  file: File
+  file: File,
 ): Promise<{ file: File; width: number; height: number }> {
   const img = await loadImage(file);
   const origWidth = img.width;
@@ -87,7 +87,7 @@ async function compressImage(
       },
       "image/jpeg",
       0.9,
-    )
+    ),
   );
 
   canvas.width = 0;
@@ -138,7 +138,7 @@ export function RestoreUploader() {
   }, [creditsError]);
 
   const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(
-    null
+    null,
   );
 
   const clearProgressInterval = useCallback(() => {
@@ -197,8 +197,11 @@ export function RestoreUploader() {
 
       setIsPreparing(true);
       try {
-        const { file: processedFile, width, height } =
-          await compressImage(selectedFile);
+        const {
+          file: processedFile,
+          width,
+          height,
+        } = await compressImage(selectedFile);
         setFile(processedFile);
         setPreview(URL.createObjectURL(processedFile));
         setRestoredImage(null);
@@ -208,13 +211,14 @@ export function RestoreUploader() {
       } catch {
         setError({
           type: "generic",
-          message: "Could not process this image. Please try a different photo.",
+          message:
+            "Could not process this image. Please try a different photo.",
         });
       } finally {
         setIsPreparing(false);
       }
     },
-    [preview]
+    [preview],
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -406,7 +410,11 @@ export function RestoreUploader() {
             <BeforeAfterSlider
               key={restoredImage}
               before={{ src: preview, alt: "Original photo", label: "Before" }}
-              after={{ src: restoredImage, alt: "Restored photo", label: "After" }}
+              after={{
+                src: restoredImage,
+                alt: "Restored photo",
+                label: "After",
+              }}
               aspectRatio={aspectRatio}
               sizes="(max-width: 1024px) 100vw, 58vw"
               unoptimized
@@ -445,7 +453,11 @@ export function RestoreUploader() {
                     <Download aria-hidden="true" />
                     Download
                   </Button>
-                  <Button variant="outline" size="lg" onClick={handleRestoreAnother}>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={handleRestoreAnother}
+                  >
                     <RefreshCw aria-hidden="true" />
                     Restore Another Photo
                   </Button>

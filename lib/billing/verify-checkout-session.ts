@@ -1,6 +1,10 @@
 import { z } from "zod";
 import type Stripe from "stripe";
-import { CREDIT_PACKAGES, isPackageType, type PackageType } from "@/lib/constants";
+import {
+  CREDIT_PACKAGES,
+  isPackageType,
+  type PackageType,
+} from "@/lib/constants";
 
 const stripeMetadataSchema = z.object({
   userId: z.string().min(1),

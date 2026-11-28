@@ -1,6 +1,10 @@
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { faqPageJsonLd, breadcrumbJsonLd, useCaseSoftwareJsonLd } from "@/lib/seo/metadata-helpers";
+import {
+  faqPageJsonLd,
+  breadcrumbJsonLd,
+  useCaseSoftwareJsonLd,
+} from "@/lib/seo/metadata-helpers";
 import { JsonLd } from "@/components/seo/json-ld";
 import { UseCaseHero } from "@/components/use-case/use-case-hero";
 import { UseCaseHowItWorks } from "@/components/use-case/use-case-how-it-works";
@@ -11,8 +15,14 @@ import { UseCaseFAQ } from "@/components/use-case/use-case-faq";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import type { FAQItem } from "@/lib/seo/faq-data";
 
-const Header = dynamic(() => import("@/components/header").then((m) => m.Header), { ssr: true });
-const Footer = dynamic(() => import("@/components/footer").then((m) => m.Footer), { ssr: true });
+const Header = dynamic(
+  () => import("@/components/header").then((m) => m.Header),
+  { ssr: true },
+);
+const Footer = dynamic(
+  () => import("@/components/footer").then((m) => m.Footer),
+  { ssr: true },
+);
 
 export const metadata: Metadata = pageMetadata({
   path: "/enhance-old-photos",
@@ -27,7 +37,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "Enhance Old Photos With AI",
-    description: "Improve clarity and detail in old photos. Results in seconds.",
+    description:
+      "Improve clarity and detail in old photos. Results in seconds.",
   },
 });
 
@@ -38,7 +49,8 @@ const faqs: FAQItem[] = [
       "Restoration implies bringing something back to its original state — fixing damage, recovering what was lost. Enhancement means improving quality beyond what the original captured — making a decent photo better, a good portrait sharper. In practice, GFPGAN does both simultaneously: it recovers lost detail (restoration) and improves the apparent resolution of faces (enhancement). Most people searching 'enhance old photos' want both.",
   },
   {
-    question: "Does AI photo enhancement add detail that wasn't in the original?",
+    question:
+      "Does AI photo enhancement add detail that wasn't in the original?",
     answer:
       "GFPGAN recovers detail that was present in the original scene but not captured well due to film limitations, poor focus, or degradation over time. It does not invent detail that was never there — it reconstructs plausible detail based on what the surrounding face structure implies. For most portrait photos, this results in a significantly more realistic and sharp-looking image.",
   },
@@ -86,16 +98,28 @@ export default function EnhanceOldPhotosPage() {
         <UseCaseArticle>
           <h2>Enhancement vs. Restoration</h2>
           <p>
-            The distinction matters practically. If you are searching for photo enhancement, you likely have a photo that is okay but not great — perhaps slightly soft, lacking fine detail, or below the quality you want for printing or sharing.
+            The distinction matters practically. If you are searching for photo
+            enhancement, you likely have a photo that is okay but not great —
+            perhaps slightly soft, lacking fine detail, or below the quality you
+            want for printing or sharing.
           </p>
           <p>
-            GFPGAN does both at once. It recovers lost detail from degradation (restoration) and improves the apparent sharpness and quality of the face (enhancement). For most photos, this means faces go from looking like old photographs to looking like modern, sharp portraits.
+            GFPGAN does both at once. It recovers lost detail from degradation
+            (restoration) and improves the apparent sharpness and quality of the
+            face (enhancement). For most photos, this means faces go from
+            looking like old photographs to looking like modern, sharp
+            portraits.
           </p>
 
           <h2>Who Enhances Old Photos</h2>
           <ul className="list-disc pl-5">
-            <li>People digitizing photo albums who want the best possible quality</li>
-            <li>Anyone printing photos larger than 5x7 and needing sharp source material</li>
+            <li>
+              People digitizing photo albums who want the best possible quality
+            </li>
+            <li>
+              Anyone printing photos larger than 5x7 and needing sharp source
+              material
+            </li>
             <li>Genealogists building visual family histories</li>
             <li>People creating memorial displays or tribute books</li>
           </ul>
@@ -108,7 +132,10 @@ export default function EnhanceOldPhotosPage() {
           links={[
             { href: "/fix-blurry-photos", label: "Fix Blurry Photos" },
             { href: "/restore-old-photos", label: "Restore Old Photos" },
-            { href: "/restore-portrait-photos", label: "Restore Portrait Photos" },
+            {
+              href: "/restore-portrait-photos",
+              label: "Restore Portrait Photos",
+            },
           ]}
         />
 

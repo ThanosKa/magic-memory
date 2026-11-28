@@ -12,12 +12,12 @@ import { ThemedToaster } from "@/components/theme/themed-toaster";
 const ConditionalClerkProvider = dynamic(
   () =>
     import("@/components/providers/clerk-provider").then(
-      (m) => m.ConditionalClerkProvider
+      (m) => m.ConditionalClerkProvider,
     ),
   {
     ssr: true,
     loading: () => <LoadingSpinner className="mx-auto my-6" />,
-  }
+  },
 );
 
 const WebVitalsTracker = dynamic(
@@ -26,7 +26,7 @@ const WebVitalsTracker = dynamic(
   {
     ssr: true,
     loading: () => <LoadingSpinner className="mx-auto my-4" />,
-  }
+  },
 );
 
 const CookieConsent = dynamic(
@@ -34,7 +34,7 @@ const CookieConsent = dynamic(
   {
     ssr: true,
     loading: () => <LoadingSpinner className="mx-auto my-4" />,
-  }
+  },
 );
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://magic-memory.dev";
@@ -156,7 +156,8 @@ export default function RootLayout({
                       lowPrice: "9.99",
                       highPrice: "29.99",
                       offerCount: 3,
-                      description: "Three one-time credit packs from €9.99 to €29.99 (credits never expire)",
+                      description:
+                        "Three one-time credit packs from €9.99 to €29.99 (credits never expire)",
                     },
                     featureList: [
                       "AI-powered face restoration with GFPGAN (CVPR 2021)",

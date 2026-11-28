@@ -18,7 +18,7 @@ export async function parseRequestBody<T extends z.ZodType>({
     if (!parsed.success) {
       logger.warn(
         { errors: parsed.error.flatten() },
-        "Request validation failed"
+        "Request validation failed",
       );
       return {
         success: false,
@@ -28,7 +28,7 @@ export async function parseRequestBody<T extends z.ZodType>({
             error: "Validation failed",
             details: parsed.error.flatten().fieldErrors,
           },
-          { status: 400 }
+          { status: 400 },
         ),
       };
     }
@@ -40,13 +40,19 @@ export async function parseRequestBody<T extends z.ZodType>({
       success: false,
       error: NextResponse.json(
         { success: false, error: "Invalid JSON body" },
-        { status: 400 }
+        { status: 400 },
       ),
     };
   }
 }
 
-export function createApiResponse<T>({ data, status = 200 }: { data: T; status?: number }): NextResponse {
+export function createApiResponse<T>({
+  data,
+  status = 200,
+}: {
+  data: T;
+  status?: number;
+}): NextResponse {
   return NextResponse.json({ success: true, data }, { status });
 }
 

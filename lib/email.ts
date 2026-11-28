@@ -5,7 +5,13 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM_EMAIL = "Magic Memory <hello@notifications.app-whisper.com>";
 
-export async function sendWelcomeEmail({ to, name }: { to: string; name: string | null }) {
+export async function sendWelcomeEmail({
+  to,
+  name,
+}: {
+  to: string;
+  name: string | null;
+}) {
   try {
     const firstName = name?.split(" ")[0] || null;
     const greeting = firstName
@@ -27,7 +33,10 @@ export async function sendWelcomeEmail({ to, name }: { to: string; name: string 
     logger.info({ to }, "Welcome email sent");
     return true;
   } catch (err) {
-    logger.error({ error: err instanceof Error ? err.message : err, to }, "Exception sending welcome email");
+    logger.error(
+      { error: err instanceof Error ? err.message : err, to },
+      "Exception sending welcome email",
+    );
     return false;
   }
 }
@@ -59,7 +68,10 @@ export async function sendPurchaseEmail({
     logger.info({ to, packageName, credits }, "Purchase email sent");
     return true;
   } catch (err) {
-    logger.error({ error: err instanceof Error ? err.message : err, to }, "Exception sending purchase email");
+    logger.error(
+      { error: err instanceof Error ? err.message : err, to },
+      "Exception sending purchase email",
+    );
     return false;
   }
 }
@@ -74,7 +86,8 @@ const LINE = "#282623";
 const PRINT_LINE = "#d3cbbd";
 const PRINT_MUTED = "#5c544a";
 
-const SANS = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
+const SANS =
+  "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
 const SERIF = "'Instrument Serif',Georgia,'Times New Roman',serif";
 const MONO = "'JetBrains Mono',Menlo,Consolas,monospace";
 
@@ -160,7 +173,15 @@ function step({ number, text }: { number: string; text: string }) {
   </tr>`;
 }
 
-function receiptRow({ name, value, isLast }: { name: string; value: string; isLast: boolean }) {
+function receiptRow({
+  name,
+  value,
+  isLast,
+}: {
+  name: string;
+  value: string;
+  isLast: boolean;
+}) {
   const border = isLast ? "" : `border-bottom:1px solid ${PRINT_LINE};`;
   return `<tr>
     <td style="padding:12px 0;${border}font-size:14px;line-height:20px;color:${PRINT_MUTED};">${name}</td>
@@ -170,7 +191,9 @@ function receiptRow({ name, value, isLast }: { name: string; value: string; isLa
 
 function buildWelcomeHtml(name: string | null): string {
   const firstName = firstNameOf(name);
-  const title = firstName ? `Welcome, <em>${firstName}.</em>` : "Welcome to <em>Magic Memory.</em>";
+  const title = firstName
+    ? `Welcome, <em>${firstName}.</em>`
+    : "Welcome to <em>Magic Memory.</em>";
 
   return layout(`
     ${label("AI photo restoration")}

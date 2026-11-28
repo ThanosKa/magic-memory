@@ -37,7 +37,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "Restore Vintage Photos With AI",
-    description: "Restore 1920s–1970s vintage photos. Film grain and sepia handled well.",
+    description:
+      "Restore 1920s–1970s vintage photos. Film grain and sepia handled well.",
   },
 });
 

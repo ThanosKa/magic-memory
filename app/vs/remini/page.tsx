@@ -10,8 +10,14 @@ import { ComparisonTable } from "@/components/competitor/comparison-table";
 import { competitors } from "@/lib/competitors/data";
 import type { FAQItem } from "@/lib/seo/faq-data";
 
-const Header = dynamic(() => import("@/components/header").then((m) => m.Header), { ssr: true });
-const Footer = dynamic(() => import("@/components/footer").then((m) => m.Footer), { ssr: true });
+const Header = dynamic(
+  () => import("@/components/header").then((m) => m.Header),
+  { ssr: true },
+);
+const Footer = dynamic(
+  () => import("@/components/footer").then((m) => m.Footer),
+  { ssr: true },
+);
 
 export const metadata: Metadata = pageMetadata({
   path: "/vs/remini",
@@ -20,7 +26,8 @@ export const metadata: Metadata = pageMetadata({
     "Remini and MyHeritage sell subscriptions; Magic Memory sells one-time packs from €9.99. A 2026 side-by-side on pricing, free tiers, platform and privacy.",
   social: {
     title: "Remini vs Magic Memory vs MyHeritage 2026 — Pricing & Quality",
-    description: "Pricing, free tiers, and platform comparison for the three most-searched AI photo restoration tools in 2026.",
+    description:
+      "Pricing, free tiers, and platform comparison for the three most-searched AI photo restoration tools in 2026.",
     imageAlt: "Magic Memory vs Remini vs MyHeritage",
   },
 });
@@ -34,12 +41,14 @@ const faqs: FAQItem[] = [
       "Remini is the better pick if you want a mobile app with strong daily-use enhancement features and don't mind a recurring subscription. MyHeritage Photo Enhancer is better if you already use MyHeritage for genealogy or want its Photo subscription for all its AI photo tools. Neither is the cheapest option for users who only want photo restoration — that's typically Magic Memory at €9.99 one-time for 20 credits.",
   },
   {
-    question: "Remini vs Magic Memory: which has better photo restoration quality?",
+    question:
+      "Remini vs Magic Memory: which has better photo restoration quality?",
     answer:
       "Both deliver strong face restoration results. Magic Memory uses GFPGAN, a model published in peer-reviewed research (CVPR 2021) specifically designed for face restoration. Remini uses a proprietary model. For portrait and face restoration specifically, both produce high-quality results. The meaningful differences are pricing, platform, and privacy — not raw restoration quality.",
   },
   {
-    question: "Which is cheaper for 10–20 photos: Remini, MyHeritage, or Magic Memory?",
+    question:
+      "Which is cheaper for 10–20 photos: Remini, MyHeritage, or Magic Memory?",
     answer:
       "For a handful of photos, Magic Memory usually costs least. Remini and MyHeritage both charge a recurring subscription for as long as you keep it. A user restoring 10–20 photos pays €9.99 once on Magic Memory (the 20-credit Starter pack, credits never expire); 50 photos fit in the €19.99 Growth pack.",
   },
@@ -112,105 +121,184 @@ export default function VsReminiPage() {
       <main className="flex-1">
         <section className="pb-24 pt-10 md:pb-32 md:pt-14">
           <PageContainer>
-          <div className="max-w-4xl">
-            <nav className="mb-10 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
-              <Link href="/" className="mm-underline hover:text-paper">Home</Link>
-              <span>/</span>
-              <span className="text-paper">Magic Memory vs Remini</span>
-            </nav>
+            <div className="max-w-4xl">
+              <nav className="mb-10 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
+                <Link href="/" className="mm-underline hover:text-paper">
+                  Home
+                </Link>
+                <span>/</span>
+                <span className="text-paper">Magic Memory vs Remini</span>
+              </nav>
 
-            <h1 className="font-serif text-balance mb-8 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] tracking-[-0.02em] text-paper">
-              Remini vs Magic Memory vs MyHeritage Photo Enhancer (2026)
-            </h1>
+              <h1 className="font-serif text-balance mb-8 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] tracking-[-0.02em] text-paper">
+                Remini vs Magic Memory vs MyHeritage Photo Enhancer (2026)
+              </h1>
 
-            <p className="text-lg leading-[1.6] text-paper/70 mb-8">
-              The three most-searched AI photo restoration tools in 2026, compared on the dimensions that actually matter for occasional users: <strong>price for 10–20 photos</strong>, <strong>free-tier limits</strong>, <strong>platform</strong>, and <strong>where your photos end up</strong>. <em>Pricing verified 2026-05-19.</em>
-            </p>
+              <p className="text-lg leading-[1.6] text-paper/70 mb-8">
+                The three most-searched AI photo restoration tools in 2026,
+                compared on the dimensions that actually matter for occasional
+                users: <strong>price for 10–20 photos</strong>,{" "}
+                <strong>free-tier limits</strong>, <strong>platform</strong>,
+                and <strong>where your photos end up</strong>.{" "}
+                <em>Pricing verified 2026-05-19.</em>
+              </p>
 
-            <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6 mb-10 overflow-x-auto">
-              <h2 className="font-serif text-2xl text-paper mb-4">Quick three-way table</h2>
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="py-2 text-left font-semibold"></th>
-                    <th className="py-2 text-left font-semibold text-ember">Magic Memory</th>
-                    <th className="py-2 text-left font-semibold">Remini</th>
-                    <th className="py-2 text-left font-semibold">MyHeritage</th>
-                  </tr>
-                </thead>
-                <tbody className="text-paper/70">
-                  <tr className="border-b border-border"><td className="py-2 font-medium text-paper">Cheapest paid</td><td className="py-2">€9.99 one-time</td><td className="py-2">In-app subscription</td><td className="py-2">Photo subscription</td></tr>
-                  <tr className="border-b border-border"><td className="py-2 font-medium text-paper">Free tier</td><td className="py-2">None</td><td className="py-2">Check in the app</td><td className="py-2">Limited; number not stated</td></tr>
-                  <tr className="border-b border-border"><td className="py-2 font-medium text-paper">Platform</td><td className="py-2">Web (any device)</td><td className="py-2">Phone app, web</td><td className="py-2">Web, mobile app</td></tr>
-                  <tr className="border-b border-border"><td className="py-2 font-medium text-paper">Bundled with…</td><td className="py-2">Nothing</td><td className="py-2">Editing tools</td><td className="py-2">Genealogy tools</td></tr>
-                  <tr><td className="py-2 font-medium text-paper">Photos stored?</td><td className="py-2">No</td><td className="py-2">See its privacy policy</td><td className="py-2">See its privacy policy</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-6 mb-12">
-              <h2 className="font-serif text-2xl text-paper mb-3">TL;DR</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <p className="font-semibold text-ember mb-2">Choose Magic Memory if you:</p>
-                  <ul className="space-y-1 text-sm text-paper/70">
-                    <li>→ Want web access on any device</li>
-                    <li>→ Restore photos occasionally</li>
-                    <li>→ Prefer one-time payment</li>
-                    <li>→ Value photo privacy</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="font-semibold mb-2">Choose Remini if you:</p>
-                  <ul className="space-y-1 text-sm text-paper/70">
-                    <li>→ Want a full mobile editing app</li>
-                    <li>→ Need video enhancement</li>
-                    <li>→ Use it daily (subscription value)</li>
-                  </ul>
-                </div>
+              <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6 mb-10 overflow-x-auto">
+                <h2 className="font-serif text-2xl text-paper mb-4">
+                  Quick three-way table
+                </h2>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="py-2 text-left font-semibold"></th>
+                      <th className="py-2 text-left font-semibold text-ember">
+                        Magic Memory
+                      </th>
+                      <th className="py-2 text-left font-semibold">Remini</th>
+                      <th className="py-2 text-left font-semibold">
+                        MyHeritage
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-paper/70">
+                    <tr className="border-b border-border">
+                      <td className="py-2 font-medium text-paper">
+                        Cheapest paid
+                      </td>
+                      <td className="py-2">€9.99 one-time</td>
+                      <td className="py-2">In-app subscription</td>
+                      <td className="py-2">Photo subscription</td>
+                    </tr>
+                    <tr className="border-b border-border">
+                      <td className="py-2 font-medium text-paper">Free tier</td>
+                      <td className="py-2">None</td>
+                      <td className="py-2">Check in the app</td>
+                      <td className="py-2">Limited; number not stated</td>
+                    </tr>
+                    <tr className="border-b border-border">
+                      <td className="py-2 font-medium text-paper">Platform</td>
+                      <td className="py-2">Web (any device)</td>
+                      <td className="py-2">Phone app, web</td>
+                      <td className="py-2">Web, mobile app</td>
+                    </tr>
+                    <tr className="border-b border-border">
+                      <td className="py-2 font-medium text-paper">
+                        Bundled with…
+                      </td>
+                      <td className="py-2">Nothing</td>
+                      <td className="py-2">Editing tools</td>
+                      <td className="py-2">Genealogy tools</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 font-medium text-paper">
+                        Photos stored?
+                      </td>
+                      <td className="py-2">No</td>
+                      <td className="py-2">See its privacy policy</td>
+                      <td className="py-2">See its privacy policy</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </div>
 
-            <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">Quick Comparison</h2>
-            <div className="mb-12">
-              <ComparisonTable competitorName="Remini" features={remini.features} />
-            </div>
-
-            <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">Detailed Comparison</h2>
-            <div className="space-y-6 mb-12">
-              {detailedComparison.map((row) => (
-                <div key={row.category} className="rounded-2xl border border-border bg-card p-6">
-                  <h3 className="font-semibold mb-3">{row.category}</h3>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <p className="text-xs font-semibold text-ember mb-1 uppercase tracking-wide">Magic Memory</p>
-                      <p className="text-sm text-paper/70">{row.magicMemory}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold mb-1 uppercase tracking-wide text-paper/70">Remini</p>
-                      <p className="text-sm text-paper/70">{row.remini}</p>
-                    </div>
+              <div className="rounded-2xl border border-border bg-card p-6 mb-12">
+                <h2 className="font-serif text-2xl text-paper mb-3">TL;DR</h2>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="font-semibold text-ember mb-2">
+                      Choose Magic Memory if you:
+                    </p>
+                    <ul className="space-y-1 text-sm text-paper/70">
+                      <li>→ Want web access on any device</li>
+                      <li>→ Restore photos occasionally</li>
+                      <li>→ Prefer one-time payment</li>
+                      <li>→ Value photo privacy</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="font-semibold mb-2">Choose Remini if you:</p>
+                    <ul className="space-y-1 text-sm text-paper/70">
+                      <li>→ Want a full mobile editing app</li>
+                      <li>→ Need video enhancement</li>
+                      <li>→ Use it daily (subscription value)</li>
+                    </ul>
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
 
-            <h2 className="font-serif mb-8 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">Frequently Asked Questions</h2>
-            <div className="space-y-4 mb-12">
-              {faqs.map((faq, i) => (
-                <div key={i} className="border-b border-border pb-4 last:border-0">
-                  <h3 className="font-semibold mb-2">{faq.question}</h3>
-                  <p className="text-paper/70 text-sm">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
+              <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                Quick Comparison
+              </h2>
+              <div className="mb-12">
+                <ComparisonTable
+                  competitorName="Remini"
+                  features={remini.features}
+                />
+              </div>
 
-            <div className="flex flex-wrap gap-4 text-sm text-paper/70">
-              <Link href="/alternatives/remini" className="mm-underline hover:text-paper">Remini Alternative →</Link>
-              <Link href="/alternatives" className="mm-underline hover:text-paper">All Alternatives →</Link>
-              <Link href="/pricing" className="mm-underline hover:text-paper">View Magic Memory Pricing →</Link>
+              <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                Detailed Comparison
+              </h2>
+              <div className="space-y-6 mb-12">
+                {detailedComparison.map((row) => (
+                  <div
+                    key={row.category}
+                    className="rounded-2xl border border-border bg-card p-6"
+                  >
+                    <h3 className="font-semibold mb-3">{row.category}</h3>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <p className="text-xs font-semibold text-ember mb-1 uppercase tracking-wide">
+                          Magic Memory
+                        </p>
+                        <p className="text-sm text-paper/70">
+                          {row.magicMemory}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold mb-1 uppercase tracking-wide text-paper/70">
+                          Remini
+                        </p>
+                        <p className="text-sm text-paper/70">{row.remini}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <h2 className="font-serif mb-8 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-4 mb-12">
+                {faqs.map((faq, i) => (
+                  <div
+                    key={i}
+                    className="border-b border-border pb-4 last:border-0"
+                  >
+                    <h3 className="font-semibold mb-2">{faq.question}</h3>
+                    <p className="text-paper/70 text-sm">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-4 text-sm text-paper/70">
+                <Link
+                  href="/alternatives/remini"
+                  className="mm-underline hover:text-paper"
+                >
+                  Remini Alternative →
+                </Link>
+                <Link
+                  href="/alternatives"
+                  className="mm-underline hover:text-paper"
+                >
+                  All Alternatives →
+                </Link>
+                <Link href="/pricing" className="mm-underline hover:text-paper">
+                  View Magic Memory Pricing →
+                </Link>
+              </div>
             </div>
-          </div>
           </PageContainer>
         </section>
 

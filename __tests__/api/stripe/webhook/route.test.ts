@@ -27,7 +27,7 @@ vi.mock("stripe", () => {
 
 function createMockRequest(
   body: string,
-  signature = "valid_signature"
+  signature = "valid_signature",
 ): NextRequest {
   return {
     text: () => Promise.resolve(body),
@@ -116,7 +116,10 @@ describe("POST /api/stripe/webhook", () => {
       return POST(createMockRequest("{}"));
     }
 
-    function useGrantResult(result: { data: boolean | null; error: { message: string } | null }) {
+    function useGrantResult(result: {
+      data: boolean | null;
+      error: { message: string } | null;
+    }) {
       const rpc = vi.fn().mockResolvedValue(result);
       vi.mocked(getSupabaseAdminClient).mockReturnValue({
         rpc,
@@ -167,7 +170,7 @@ describe("POST /api/stripe/webhook", () => {
       expect(response.status).toBe(200);
       expect(rpc).toHaveBeenCalledWith(
         "grant_purchase_credits",
-        expect.objectContaining({ p_credits: 25 })
+        expect.objectContaining({ p_credits: 25 }),
       );
       expect(logger.warn).toHaveBeenCalledTimes(1);
       expect(logger.warn).toHaveBeenCalledWith(
@@ -178,7 +181,7 @@ describe("POST /api/stripe/webhook", () => {
           metadataCredits: 25,
           packCredits: CREDIT_PACKAGES.starter.credits,
         },
-        "Purchased credits differ from Credit pack"
+        "Purchased credits differ from Credit pack",
       );
       expect(sendPurchaseEmail).toHaveBeenCalledTimes(1);
     });
@@ -192,7 +195,10 @@ describe("POST /api/stripe/webhook", () => {
     });
 
     it("answers 500 when the grant fails, so Stripe redelivers", async () => {
-      useGrantResult({ data: null, error: { message: "database unavailable" } });
+      useGrantResult({
+        data: null,
+        error: { message: "database unavailable" },
+      });
 
       const response = await deliver();
       const data = await response.json();
@@ -215,7 +221,9 @@ describe("POST /api/stripe/webhook", () => {
       let logError: ReturnType<typeof vi.spyOn>;
 
       beforeEach(() => {
-        logError = vi.spyOn(logger, "error").mockImplementation(() => undefined);
+        logError = vi
+          .spyOn(logger, "error")
+          .mockImplementation(() => undefined);
         rpc = useGrantResult({ data: true, error: null });
       });
 
@@ -224,9 +232,8 @@ describe("POST /api/stripe/webhook", () => {
       async function expectRejected(
         overrides: Record<string, unknown>,
         message: string,
-        context: unknown
+        context: unknown,
       ) {
-
         const response = await deliver(overrides);
         const data = await response.json();
 
@@ -242,7 +249,7 @@ describe("POST /api/stripe/webhook", () => {
         await expectRejected(
           { payment_intent: null },
           "Missing payment intent in checkout session",
-          { sessionId: "cs_test_123" }
+          { sessionId: "cs_test_123" },
         );
       });
     });

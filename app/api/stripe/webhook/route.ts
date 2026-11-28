@@ -83,7 +83,9 @@ export async function POST(request: NextRequest) {
           packageType,
           credits: creditsToAdd,
           paymentIntent:
-            typeof session.payment_intent === "string" ? session.payment_intent : null,
+            typeof session.payment_intent === "string"
+              ? session.payment_intent
+              : null,
         },
         "Processing successful payment",
       );
@@ -97,7 +99,11 @@ export async function POST(request: NextRequest) {
 
       if (!grant.ok) {
         logger.error(
-          { userId, paymentId, error: grant.reason === "db_error" ? grant.message : grant.reason },
+          {
+            userId,
+            paymentId,
+            error: grant.reason === "db_error" ? grant.message : grant.reason,
+          },
           "Failed to grant purchased credits",
         );
         return NextResponse.json(

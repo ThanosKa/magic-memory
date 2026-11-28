@@ -38,7 +38,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "Restore Old Photos Online",
-    description: "Restore old photos online with AI, usually in under a minute. No subscription.",
+    description:
+      "Restore old photos online with AI, usually in under a minute. No subscription.",
   },
 });
 
@@ -129,28 +130,30 @@ export default function RestoreOldPhotosPage() {
             down dye layers, humidity causes paper warping and mold, physical
             handling creates scratches and creases, and early digitization
             produced low-resolution scans with heavy compression. Our guide to{" "}
-            <Link href="/glossary/photo-restoration">what photo restoration is</Link>{" "}
+            <Link href="/glossary/photo-restoration">
+              what photo restoration is
+            </Link>{" "}
             covers each type of damage, the repair steps and what each method
             costs.
           </p>
           <p>
             GFPGAN — developed by researchers at Tencent ARC and published at
             CVPR 2021 — addresses these issues in portraits specifically. It was
-            trained on FFHQ, a set of 70,000 high-quality face photos, giving it the
-            ability to reconstruct missing facial detail even when the original
-            photo is severely degraded.
+            trained on FFHQ, a set of 70,000 high-quality face photos, giving it
+            the ability to reconstruct missing facial detail even when the
+            original photo is severely degraded.
           </p>
           <p>
-            The model processes your photo, usually in under a minute, comparing the
-            degraded input against its learned model of how faces should look,
-            then reconstructing sharp edges, fine texture, and clear features
-            that were lost to time.
+            The model processes your photo, usually in under a minute, comparing
+            the degraded input against its learned model of how faces should
+            look, then reconstructing sharp edges, fine texture, and clear
+            features that were lost to time.
           </p>
 
           <h2>What AI Old Photo Restoration Fixes, and What It Does Not</h2>
           <p>
-            Magic Memory runs one model, GFPGAN v1.4, at 2x scale. That makes
-            it strong on people and honest about the rest:
+            Magic Memory runs one model, GFPGAN v1.4, at 2x scale. That makes it
+            strong on people and honest about the rest:
           </p>
           <ul className="space-y-3">
             <li className="flex gap-3">
@@ -182,11 +185,11 @@ export default function RestoreOldPhotosPage() {
 
           <h2>What It Costs and What Happens to Your Photo</h2>
           <p>
-            Credits come in one-time packs: 20 for €9.99, 60 for €19.99 or
-            120 for €29.99, which is €0.50, €0.33 or €0.25 a photo. They
-            never expire and there is no subscription. A credit is taken only
-            after a restoration succeeds, so a failed or timed-out run costs
-            nothing. See <Link href="/pricing">all packs on the pricing page</Link>.
+            Credits come in one-time packs: 20 for €9.99, 60 for €19.99 or 120
+            for €29.99, which is €0.50, €0.33 or €0.25 a photo. They never
+            expire and there is no subscription. A credit is taken only after a
+            restoration succeeds, so a failed or timed-out run costs nothing.
+            See <Link href="/pricing">all packs on the pricing page</Link>.
           </p>
           <p>
             Your upload is held in memory and sent to Replicate, the service

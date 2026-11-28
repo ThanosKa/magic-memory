@@ -95,7 +95,7 @@ describe("POST /api/stripe/create-checkout", () => {
       }),
     };
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     const originalPriceId = CREDIT_PACKAGES.starter.priceId;
@@ -140,7 +140,7 @@ describe("POST /api/stripe/create-checkout", () => {
       }),
     };
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     const originalPriceId = CREDIT_PACKAGES.starter.priceId;
@@ -170,7 +170,10 @@ describe("POST /api/stripe/create-checkout", () => {
       ReturnType<typeof auth>
     >);
 
-    const mockUser = { id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c", email: "kazakis.th@gmail.com" };
+    const mockUser = {
+      id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
+      email: "kazakis.th@gmail.com",
+    };
 
     const mockSupabase = {
       from: vi.fn().mockReturnValue({
@@ -182,7 +185,7 @@ describe("POST /api/stripe/create-checkout", () => {
       }),
     };
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     const originalPriceId = CREDIT_PACKAGES.growth.priceId;
@@ -203,7 +206,7 @@ describe("POST /api/stripe/create-checkout", () => {
           packageType: "growth",
           credits: "60",
         }),
-      })
+      }),
     );
 
     Object.defineProperty(CREDIT_PACKAGES.growth, "priceId", {

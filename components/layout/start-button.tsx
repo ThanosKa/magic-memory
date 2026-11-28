@@ -66,5 +66,11 @@ export function StartButton({
     );
   }
 
-  return <StartButtonWithClerk label={label} signedInLabel={signedInLabel} className={className} />;
+  return (
+    <StartButtonWithClerk
+      label={label}
+      signedInLabel={signedInLabel}
+      className={className}
+    />
+  );
 }

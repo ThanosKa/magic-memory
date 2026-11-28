@@ -43,9 +43,11 @@ function mockSupabaseWithUser(user: { paid_credits: number } | null) {
     from: vi.fn().mockReturnValue({
       select: vi.fn().mockReturnValue({
         eq: vi.fn().mockReturnValue({
-          maybeSingle: vi.fn().mockResolvedValue(
-            user ? { data: user, error: null } : { data: null, error: null }
-          ),
+          maybeSingle: vi
+            .fn()
+            .mockResolvedValue(
+              user ? { data: user, error: null } : { data: null, error: null },
+            ),
         }),
       }),
     }),
@@ -57,8 +59,12 @@ function mockSupabaseWithReadError(message: string) {
   const writeChain = {
     select: vi.fn().mockReturnThis(),
     eq: vi.fn().mockReturnThis(),
-    single: vi.fn().mockResolvedValue({ data: { paid_credits: 1 }, error: null }),
-    maybeSingle: vi.fn().mockResolvedValue({ data: { paid_credits: 1 }, error: null }),
+    single: vi
+      .fn()
+      .mockResolvedValue({ data: { paid_credits: 1 }, error: null }),
+    maybeSingle: vi
+      .fn()
+      .mockResolvedValue({ data: { paid_credits: 1 }, error: null }),
   };
   const table = {
     select: vi.fn().mockReturnValue({
@@ -98,7 +104,9 @@ describe("GET /api/credits", () => {
     >);
 
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabaseWithUser(null) as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabaseWithUser(null) as unknown as ReturnType<
+        typeof getSupabaseAdminClient
+      >,
     );
 
     mockClerkUserWithoutEmail();
@@ -118,7 +126,7 @@ describe("GET /api/credits", () => {
 
     const { supabase, table } = mockSupabaseWithReadError("fetch failed");
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      supabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      supabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     mockClerkUserWithEmail();
@@ -138,7 +146,7 @@ describe("GET /api/credits", () => {
     expect(table.update).not.toHaveBeenCalled();
     expect(logError).toHaveBeenCalledWith(
       { userId: "user_123", error: "fetch failed" },
-      "Failed to read user from database"
+      "Failed to read user from database",
     );
   });
 
@@ -148,7 +156,9 @@ describe("GET /api/credits", () => {
     >);
 
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabaseWithUser({ paid_credits: 50 }) as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabaseWithUser({ paid_credits: 50 }) as unknown as ReturnType<
+        typeof getSupabaseAdminClient
+      >,
     );
 
     const response = await GET();
@@ -167,7 +177,9 @@ describe("GET /api/credits", () => {
     >);
 
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabaseWithUser({ paid_credits: 0 }) as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabaseWithUser({ paid_credits: 0 }) as unknown as ReturnType<
+        typeof getSupabaseAdminClient
+      >,
     );
 
     const response = await GET();
@@ -185,8 +197,16 @@ describe("GET /api/credits", () => {
         users: {
           getUser: vi.fn().mockResolvedValue({
             emailAddresses: [
-              { id: "e1", emailAddress: "other@b.c", verification: { status: "unverified" } },
-              { id: "e2", emailAddress: "a@b.c", verification: { status: primaryStatus } },
+              {
+                id: "e1",
+                emailAddress: "other@b.c",
+                verification: { status: "unverified" },
+              },
+              {
+                id: "e2",
+                emailAddress: "a@b.c",
+                verification: { status: primaryStatus },
+              },
             ],
             primaryEmailAddressId: "e2",
             firstName: null,
@@ -197,13 +217,22 @@ describe("GET /api/credits", () => {
     }
 
     async function load() {
-      vi.mocked(auth).mockResolvedValue({ userId: "user_123" } as Awaited<ReturnType<typeof auth>>);
+      vi.mocked(auth).mockResolvedValue({ userId: "user_123" } as Awaited<
+        ReturnType<typeof auth>
+      >);
       vi.mocked(getSupabaseAdminClient).mockReturnValue(
-        mockSupabaseWithUser(null) as unknown as ReturnType<typeof getSupabaseAdminClient>
+        mockSupabaseWithUser(null) as unknown as ReturnType<
+          typeof getSupabaseAdminClient
+        >,
       );
       vi.mocked(provisionUser).mockResolvedValueOnce({
         ok: true,
-        user: { id: "u1", clerk_user_id: "user_123", email: "a@b.c", paid_credits: 1 },
+        user: {
+          id: "u1",
+          clerk_user_id: "user_123",
+          email: "a@b.c",
+          paid_credits: 1,
+        },
         outcome: "created",
       });
       await GET();
@@ -213,16 +242,26 @@ describe("GET /api/credits", () => {
       clerkWith("verified");
       await load();
       expect(provisionUser).toHaveBeenCalledWith(
-            expect.objectContaining({ profile: expect.objectContaining({ email: "a@b.c", emailVerified: true }) })
-        );
+        expect.objectContaining({
+          profile: expect.objectContaining({
+            email: "a@b.c",
+            emailVerified: true,
+          }),
+        }),
+      );
     });
 
     it("marks an unverified primary address as not verified", async () => {
       clerkWith("unverified");
       await load();
       expect(provisionUser).toHaveBeenCalledWith(
-            expect.objectContaining({ profile: expect.objectContaining({ email: "a@b.c", emailVerified: false }) })
-        );
+        expect.objectContaining({
+          profile: expect.objectContaining({
+            email: "a@b.c",
+            emailVerified: false,
+          }),
+        }),
+      );
     });
   });
 });

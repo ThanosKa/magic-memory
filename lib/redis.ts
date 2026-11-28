@@ -9,7 +9,7 @@ export function getRedisClient(): Redis | null {
     !process.env.UPSTASH_REDIS_REST_TOKEN
   ) {
     logger.warn(
-      "Redis credentials not configured, free credit tracking will use DB fallback"
+      "Redis credentials not configured, free credit tracking will use DB fallback",
     );
     return null;
   }

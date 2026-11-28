@@ -28,7 +28,10 @@ function readErrorTrackingEnv(): ErrorTrackingEnv {
 }
 
 export function redactText(text: string): string {
-  return REDACTIONS.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), text);
+  return REDACTIONS.reduce(
+    (result, [pattern, replacement]) => result.replace(pattern, replacement),
+    text,
+  );
 }
 
 function redactOptional(text: string | undefined): string | undefined {
@@ -37,7 +40,9 @@ function redactOptional(text: string | undefined): string | undefined {
 
 function scrubRequest(request: RequestEventData): RequestEventData {
   const headers = Object.fromEntries(
-    Object.entries(request.headers ?? {}).filter(([name]) => KEPT_REQUEST_HEADERS.includes(name.toLowerCase())),
+    Object.entries(request.headers ?? {}).filter(([name]) =>
+      KEPT_REQUEST_HEADERS.includes(name.toLowerCase()),
+    ),
   );
   return { method: request.method, url: redactOptional(request.url), headers };
 }
@@ -45,7 +50,10 @@ function scrubRequest(request: RequestEventData): RequestEventData {
 function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
   const data = breadcrumb.data
     ? Object.fromEntries(
-        Object.entries(breadcrumb.data).map(([key, value]) => [key, typeof value === "string" ? redactText(value) : value]),
+        Object.entries(breadcrumb.data).map(([key, value]) => [
+          key,
+          typeof value === "string" ? redactText(value) : value,
+        ]),
       )
     : undefined;
   return { ...breadcrumb, message: redactOptional(breadcrumb.message), data };
@@ -60,16 +68,21 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
     breadcrumbs: event.breadcrumbs?.map(scrubBreadcrumb),
     exception: event.exception && {
       ...event.exception,
-      values: event.exception.values?.map((exception) => ({ ...exception, value: redactOptional(exception.value) })),
+      values: event.exception.values?.map((exception) => ({
+        ...exception,
+        value: redactOptional(exception.value),
+      })),
     },
   };
 }
 
-export function getErrorTrackingOptions({
-  environment,
-  release,
-  sendInDevelopment,
-}: ErrorTrackingEnv = readErrorTrackingEnv()) {
+export function getErrorTrackingOptions(
+  {
+    environment,
+    release,
+    sendInDevelopment,
+  }: ErrorTrackingEnv = readErrorTrackingEnv(),
+) {
   const isProduction = environment === "production";
   return {
     dsn: ERROR_TRACKING_DSN,

@@ -121,7 +121,7 @@ const seoChecks: SEOCheck[] = [
     check: (content) => {
       const linkMatches = content.match(/<Link[^>]*>[^<]*<\/Link>/g) || [];
       const emptyLinks = linkMatches.filter(
-        (link) => link.includes("></Link>") && !link.includes("aria-label")
+        (link) => link.includes("></Link>") && !link.includes("aria-label"),
       );
       return emptyLinks.length === 0;
     },
@@ -161,7 +161,7 @@ const seoChecks: SEOCheck[] = [
         (btn) =>
           btn.includes("router.push") ||
           btn.includes("navigate") ||
-          btn.includes("window.location")
+          btn.includes("window.location"),
       );
       return !hasNavigationButtons;
     },
@@ -216,7 +216,13 @@ function auditFile(filePath: string): AuditResult | null {
   return result;
 }
 
-function findPages({ dir, pages = [] }: { dir: string; pages?: string[] }): string[] {
+function findPages({
+  dir,
+  pages = [],
+}: {
+  dir: string;
+  pages?: string[];
+}): string[] {
   const files = fs.readdirSync(dir);
 
   for (const file of files) {

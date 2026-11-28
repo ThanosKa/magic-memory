@@ -8,10 +8,22 @@ type SectionColumnsProps = {
   className?: string;
 };
 
-export function SectionColumns({ aside, children, stickyAside = false, className }: SectionColumnsProps) {
+export function SectionColumns({
+  aside,
+  children,
+  stickyAside = false,
+  className,
+}: SectionColumnsProps) {
   return (
-    <div className={cn("grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]", className)}>
-      <div className={cn(stickyAside && "lg:sticky lg:top-28 lg:self-start")}>{aside}</div>
+    <div
+      className={cn(
+        "grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]",
+        className,
+      )}
+    >
+      <div className={cn(stickyAside && "lg:sticky lg:top-28 lg:self-start")}>
+        {aside}
+      </div>
       <div>{children}</div>
     </div>
   );

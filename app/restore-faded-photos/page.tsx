@@ -30,14 +30,16 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Fix faded photos with AI. GFPGAN restores facial detail and contrast lost to UV exposure, time, and poor storage. One-time credits, no subscription.",
   social: {
-    title: "Restore Faded Photos — Bring Color and Contrast Back | Magic Memory",
+    title:
+      "Restore Faded Photos — Bring Color and Contrast Back | Magic Memory",
     description:
       "Fix faded photos with AI. Restore contrast and facial detail. No subscription.",
     imageAlt: "Restore Faded Photos",
   },
   twitter: {
     title: "Restore Faded Photos With AI",
-    description: "Fix faded photos. Restore contrast and detail. No subscription.",
+    description:
+      "Fix faded photos. Restore contrast and detail. No subscription.",
   },
 });
 

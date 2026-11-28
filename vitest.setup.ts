@@ -7,7 +7,7 @@ vi.mock("@clerk/nextjs/server", () => ({
       users: {
         getUser: vi.fn(),
       },
-    })
+    }),
   ),
 }));
 
@@ -42,7 +42,7 @@ vi.mock("@/lib/redis", () => ({
   hasUsedFreeCredit: vi.fn(() => Promise.resolve(false)),
   markFreeCreditUsed: vi.fn(() => Promise.resolve(true)),
   getFreeCreditKey: vi.fn(
-    (userId: string) => `free_credit:${userId}:2024-01-01`
+    (userId: string) => `free_credit:${userId}:2024-01-01`,
   ),
   getSecondsUntilMidnightUTC: vi.fn(() => 3600),
 }));
@@ -69,14 +69,14 @@ vi.mock("replicate", () => ({
         Promise.resolve({
           id: "test-prediction-id",
           status: "starting",
-        })
+        }),
       ),
       get: vi.fn(() =>
         Promise.resolve({
           id: "test-prediction-id",
           status: "succeeded",
           output: "https://replicate.delivery/test-restored-image.png",
-        })
+        }),
       ),
     },
   })),
@@ -93,7 +93,7 @@ vi.mock("stripe", () => ({
           Promise.resolve({
             id: "cs_test_123",
             url: "https://checkout.stripe.com/test",
-          })
+          }),
         ),
       },
     },
@@ -109,7 +109,9 @@ vi.mock("svix", () => ({
 vi.mock("resend", () => ({
   Resend: vi.fn().mockImplementation(() => ({
     emails: {
-      send: vi.fn(() => Promise.resolve({ data: { id: "test_email_id" }, error: null })),
+      send: vi.fn(() =>
+        Promise.resolve({ data: { id: "test_email_id" }, error: null }),
+      ),
     },
   })),
 }));

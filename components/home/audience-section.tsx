@@ -28,19 +28,27 @@ const AUDIENCES = [
 export function AudienceSection() {
   return (
     <StackedSection>
-      <SectionColumns aside={<SectionLabel index="03">Who it&rsquo;s for</SectionLabel>}>
+      <SectionColumns
+        aside={<SectionLabel index="03">Who it&rsquo;s for</SectionLabel>}
+      >
         <h2 className="font-serif text-[clamp(2.5rem,4.8vw,4.75rem)] leading-[1] tracking-[-0.02em] text-paper">
           <span className="sm:block">For the shoebox,</span>{" "}
           <span className="sm:block">the family tree</span>{" "}
-          <span className="italic text-paper/55 sm:block">and the client folder.</span>
+          <span className="italic text-paper/55 sm:block">
+            and the client folder.
+          </span>
         </h2>
       </SectionColumns>
 
       <ul className="mt-16 grid gap-x-10 gap-y-12 md:mt-24 md:grid-cols-3">
         {AUDIENCES.map((item) => (
           <li key={item.who} className="border-t border-paper/15 pt-6">
-            <h3 className="text-[22px] font-medium tracking-[-0.01em] text-paper">{item.who}</h3>
-            <p className="mt-3 max-w-[34ch] text-[15px] leading-[1.65] text-paper/60">{item.body}</p>
+            <h3 className="text-[22px] font-medium tracking-[-0.01em] text-paper">
+              {item.who}
+            </h3>
+            <p className="mt-3 max-w-[34ch] text-[15px] leading-[1.65] text-paper/60">
+              {item.body}
+            </p>
             <Link
               href={item.href}
               className="group mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-paper/85 transition-colors hover:text-paper"
@@ -57,17 +65,21 @@ export function AudienceSection() {
 
       <div className="mt-20 grid gap-px overflow-hidden rounded-[20px] bg-paper/10 md:mt-28 md:grid-cols-2">
         <div className="bg-surface p-7 sm:p-9">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ember">Works best on</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ember">
+            Works best on
+          </p>
           <p className="mt-4 text-[17px] leading-[1.6] text-paper/85">
             Photos where faces are visible: portraits, couples, family groups,
             old ID and school pictures.
           </p>
         </div>
         <div className="bg-surface p-7 sm:p-9">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/60">Less helpful for</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/60">
+            Less helpful for
+          </p>
           <p className="mt-4 text-[17px] leading-[1.6] text-paper/65">
-            Landscapes, buildings or documents with no people in them. The
-            model is built to restore faces, so that&rsquo;s where it shines.
+            Landscapes, buildings or documents with no people in them. The model
+            is built to restore faces, so that&rsquo;s where it shines.
           </p>
         </div>
       </div>

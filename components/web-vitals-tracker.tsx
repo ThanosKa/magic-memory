@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { initWebVitals } from '@/lib/seo/core-web-vitals';
+import { useEffect } from "react";
+import { initWebVitals } from "@/lib/seo/core-web-vitals";
 
 export function WebVitalsTracker() {
   useEffect(() => {

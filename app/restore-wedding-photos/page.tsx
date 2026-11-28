@@ -119,9 +119,9 @@ export default function RestoreWeddingPhotosPage() {
             own — creates a tangible piece of family history.
           </p>
           <p>
-            Magic Memory usually processes your photo in under a minute. Download,
-            print at your local photo shop, and frame. Total time investment:
-            under an hour, including the scan.
+            Magic Memory usually processes your photo in under a minute.
+            Download, print at your local photo shop, and frame. Total time
+            investment: under an hour, including the scan.
           </p>
         </UseCaseArticle>
 

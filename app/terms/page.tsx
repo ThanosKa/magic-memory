@@ -40,6 +40,8 @@ export const metadata: Metadata = {
 
 import { breadcrumbJsonLd } from "@/lib/seo/metadata-helpers";
 
+const lastUpdated = new Date().toLocaleDateString();
+
 export default function TermsPage() {
   const jsonLd = breadcrumbJsonLd([
     { name: "Home", url: "/" },
@@ -60,7 +62,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="font-mono mt-4 text-xs uppercase tracking-[0.14em] text-paper/60">
-              Last updated: {new Date().toLocaleDateString()}
+              Last updated: {lastUpdated}
             </p>
 
             <div className="article-body mt-10">
@@ -83,8 +85,8 @@ export default function TermsPage() {
                   images on our infrastructure. We may store restoration
                   metadata (Replicate output link, filename label, credit usage,
                   timestamps, and your user ID) in our database for your account
-                  history and billing audit. Photo restorations are paid for with
-                  credits from one-time credit packages.
+                  history and billing audit. Photo restorations are paid for
+                  with credits from one-time credit packages.
                 </p>
               </section>
 
@@ -110,12 +112,12 @@ export default function TermsPage() {
               <section>
                 <h2>5. Credits and Payments</h2>
                 <p>
-                  Purchased credits never expire. All payments are processed securely through
-                  Stripe. All sales are final: we do not issue refunds under any
-                  circumstances, including unused credits, partial usage, or
-                  dissatisfaction with restoration results. If a restoration
-                  fails due to a processing error on our end, the credit is not
-                  deducted from your balance.
+                  Purchased credits never expire. All payments are processed
+                  securely through Stripe. All sales are final: we do not issue
+                  refunds under any circumstances, including unused credits,
+                  partial usage, or dissatisfaction with restoration results. If
+                  a restoration fails due to a processing error on our end, the
+                  credit is not deducted from your balance.
                 </p>
               </section>
 

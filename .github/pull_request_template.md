@@ -3,7 +3,8 @@
 ## Testing
 
 - [ ] pnpm lint
-- [ ] pnpm type-check
+- [ ] pnpm format:check
+- [ ] pnpm typecheck
 - [ ] pnpm test:run
 - [ ] pnpm build
 
