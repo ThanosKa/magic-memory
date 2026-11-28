@@ -11,11 +11,6 @@ const HEADLINE: { text: string; italic?: boolean; br?: boolean }[] = [
   { text: "focus.", italic: true },
 ];
 
-/**
- * Home hero. The entrance is a CSS animation (`mm-rise`, see globals.css) so
- * it plays on first paint instead of waiting for hydration, and it is off
- * when the visitor prefers reduced motion.
- */
 export function HomeHero() {
   return (
     <section className="relative overflow-hidden">
@@ -39,8 +34,8 @@ export function HomeHero() {
 
           <p className="mt-7 max-w-[30rem] text-[17px] leading-[1.6] text-paper/70 sm:text-lg">
             Magic Memory is a web app that repairs blurry, faded and damaged
-            photos of people. Upload a scan and AI rebuilds the faces in about
-            15&nbsp;seconds, ready to download.
+            photos of people. Upload a scan and AI rebuilds the faces, usually in
+            under a minute, ready to download.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

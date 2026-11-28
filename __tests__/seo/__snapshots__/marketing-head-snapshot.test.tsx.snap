@@ -103,7 +103,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "item": {
                 "@type": "SoftwareApplication",
                 "applicationCategory": "PhotographyApplication",
-                "description": "Photo enhancement app with face restoration. In-app subscription with weekly and monthly options; iOS and web.",
+                "description": "Photo enhancement app with face restoration. In-app subscription with weekly, monthly and yearly options; iOS and web.",
                 "name": "Remini",
                 "operatingSystem": "iOS, Web",
                 "review": {
@@ -195,7 +195,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "itemListOrder": "https://schema.org/ItemListOrderAscending",
           "numberOfItems": 5,
         },
-        "sha256": "da0b27b90e93dda030ef607fecc8cc99e56d6cacbd9d8b390b381bf1c49d30e5",
+        "sha256": "cac84fe977a091c9d65fa02608430a4adb0c0e7af36a4dc726917046755cb5e0",
       },
     ],
     "metadata": {
@@ -234,23 +234,23 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "MyHeritage's free tier is a watermarked preview only — you can run the enhancer on a small number of photos to see the result, but the unwatermarked, downloadable output is locked behind a paid plan. There is no recurring free monthly quota in 2026. To enhance and download a clean image, you need at least the Basic plan ($119/year as of 2026-05-19).",
+                "text": "Only in a limited way: a free MyHeritage account gets limited use of the Photo Enhancer, and MyHeritage does not state the number. Unlimited use comes with the MyHeritage Photo subscription or the Omni plan, and the Complete plan also includes the Photo Enhancer (MyHeritage help center, checked 2026-11-16).",
               },
-              "name": "What is the MyHeritage Photo Enhancer free tier limit in 2026?",
+              "name": "Can I use MyHeritage Photo Enhancer for free?",
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "MyHeritage Photo Enhancer is bundled into MyHeritage's genealogy plans, which cost $119/yr (Basic), $189/yr (Premium), and $259/yr (Complete) as of 2026. All three plans are annual and include the full genealogy platform alongside photo enhancement. There is no photo-only tier — even the cheapest plan includes family-tree, DNA-matching, and historical-record features.",
+                "text": "MyHeritage sells a Photo subscription that gives unlimited use of its AI photo tools, the Photo Enhancer included. The Complete and Omni plans also include the photo features. MyHeritage shows the price on its plans page rather than in its help articles, so check it there before you buy. Either way it is a recurring subscription.",
               },
-              "name": "How much does MyHeritage Photo Enhancer cost in 2026?",
+              "name": "How much does MyHeritage Photo Enhancer cost?",
             },
             {
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. MyHeritage's photo enhancement, MyHeritage In Color, and Deep Nostalgia features are sold only as part of a genealogy plan. There is no standalone photo-enhancer subscription. If you only want photo restoration, you pay $119–$259/year for genealogy features you may not use.",
+                "text": "No. MyHeritage now sells a Photo subscription on its own, which covers the Photo Enhancer and its other AI photo tools. The Complete and Omni genealogy plans include the photo features too. Both are recurring subscriptions, so if you only have a few photos to restore you keep paying after you are done.",
               },
               "name": "Do I need a genealogy subscription to use MyHeritage photo enhancement?",
             },
@@ -258,9 +258,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory is the cheapest standalone alternative — one-time credit packs from €9.99 (20 credits, never expire) up to €29.99 (120 credits, €0.25/photo). Restoring 100 photos on MyHeritage requires a $119/yr subscription. The same 100 photos on Magic Memory cost €25 in credits if you use the largest pack.",
+                "text": "Magic Memory is a standalone alternative with no subscription — one-time credit packs from €9.99 (20 credits, never expire) up to €29.99 (120 credits, €0.25/photo). Unlimited use on MyHeritage needs a recurring subscription. 100 photos on Magic Memory cost €25 in credits if you use the largest pack, with nothing to cancel afterwards.",
               },
-              "name": "What's the cheapest MyHeritage Photo Enhancer alternative in 2026?",
+              "name": "What's a MyHeritage Photo Enhancer alternative without a subscription?",
             },
             {
               "@type": "Question",
@@ -282,13 +282,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. MyHeritage uses its own proprietary photo enhancement and colorization models, including the DeepStory and Deep Nostalgia features built on technology MyHeritage acquired in 2020. Remini is a separate, mobile-first app from Bending Spoons that uses different proprietary models.",
+                "text": "No. MyHeritage says its Photo Enhancer runs on deep learning technology it licensed (MyHeritage blog, June 2020), and its Deep Nostalgia animation uses technology licensed from D-ID (MyHeritage help center). Remini is a separate app, made by Bending Spoons.",
               },
               "name": "Does MyHeritage Photo Enhancer use Remini technology?",
             },
           ],
         },
-        "sha256": "9c77db223095c3b22cf276fea1530763e718ce856106c9ce6189d15658b75a24",
+        "sha256": "51cd6bb0f2f454c7a05b83479b61231c00f72b146e1e81deff17e471df23b224",
       },
       {
         "data": {
@@ -322,9 +322,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/alternatives/myheritage",
       },
-      "description": "MyHeritage Photo Enhancer pricing in 2026: $119 Basic, $189 Premium, $259 Complete — all annual, all bundled with genealogy. Free tier is a watermarked preview only. Magic Memory offers standalone AI restoration from €9.99 one-time. Full breakdown.",
+      "description": "MyHeritage Photo Enhancer needs a Photo subscription for unlimited use. Magic Memory restores faces in old photos with one-time packs from €9.99 that never expire.",
       "openGraph": {
-        "description": "MyHeritage costs $119–$259/yr bundled with genealogy. Free tier = watermarked preview. See the standalone alternative from €9.99.",
+        "description": "MyHeritage Photo Enhancer needs a Photo subscription for unlimited use. Magic Memory: one-time packs from €9.99.",
         "images": [
           {
             "alt": "MyHeritage Alternative",
@@ -333,14 +333,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "MyHeritage Photo Enhancer Pricing 2026 — Free Limits & Alternative",
+        "title": "MyHeritage Photo Enhancer Alternative: No Subscription",
         "url": "https://magic-memory.dev/alternatives/myheritage",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "MyHeritage Photo Enhancer Pricing 2026: Free Limits + Cheaper Alternative",
+      "title": "MyHeritage Photo Enhancer Alternative: No Subscription",
     },
   },
   "/alternatives/remini": {
@@ -354,7 +354,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It depends on your needs. Magic Memory is better if you want web access (no app download required), prefer one-time payment over weekly subscription, and value privacy (no cloud photo storage). Remini is better if you want a mobile app with additional editing features and video enhancement capabilities.",
+                "text": "It depends on your needs. Magic Memory is better if you want web access (no app download required), prefer one-time payment over a subscription, and want your photos not kept after processing. Remini is better if you want a phone app with additional editing features.",
               },
               "name": "Is Magic Memory better than Remini?",
             },
@@ -370,7 +370,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Remini charges $9.99 per week as a subscription. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. For occasional users who restore a few photos per month, Magic Memory is significantly cheaper. For daily heavy use, compare the per-photo cost.",
+                "text": "Remini is a recurring in-app subscription with weekly, monthly and yearly options. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. For occasional users who restore a few photos per month, Magic Memory is significantly cheaper. For daily heavy use, compare the per-photo cost.",
               },
               "name": "What does Remini cost compared to Magic Memory?",
             },
@@ -392,7 +392,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "98547a980ecaddd3f779631ec6be77c93248f3f18b8ea496e939fec3a883d6a7",
+        "sha256": "091f51145094c44e5be8307c0edd6c2fd36600c7d634f777e54bed0a2c256b0b",
       },
       {
         "data": {
@@ -428,7 +428,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       },
       "description": "Looking for a Remini alternative? Compare Magic Memory vs Remini: pricing, platform, privacy, and restoration quality. Magic Memory is web-based with one-time credits.",
       "openGraph": {
-        "description": "Magic Memory vs Remini comparison. Web-based vs mobile-only, one-time vs subscription.",
+        "description": "Magic Memory vs Remini comparison. One-time credits vs a recurring subscription.",
         "images": [
           {
             "alt": "Remini Alternative",
@@ -474,7 +474,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "VanceAI offers subscription plans starting from $4.95/month and credit packs. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. Pricing depends on usage frequency — compare the per-photo cost for your expected usage.",
+                "text": "VanceAI offers monthly credit plans from $15/month billed yearly (260 credits a month) and pay-as-you-go packs, as of 2026-11-16. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. Pricing depends on usage frequency — compare the per-photo cost for your expected usage.",
               },
               "name": "What does VanceAI cost compared to Magic Memory?",
             },
@@ -496,7 +496,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "5ff2245a6fc39377b7cc61431171ff70f1de1342484a0525c4aeafab966b318f",
+        "sha256": "143a1207b7d04c7fc38ccfbf5a04eaabed65816c0384068de37bc0816faa6e94",
       },
       {
         "data": {
@@ -583,7 +583,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           },
           "dateModified": "2026-05-19",
           "datePublished": "2026-02-23",
-          "description": "AI restores a face in 15 seconds at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+          "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
           "headline": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
@@ -602,7 +602,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "cc0c6e993747f555c1a8e6614a2fcf65c8a3bbde515c5b511d4ac3d9257cf776",
+        "sha256": "2925475dfe82e9efe9649d017a9d34595a23aa1ed3e1357f4ecfad603beef076",
       },
       {
         "data": {
@@ -636,9 +636,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/blog/ai-photo-restoration-vs-photoshop",
       },
-      "description": "AI restores a face in 15 seconds at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+      "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
       "openGraph": {
-        "description": "AI restores a face in 15 seconds at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+        "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
         "images": [
           {
             "alt": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
@@ -660,7 +660,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "title": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
       "twitter": {
         "card": "summary_large_image",
-        "description": "AI restores a face in 15 seconds at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+        "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
@@ -766,7 +766,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "item": {
                 "@type": "SoftwareApplication",
                 "applicationCategory": "PhotographyApplication",
-                "description": "Photo enhancement app with face restoration. In-app subscription with weekly and monthly options; iOS and web.",
+                "description": "Photo enhancement app with face restoration. In-app subscription with weekly, monthly and yearly options; iOS and web.",
                 "name": "Remini",
                 "operatingSystem": "iOS, Web",
                 "review": {
@@ -858,7 +858,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "itemListOrder": "https://schema.org/ItemListOrderAscending",
           "numberOfItems": 5,
         },
-        "sha256": "da0b27b90e93dda030ef607fecc8cc99e56d6cacbd9d8b390b381bf1c49d30e5",
+        "sha256": "cac84fe977a091c9d65fa02608430a4adb0c0e7af36a4dc726917046755cb5e0",
       },
       {
         "data": {
@@ -965,10 +965,10 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "name": "Magic Memory",
             "url": "https://magic-memory.dev",
           },
-          "dateModified": "2026-02-23",
+          "dateModified": "2026-11-20",
           "datePublished": "2026-02-23",
-          "description": "A plain-English explanation of GFPGAN — the AI model behind photo face restoration. Learn what it does, how it works, and what it excels at.",
-          "headline": "What is GFPGAN? How AI Face Restoration Works",
+          "description": "GFPGAN is Tencent ARC's open-source face restoration model. How it works in plain English, its versions, how to run it yourself, and the settings we use.",
+          "headline": "GFPGAN Explained: How It Works and How to Use It",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
           ],
@@ -986,7 +986,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "0462558f4a835d22cd8c03f38766e2ed4a95d08a4179f1484f395d321f06972d",
+        "sha256": "b75df3f0bcfb35ee40e4a2ed77c0a803e149670e44d52cb7eff932217d34f6a5",
       },
       {
         "data": {
@@ -1008,32 +1008,32 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "ListItem",
               "item": "https://magic-memory.dev/blog/gfpgan-explained",
-              "name": "What is GFPGAN? How AI Face Restoration Works",
+              "name": "GFPGAN Explained: How It Works and How to Use It",
               "position": 3,
             },
           ],
         },
-        "sha256": "043197b3faceed4b2e35707526ba2174ec2b7e14ad784e5e169fee6578386a80",
+        "sha256": "89a19f7a3e3dba053f2b57aec1f017615d89d956a5bf7cfde7f4f3dbbe59bc85",
       },
     ],
     "metadata": {
       "alternates": {
         "canonical": "https://magic-memory.dev/blog/gfpgan-explained",
       },
-      "description": "A plain-English explanation of GFPGAN — the AI model behind photo face restoration. Learn what it does, how it works, and what it excels at.",
+      "description": "GFPGAN is Tencent ARC's open-source face restoration model. How it works in plain English, its versions, how to run it yourself, and the settings we use.",
       "openGraph": {
-        "description": "A plain-English explanation of GFPGAN — the AI model behind photo face restoration. Learn what it does, how it works, and what it excels at.",
+        "description": "GFPGAN is Tencent ARC's open-source face restoration model. How it works in plain English, its versions, how to run it yourself, and the settings we use.",
         "images": [
           {
-            "alt": "What is GFPGAN? How AI Face Restoration Works",
+            "alt": "GFPGAN Explained: How It Works and How to Use It",
             "height": 630,
             "url": "https://magic-memory.dev/og-image-restore.png",
             "width": 1200,
           },
         ],
-        "modifiedTime": "2026-02-23",
+        "modifiedTime": "2026-11-20",
         "publishedTime": "2026-02-23",
-        "title": "What is GFPGAN? How AI Face Restoration Works",
+        "title": "GFPGAN Explained: How It Works and How to Use It",
         "type": "article",
         "url": "https://magic-memory.dev/blog/gfpgan-explained",
       },
@@ -1041,14 +1041,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "What is GFPGAN? How AI Face Restoration Works",
+      "title": "GFPGAN Explained: How It Works and How to Use It",
       "twitter": {
         "card": "summary_large_image",
-        "description": "A plain-English explanation of GFPGAN — the AI model behind photo face restoration. Learn what it does, how it works, and what it excels at.",
+        "description": "GFPGAN is Tencent ARC's open-source face restoration model. How it works in plain English, its versions, how to run it yourself, and the settings we use.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
-        "title": "What is GFPGAN? How AI Face Restoration Works",
+        "title": "GFPGAN Explained: How It Works and How to Use It",
       },
     },
   },
@@ -1424,7 +1424,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "@type": "SoftwareApplication",
           "applicationCategory": "PhotographyApplication",
           "applicationSubCategory": "PhotoRestoration",
-          "description": "Improve clarity and detail of old photos with GFPGAN AI. Sharpens faces, recovers texture, and enhances quality in 5–15 seconds. No subscription.",
+          "description": "Improve clarity and detail of old photos with GFPGAN AI. Sharpens faces, recovers texture, and enhances quality in under a minute. No subscription.",
           "name": "Magic Memory — Enhance Old Photos with AI",
           "offers": {
             "@type": "AggregateOffer",
@@ -1437,7 +1437,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "operatingSystem": "Web",
           "url": "https://magic-memory.dev/enhance-old-photos",
         },
-        "sha256": "fe23e7b8210b4409450872ad74b478e05104fbdb4df61722dce1dc7aadc737d6",
+        "sha256": "86573ae364352bb044ea06afbb122ff3b18174e3ba3b38b5246faa7beeeccc98",
       },
     ],
     "metadata": {
@@ -1500,7 +1500,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Standard sharpening (like Unsharp Mask in Photoshop) increases edge contrast without adding new information — it makes an image look sharper but introduces halos and artifacts. AI restoration using GFPGAN actually reconstructs missing facial detail by comparing your photo against millions of high-resolution face examples. The result is genuinely sharper detail rather than just contrast-enhanced edges.",
+                "text": "Standard sharpening (like Unsharp Mask in Photoshop) increases edge contrast without adding new information — it makes an image look sharper but introduces halos and artifacts. AI restoration using GFPGAN actually reconstructs missing facial detail using what it learned from FFHQ, a dataset of 70,000 high-quality face photos. The result is genuinely sharper detail rather than just contrast-enhanced edges.",
               },
               "name": "What is the difference between sharpening and AI restoration?",
             },
@@ -1516,13 +1516,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory processes photos in 5–15 seconds. The exact time depends on file size and current server load. You will see a progress indicator during processing. There is no quality difference between fast and slow processing — the AI always runs the full restoration model.",
+                "text": "Magic Memory usually processes a photo in under a minute. The exact time depends on file size and current server load. You will see a progress indicator during processing. There is no quality difference between fast and slow processing — the AI always runs the full restoration model.",
               },
               "name": "How long does it take to fix a blurry photo with AI?",
             },
           ],
         },
-        "sha256": "63c23d8974018c9b262567d5d7c0808ca71c4ecedde5b84d9f2c3fa505d78737",
+        "sha256": "1ccfa1754fe21e99f9b09d2f88c0f0cb8904448a7219c04846d27174ad252ea4",
       },
       {
         "data": {
@@ -1592,7 +1592,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "title": "Fix Blurry Photos Online — AI Sharpening in Seconds",
       "twitter": {
         "card": "summary_large_image",
-        "description": "Fix blurry photos with AI. Results in 5–15 seconds.",
+        "description": "Fix blurry photos with AI. Results usually in under a minute.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
@@ -1815,13 +1815,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. A credit pack of 20 restorations (€9.99) is enough to enhance headshots for an entire real estate office. Credits never expire, so you can process new team member photos as they join. Each photo is processed in under 15 seconds with no technical skill required.",
+                "text": "Yes. A credit pack of 20 restorations (€9.99) is enough to enhance headshots for an entire real estate office. Credits never expire, so you can process new team member photos as they join. Each photo is usually processed in under a minute with no technical skill required.",
               },
               "name": "Is this suitable for a real estate team?",
             },
           ],
         },
-        "sha256": "b363339f57ec1c281e5af04cad3ad0ecf8e06c8210d6a466f034a156b0faef6c",
+        "sha256": "ed331d367035eb7aacdaeca129f9e058fec28a343706d4a4879a36e029c95ab4",
       },
       {
         "data": {
@@ -1977,7 +1977,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Face restoration is a subset of photo restoration that focuses specifically on recovering facial detail in degraded photographs. AI face restoration uses neural networks trained on millions of high-quality face images to reconstruct sharp features from blurry, low-resolution, or damaged inputs. The most common models are GFPGAN and CodeFormer.",
+                "text": "Face restoration is a subset of photo restoration that focuses specifically on recovering facial detail in degraded photographs. AI face restoration uses neural networks trained on large sets of high-quality face photos (GFPGAN and CodeFormer both use FFHQ, 70,000 images) to reconstruct sharp features from blurry, low-resolution, or damaged inputs. The most common models are GFPGAN and CodeFormer.",
               },
               "name": "What is face restoration?",
             },
@@ -2007,7 +2007,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "0bb4f36f2a154abc8a46aa9b99eb23338d3a0ec037f25fc105ef735243ac6ff7",
+        "sha256": "dbfe10fc4ae9ccacbbcca0af2b2342ab7cd69e456446b7f573145be19f010b27",
       },
       {
         "data": {
@@ -2081,7 +2081,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "GFPGAN is open-source software released under a BSD-style license. You can run it yourself if you have the technical setup (Python, PyTorch, a compatible GPU). Alternatively, services like Magic Memory provide a hosted version where you can use GFPGAN through a web interface, paying per photo with one-time credits.",
+                "text": "GFPGAN is open-source software released under the Apache License 2.0. You can run it yourself if you have the technical setup (Python, PyTorch, a compatible GPU). Alternatively, services like Magic Memory provide a hosted version where you can use GFPGAN through a web interface, paying per photo with one-time credits.",
               },
               "name": "Is GFPGAN free to use?",
             },
@@ -2103,7 +2103,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "16c2cdb3cf0698cd70e8a261edb99e22d156c13065bb6e2fb1d21af14a966de6",
+        "sha256": "2fca1c9a221d5c9fc865c090c0b6b7989dd4e4070224ecc873a6b64ebe415ab0",
       },
       {
         "data": {
@@ -2137,7 +2137,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/glossary/gfpgan",
       },
-      "description": "GFPGAN is an AI model developed by Tencent ARC that restores faces in old and degraded photographs. Learn how GFPGAN works, how it compares to CodeFormer, and how Magic Memory uses it for one-click photo restoration.",
+      "description": "GFPGAN is Tencent ARC's open-source AI model for restoring faces in old, blurry photos. How it works, how it compares to CodeFormer, and where to use it.",
       "openGraph": {
         "description": "Learn how GFPGAN uses generative adversarial networks to restore faces in old, blurry, and damaged photos.",
         "images": [
@@ -2273,7 +2273,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Professional manual photo restoration typically costs $25-$150+ per photo depending on the damage level and turnaround time. AI-powered tools like Magic Memory offer the same face restoration for a fraction of the cost — with one-time credit packs from €9.99 for 20 restorations.",
+                "text": "A manual restoration service charges per photo by damage level: as of November 2026, Fixthephoto lists $30, $45 and $60 per photo (plus $12 for each extra person), and FOREVER lists $89.99 per photo. AI tools cost far less per photo: Magic Memory works out at €0.25 to €0.50 per photo with one-time credit packs, but it restores faces and sharpness only, not tears or missing pieces.",
               },
               "name": "How much does professional photo restoration cost?",
             },
@@ -2281,7 +2281,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "For face restoration specifically, AI tools like GFPGAN produce results comparable to professional manual retouching in most cases. AI excels at recovering facial detail, sharpening features, and removing blur. Manual restoration is still better for complex damage like torn photos, missing sections, or non-face elements that require creative reconstruction.",
+                "text": "For blurry, faded or low-resolution faces, AI face restoration models like GFPGAN recover sharp features in under a minute, which is the slowest part of manual work. Manual restoration is still the better choice for torn photos, missing sections, stains across the image, and anything that needs creative reconstruction, because a retoucher can rebuild what the photo no longer shows.",
               },
               "name": "Is AI photo restoration as good as manual restoration?",
             },
@@ -2293,9 +2293,25 @@ exports[`marketing page head snapshot > records metadata and structured data for
               },
               "name": "Can photo restoration fix completely destroyed photos?",
             },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Digitize the print with a high-resolution scan, keep that scan as an untouched master copy, assess the damage, repair it on a copy (dust and scratches, tears, fading and color, then blur and faces), and save the result at full resolution. AI tools automate the face and sharpness step; physical damage still needs a retoucher or Photoshop.",
+              },
+              "name": "What are the steps of photo restoration?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Digital photo restoration works on a scan or a photo of the print, so the original stays untouched. Handle old prints by the edges and scan them flat; do not try to clean or flatten a fragile print yourself.",
+              },
+              "name": "Does photo restoration damage the original photo?",
+            },
           ],
         },
-        "sha256": "a9ea6231af9ad11bef2b7a6f81ad88955c8cb1050361ec89ed9c458ef3ba4dc7",
+        "sha256": "60e49dcff2d71e2533d99ebcde860b6e8de1f7f2344651383c67384960f2a720",
       },
       {
         "data": {
@@ -2329,7 +2345,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/glossary/photo-restoration",
       },
-      "description": "Photo restoration is the process of repairing and enhancing old, damaged, or degraded photographs. Learn about manual retouching, AI-powered restoration with GFPGAN, and how to choose the right method for your photos.",
+      "description": "Photo restoration repairs old, faded, blurry or damaged photos. The steps, manual vs AI methods, what each costs per photo, and what AI cannot fix yet.",
       "openGraph": {
         "description": "Learn what photo restoration is, how it works, and which methods produce the best results for old and damaged photographs.",
         "images": [
@@ -2462,7 +2478,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "@context": "https://schema.org",
           "@type": "Service",
           "areaServed": "Worldwide",
-          "description": "AI-powered photo restoration using the GFPGAN face restoration model. Restores old, blurry, faded, and damaged portrait photos in 5–15 seconds.",
+          "description": "AI-powered photo restoration using the GFPGAN face restoration model. Restores old, blurry, faded, and damaged portrait photos, usually in under a minute.",
           "name": "AI Photo Restoration",
           "offers": {
             "@type": "Offer",
@@ -2477,7 +2493,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           },
           "serviceType": "AI Photo Restoration",
         },
-        "sha256": "b9068ee5b2a75c8524511e559eb911330c1dd5d304dacdb26e4aef477fc824e0",
+        "sha256": "9f3e0914e18bb1fe5381e0d199ebb1f7de60112ee4a385f3679503c46815c81e",
       },
       {
         "data": {
@@ -2488,7 +2504,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Magic Memory uses one-time credit packages — not a subscription. You pay once, use the credits whenever you want, and they never expire. Competitors like Remini charge $9.99 per week; you can buy 20 Magic Memory credits for €9.99 and keep them forever.",
+                "text": "No. Magic Memory uses one-time credit packages — not a subscription. You pay once, use the credits whenever you want, and they never expire. Competitors like Remini charge a weekly, monthly or yearly subscription; you can buy 20 Magic Memory credits for €9.99 and keep them forever.",
               },
               "name": "Is Magic Memory a subscription?",
             },
@@ -2512,7 +2528,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The per-restoration cost drops as you buy larger packs. Starter: €0.50/photo. Growth: €0.33/photo. Premium: €0.25/photo. Compared to manual professional restoration ($25-$150 per photo) or Remini's $9.99/week subscription, even our smallest pack is significantly cheaper for most users.",
+                "text": "The per-restoration cost drops as you buy larger packs. Starter: €0.50/photo. Growth: €0.33/photo. Premium: €0.25/photo. You pay once, there is no subscription to cancel, and credits never expire.",
               },
               "name": "How much does each restoration cost?",
             },
@@ -2552,7 +2568,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Remini costs $9.99/week ($519/year if used continuously). MyHeritage bundles photo tools into a $119-$259/year genealogy subscription. Magic Memory's Premium pack is €29.99 for 120 never-expiring credits — roughly the same as 3 weeks of Remini, but with no recurring charge. See our full comparison against Remini, MyHeritage, and VanceAI on the alternatives page.",
+                "text": "Remini sells an in-app subscription with weekly, monthly and yearly options. MyHeritage Photo Enhancer comes with its Photo subscription or a plan that includes it. Magic Memory's Premium pack is €29.99 for 120 never-expiring credits, with no recurring charge. See our full comparison against Remini, MyHeritage, and VanceAI on the alternatives page.",
               },
               "name": "How does Magic Memory compare to Remini or MyHeritage on price?",
             },
@@ -2566,7 +2582,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "02c03306dfe46673c56e2bbee0b671a06421c5a35eb47e8739c652f9567c80bb",
+        "sha256": "5d6d7e24bf0ea6ab410986ed67e768cb4934c3be371849e9916de1d7a42fd1b3",
       },
     ],
     "metadata": {
@@ -2798,7 +2814,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "AI can significantly improve water-damaged photos where the damage has caused blur, fading, or color loss in facial areas. Faces affected by water staining often see dramatic improvement. However, photos where water damage has physically destroyed the emulsion layer — leaving white patches or complete transparency — cannot be fully restored, as there is no original data for the AI to work with.",
+                "text": "Only the faces. Magic Memory runs GFPGAN v1.4, a face restoration model, so a face that water has left blurred or faded can come back sharper. Stains, warping and white patches elsewhere in the picture are not repaired, and where the emulsion is gone there is no original data to recover.",
               },
               "name": "Can AI fix water-damaged photos?",
             },
@@ -2806,7 +2822,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "GFPGAN improves the detail and clarity of the undamaged portions of torn photos. For tears that cross facial areas, the AI fills in detail based on surrounding facial structure, with results varying by severity. For complete tears through the center of a face, results are good but not perfect — the AI reconstructs plausible detail rather than exact original detail.",
+                "text": "No. The model does not join tears or fill missing pieces of a photo. It sharpens faces and the picture at 2x, so a torn print is best scanned flat first; a tear that runs through a face gives a reconstructed guess at that face, not the original detail.",
               },
               "name": "Does AI fix torn photos?",
             },
@@ -2814,7 +2830,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "AI restoration works best on: blur and loss of sharpness, film grain, fading and reduced contrast, mild color cast, and minor surface scratches. It works less effectively on: complete physical destruction of emulsion (holes, missing pieces), severe mold damage covering faces, and damage where the face is entirely obscured.",
+                "text": "Blur, low resolution and faded or soft faces. Damage that is not on a face, such as scratches, tears, holes, mold or fire damage, is not repaired by this model, and a face that is mostly covered cannot be recovered.",
               },
               "name": "What types of photo damage respond best to AI restoration?",
             },
@@ -2822,7 +2838,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "GFPGAN suppresses some scratch artifacts, particularly in facial areas, as part of its general restoration process. For photos with heavy scratching across the entire frame, a dust-and-scratch removal step before AI restoration (using scanner software or Photoshop) improves results.",
+                "text": "Not reliably. GFPGAN is built to restore faces and does not remove scratches across the frame. For a heavily scratched scan, use dust-and-scratch removal in your scanner software or Photoshop first, then restore the faces.",
               },
               "name": "Can AI remove scratches from scanned photos?",
             },
@@ -2830,13 +2846,21 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Complete emulsion destruction is the hardest for AI to address — this includes mold that has eaten through the photo, fire damage that has charred portions of the image, and physical holes. When the original image data no longer exists, even advanced AI cannot accurately reconstruct it. GFPGAN makes educated guesses based on surrounding pixels, but results are interpretive rather than accurate.",
+                "text": "Damage that has destroyed the image itself: mold that has eaten through the photo, fire damage and physical holes. When the original image data no longer exists, the model can only guess, and what it adds to a face is plausible detail rather than the real one.",
               },
               "name": "What is the worst type of photo damage for AI restoration?",
             },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "One credit restores one photo, and credits come in one-time packs with no subscription. A restoration that fails does not use a credit.",
+              },
+              "name": "What does it cost, and am I charged if it fails?",
+            },
           ],
         },
-        "sha256": "d7037282a88f3d62623cf104c57173ae93e95a576873d2a9607a677a0393bd98",
+        "sha256": "9fe487d52874edcde0c27c719b2b8710c9c6a67535f4ebdd0bc3c27a04e30ccd",
       },
       {
         "data": {
@@ -2865,8 +2889,8 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "@type": "SoftwareApplication",
           "applicationCategory": "PhotographyApplication",
           "applicationSubCategory": "PhotoRestoration",
-          "description": "Restore water-damaged, torn, scratched, or faded photos with GFPGAN AI. Recovers facial detail even in severely damaged scans. No subscription.",
-          "name": "Magic Memory — Fix Damaged Photos with AI",
+          "description": "Restore the faces in damaged, faded and blurry photos with GFPGAN AI. Does not repair tears, holes or stains elsewhere in the picture. No subscription.",
+          "name": "Magic Memory — Restore Damaged Photos with AI",
           "offers": {
             "@type": "AggregateOffer",
             "description": "Three one-time credit packs from €9.99 to €29.99 (credits never expire)",
@@ -2878,39 +2902,39 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "operatingSystem": "Web",
           "url": "https://magic-memory.dev/restore-damaged-photos",
         },
-        "sha256": "567f82ce22cbeacfc796719f5d1e791d0da82d991d1c1a98af83c88d6fa0732d",
+        "sha256": "134ba3dd842a6e8e68fa8dc2981384e142e39557c1003230e73f0a834ee9c6bd",
       },
     ],
     "metadata": {
       "alternates": {
         "canonical": "https://magic-memory.dev/restore-damaged-photos",
       },
-      "description": "Restore water-damaged, torn, scratched, or faded photos with AI. GFPGAN recovers facial detail even in severely damaged photos. No subscription.",
+      "description": "AI restores the faces in damaged, faded and blurry photos. It does not repair tears, holes or stains elsewhere. See what to expect before you pay.",
       "openGraph": {
-        "description": "AI photo restoration for water-damaged, torn, and faded photos. No subscription.",
+        "description": "AI restores faces in damaged, faded and blurry photos. No subscription.",
         "images": [
           {
-            "alt": "Fix Damaged Photos",
+            "alt": "Restore Damaged Photos",
             "height": 630,
             "url": "https://magic-memory.dev/og-image-restore.png",
             "width": 1200,
           },
         ],
-        "title": "Fix Damaged Photos With AI — Magic Memory",
+        "title": "Restore Damaged Photos With AI — Magic Memory",
         "url": "https://magic-memory.dev/restore-damaged-photos",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "Fix Damaged Photos With AI — Scratches, Tears, and Fading",
+      "title": "Restore Damaged Photos: What AI Can and Cannot Fix",
       "twitter": {
         "card": "summary_large_image",
-        "description": "Restore water-damaged, torn, and scratched photos with AI.",
+        "description": "AI restores faces in damaged, faded and blurry photos.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
-        "title": "Fix Damaged Photos With AI",
+        "title": "Restore Damaged Photos With AI",
       },
     },
   },
@@ -3187,6 +3211,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
+                "text": "Not as a separate repair. Magic Memory runs GFPGAN, a face-restoration model: it rebuilds blurred or grainy faces and upscales the whole photo 2x, but it does not remove scratches, creases or stains from the background, fill in torn-off corners, or colorize. For heavy physical damage, a manual retoucher is the better choice.",
+              },
+              "name": "Can AI fix scratches, tears and missing pieces in old photos?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
                 "text": "Old photos become blurry due to several factors: film grain from lower-quality film stock, physical degradation of the photo paper over decades, poor scanning quality (low DPI), and digital compression when photos were digitized. GFPGAN addresses blurriness in faces specifically by reconstructing facial detail from high-resolution face priors.",
               },
               "name": "What makes old photos blurry?",
@@ -3217,7 +3249,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "35c4b55e178f0ffe838a6620cd9340688937527a59e27aef4a3787bd7a684d4f",
+        "sha256": "c9d9a3242fef80f5e354f2d638906fb9db5d18ac5d2f8edfa3227e4b7f4e8b0b",
       },
       {
         "data": {
@@ -3275,25 +3307,25 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "HowToStep",
               "name": "AI Restores Faces and Detail",
-              "text": "GFPGAN analyzes and restores facial features in 5-15 seconds.",
+              "text": "GFPGAN analyzes and restores facial features, usually in under a minute.",
             },
             {
               "@type": "HowToStep",
-              "name": "Download in Full Resolution",
-              "text": "Download your restored photo and compare before and after.",
+              "name": "Compare and Download",
+              "text": "Compare before and after with the slider, then download the restored photo at twice the original width and height.",
             },
           ],
         },
-        "sha256": "bb533bfd02d46fcf1d997511140ea02f676cb7d28f80fd8ef26e66d158e20e45",
+        "sha256": "f49769ce116b67cafa59737933c81625c69b7486678cdb9a817e49ac7a5ca3f2",
       },
     ],
     "metadata": {
       "alternates": {
         "canonical": "https://magic-memory.dev/restore-old-photos",
       },
-      "description": "Restore your old photos online in seconds. Magic Memory uses AI to sharpen faces, remove blur, and fix damage. One-time credits, no subscription.",
+      "description": "Restore old photos online with AI: upload a scan and GFPGAN sharpens faces and lost detail, usually in under a minute. From €0.25 a photo, no subscription.",
       "openGraph": {
-        "description": "Restore your old photos online in seconds. Magic Memory uses AI to sharpen faces, remove blur, and fix damage. One-time credits, no subscription.",
+        "description": "Restore old photos online with AI: upload a scan and GFPGAN sharpens faces and lost detail, usually in under a minute. From €0.25 a photo, no subscription.",
         "images": [
           {
             "alt": "Restore Old Photos",
@@ -3302,17 +3334,17 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "Restore Old Photos Online — AI Photo Restoration | Magic Memory",
+        "title": "Restore Old Photos Online: AI Old Photo Restoration | Magic Memory",
         "url": "https://magic-memory.dev/restore-old-photos",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "Restore Old Photos Online — AI Photo Restoration",
+      "title": "Restore Old Photos Online: AI Old Photo Restoration",
       "twitter": {
         "card": "summary_large_image",
-        "description": "Restore your old photos in seconds with AI. No subscription.",
+        "description": "Restore old photos online with AI, usually in under a minute. No subscription.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
@@ -3331,7 +3363,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "GFPGAN was specifically designed for face restoration — it is not a general image enhancement tool. It was trained on millions of high-resolution portrait photos and learned the precise structure of human faces at a microscopic level. This specialization means it outperforms general tools significantly on portraits, while being less effective on landscapes or objects.",
+                "text": "GFPGAN was specifically designed for face restoration — it is not a general image enhancement tool. It was trained on FFHQ, a dataset of 70,000 high-quality face photos, and learned the precise structure of human faces at a microscopic level. This specialization means it outperforms general tools significantly on portraits, while being less effective on landscapes or objects.",
               },
               "name": "Why is portrait restoration better than general photo restoration?",
             },
@@ -3369,7 +3401,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "6e3582feb9d795b753b13bcde1871269ab5c0ad6d4db60133a2771fd78c3b7e3",
+        "sha256": "812c16aafb67684f92e44db51d31b97bf36805024dd8ab44219d7b8db0763a19",
       },
       {
         "data": {
@@ -3439,7 +3471,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "title": "AI Portrait Photo Restoration — Restore Old Portraits",
       "twitter": {
         "card": "summary_large_image",
-        "description": "Restore old portraits with AI precision. Results in 5–15 seconds.",
+        "description": "Restore old portraits with AI precision. Results usually in under a minute.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
@@ -3720,7 +3752,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory offers one-time credit packages starting at €9.99 for 20 restorations, and the credits never expire. MyHeritage requires a genealogy subscription that starts at around $13/month. If you only want photo restoration, Magic Memory is substantially cheaper.",
+                "text": "Magic Memory offers one-time credit packages starting at €9.99 for 20 restorations, and the credits never expire. Unlimited use of MyHeritage Photo Enhancer comes with the MyHeritage Photo subscription, or a plan that includes it, and renews until you cancel. If you only have a few photos to restore, one-time credits usually cost less.",
               },
               "name": "How much does MyHeritage photo restoration cost vs Magic Memory?",
             },
@@ -3750,7 +3782,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "225bc621e68501569bfea1479d37643fa31f127b296f0f34888db9483c09ff39",
+        "sha256": "9b3e6a23066023f971b510ef5f391a9fd01e666814c693ee941aeadd4b3bc2f5",
       },
       {
         "data": {
@@ -3778,7 +3810,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/vs/myheritage",
       },
-      "description": "Compare Magic Memory and MyHeritage Photo Enhancer for AI photo restoration. Magic Memory is a standalone tool from €9.99. MyHeritage bundles photo enhancement into a genealogy subscription. See which fits your needs.",
+      "description": "Compare Magic Memory and MyHeritage Photo Enhancer for AI photo restoration. Magic Memory is a standalone tool from €9.99. MyHeritage Photo Enhancer comes with a recurring Photo subscription. See which fits your needs.",
       "openGraph": {
         "description": "Standalone AI photo restoration vs genealogy-bundled enhancer. Compare pricing, features, and privacy.",
         "images": [
@@ -3810,7 +3842,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Remini is the better pick if you want a mobile app with strong daily-use enhancement features and don't mind a $9.99/week subscription. MyHeritage Photo Enhancer is better if you're already paying for MyHeritage genealogy ($119–$259/yr) and want photo enhancement bundled in. Neither is the cheapest option for users who only want photo restoration — that's typically Magic Memory at €9.99 one-time for 20 credits.",
+                "text": "Remini is the better pick if you want a mobile app with strong daily-use enhancement features and don't mind a recurring subscription. MyHeritage Photo Enhancer is better if you already use MyHeritage for genealogy or want its Photo subscription for all its AI photo tools. Neither is the cheapest option for users who only want photo restoration — that's typically Magic Memory at €9.99 one-time for 20 credits.",
               },
               "name": "Remini vs MyHeritage Photo Enhancer in 2026: which is better?",
             },
@@ -3826,7 +3858,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory is the cheapest by a wide margin. A user restoring 10–20 photos per month would pay roughly $43/month on Remini ($9.99/week × 4.3 weeks), $119+/year on MyHeritage (annual subscription required), or €9.99 once on Magic Memory (the 20-credit Starter pack, credits never expire); 50 photos fit in the €19.99 Growth pack.",
+                "text": "For a handful of photos, Magic Memory usually costs least. Remini and MyHeritage both charge a recurring subscription for as long as you keep it. A user restoring 10–20 photos pays €9.99 once on Magic Memory (the 20-credit Starter pack, credits never expire); 50 photos fit in the €19.99 Growth pack.",
               },
               "name": "Which is cheaper for 10–20 photos: Remini, MyHeritage, or Magic Memory?",
             },
@@ -3850,13 +3882,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes — Magic Memory is the leading non-subscription, web-based alternative to Remini for AI face restoration. The differences: Magic Memory is web (any device), Remini is mobile-only; Magic Memory is one-time credits that never expire, Remini is $9.99/week subscription; Magic Memory does not retain photos after processing, Remini stores them in your cloud account.",
+                "text": "Yes — Magic Memory is a non-subscription, web-based alternative to Remini for AI face restoration. The differences: Magic Memory is built for the browser, Remini is best known as a phone app; Magic Memory is one-time credits that never expire, Remini is a recurring in-app subscription; Magic Memory does not keep your photos after processing.",
               },
               "name": "Is Magic Memory a Remini alternative?",
             },
           ],
         },
-        "sha256": "5d6f4fdb3490f69c5171b2152ac20a3fdaca5295c33842935c5cf1358d577855",
+        "sha256": "0d0e45d66e82d858cceb2a5b13893d552f4df4d93d8209caa72699d71a4a77bb",
       },
       {
         "data": {
@@ -3884,7 +3916,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/vs/remini",
       },
-      "description": "Remini $9.99/wk vs MyHeritage $119–$259/yr vs Magic Memory €9.99 one-time. A 2026 side-by-side on pricing, free-tier limits, platform, quality and privacy.",
+      "description": "Remini and MyHeritage sell subscriptions; Magic Memory sells one-time packs from €9.99. A 2026 side-by-side on pricing, free tiers, platform and privacy.",
       "openGraph": {
         "description": "Pricing, free tiers, and platform comparison for the three most-searched AI photo restoration tools in 2026.",
         "images": [
@@ -3916,7 +3948,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory is significantly easier. It is a one-click tool: upload a photo, AI restores it in 5-15 seconds, download the result. VanceAI offers a professional suite with multiple tools, settings, and options. If you just want to restore old photos quickly, Magic Memory has zero learning curve. If you need advanced controls like upscaling parameters or batch processing, VanceAI has more options.",
+                "text": "Magic Memory is significantly easier. It is a one-click tool: upload a photo, AI restores it, usually in under a minute, download the result. VanceAI offers a professional suite with multiple tools, settings, and options. If you just want to restore old photos quickly, Magic Memory has zero learning curve. If you need advanced controls like upscaling parameters or batch processing, VanceAI has more options.",
               },
               "name": "Is Magic Memory or VanceAI easier to use?",
             },
@@ -3924,7 +3956,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory is cheaper for occasional users. The smallest credit pack is €9.99 for 20 credits that never expire. VanceAI starts at $4.95/month with limited credits, and unused credits may expire depending on your plan.",
+                "text": "Magic Memory is cheaper for occasional users. The smallest credit pack is €9.99 for 20 credits that never expire. VanceAI's monthly plans start at $15/month billed yearly for 260 credits a month (vanceai.com/pricing, 2026-11-16), and it gives 10 credits to try.",
               },
               "name": "Which is cheaper for occasional use: Magic Memory or VanceAI?",
             },
@@ -3954,7 +3986,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "b1311895a3bee0168be58df83f4ea49d03d842a4167c0cf7a218966025a6659b",
+        "sha256": "117fb6a332fe61b6367b9190a54bf1322a353a69218bdd9539493c01d06af42c",
       },
       {
         "data": {
