@@ -16,7 +16,7 @@ import {
 import { createPgliteLedger, type PgliteLedger } from "./pglite-ledger-db";
 
 vi.mock("@/lib/logger", () => ({
-  default: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
+  logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
 }));
 
 const CLERK_ID = asClerkUserId("user_sql");

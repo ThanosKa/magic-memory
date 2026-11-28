@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 export async function getSupabaseServerClient() {
   const cookieStore = await cookies();

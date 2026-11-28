@@ -3,7 +3,7 @@ import { Webhook } from "svix";
 import { z } from "zod";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { provisionUser } from "@/lib/users";
 
 const clerkWebhookSchema = z.discriminatedUnion("type", [

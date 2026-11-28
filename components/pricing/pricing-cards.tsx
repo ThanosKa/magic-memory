@@ -76,15 +76,13 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
       if (data.url) {
         window.location.href = data.url;
       } else {
-        console.error("Failed to create checkout session");
         toast.error(
           typeof data.error === "string"
             ? data.error
             : "Could not start checkout. Please try again.",
         );
       }
-    } catch (error) {
-      console.error("Error creating checkout:", error);
+    } catch {
       toast.error("Could not start checkout. Please try again.");
     } finally {
       setLoading(null);

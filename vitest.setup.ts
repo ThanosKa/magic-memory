@@ -48,7 +48,7 @@ vi.mock("@/lib/redis", () => ({
 }));
 
 vi.mock("@/lib/logger", () => ({
-  default: {
+  logger: {
     info: vi.fn(),
     warn: vi.fn(),
     error: vi.fn(),

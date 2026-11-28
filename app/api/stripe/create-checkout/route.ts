@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { parseRequestBody } from "@/lib/validations/utils";
 import { createCheckoutRequestSchema } from "@/lib/validations/api";
 import { CREDIT_PACKAGES } from "@/lib/constants";

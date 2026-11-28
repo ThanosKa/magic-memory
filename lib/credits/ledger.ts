@@ -1,5 +1,5 @@
 import { z } from "zod";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { supabaseLedgerDb, type LedgerDb } from "./ledger-db";
 
 const INTERNAL_ERROR = "Internal error";

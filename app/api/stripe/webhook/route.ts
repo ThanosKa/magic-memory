@@ -7,7 +7,7 @@ import {
   verifyCheckoutSession,
 } from "@/lib/billing/verify-checkout-session";
 import { sendPurchaseEmail } from "@/lib/email";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 function getStripeClient() {
   const secretKey = process.env.STRIPE_SECRET_KEY;

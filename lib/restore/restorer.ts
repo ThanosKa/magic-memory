@@ -1,5 +1,5 @@
 import Replicate from "replicate";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 const MODEL_VERSION =
   "0fbacf7afc6c144e5be9767cff80f25aff23e52b0708f17e20f9879b2f21516c";

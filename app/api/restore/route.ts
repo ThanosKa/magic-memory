@@ -4,7 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
 import { Ratelimit } from "@upstash/ratelimit";
 import { getRedisClient } from "@/lib/redis";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { restorePhoto } from "@/lib/restore/restorer";
 import { asClerkUserId, createCreditLedger } from "@/lib/credits/ledger";
 

@@ -11,7 +11,7 @@ import { supabaseLedgerDb } from "@/lib/credits/ledger-db";
 
 vi.mock("@/lib/supabase/server");
 vi.mock("@/lib/logger", () => ({
-  default: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
+  logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
 }));
 
 type Lookup = {

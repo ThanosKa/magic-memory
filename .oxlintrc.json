@@ -1,8 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./tooling/oxlint/base.json"],
+  "extends": ["./tooling/oxlint/base.json", "./tooling/oxlint/style.json"],
   "plugins": ["typescript", "import", "react", "nextjs"],
-  "jsPlugins": ["./tooling/oxlint/plugins/local-rules.js"],
   "options": {
     "typeAware": true
   },
@@ -145,12 +144,6 @@
         "varsIgnorePattern": "^_"
       }
     ],
-    "no-console": [
-      "error",
-      {
-        "allow": ["warn", "error"]
-      }
-    ],
     "prefer-const": "warn",
     "typescript/no-non-null-assertion": "error",
     "typescript/consistent-type-assertions": [
@@ -160,26 +153,9 @@
       }
     ],
     "typescript/switch-exhaustiveness-check": "error",
-    "local/object-arguments": "error",
-    "local/no-comments": "error",
     "react/no-unknown-property": "error"
   },
   "overrides": [
-    {
-      "files": [
-        "app/api/**/*.ts",
-        "app/api/**/*.tsx",
-        "lib/email.ts",
-        "lib/logger.ts",
-        "lib/redis.ts",
-        "lib/supabase/server.ts",
-        "lib/users/index.ts",
-        "lib/validations/**/*.ts"
-      ],
-      "rules": {
-        "no-console": ["error", {}]
-      }
-    },
     {
       "files": [
         "**/*.test.ts",
@@ -193,8 +169,13 @@
         "typescript/no-explicit-any": "off",
         "typescript/consistent-type-assertions": "off",
         "typescript/no-non-null-assertion": "off",
-        "local/object-arguments": "off",
         "nextjs/no-img-element": "off"
+      }
+    },
+    {
+      "files": ["worker/index.ts"],
+      "rules": {
+        "import/no-default-export": "off"
       }
     }
   ]

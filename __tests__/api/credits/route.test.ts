@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { GET } from "@/app/api/credits/route";
 import { provisionUser } from "@/lib/users";
 
