@@ -29,11 +29,24 @@ Logs: `npx wrangler tail magic-memory --format pretty` streams live requests thr
 
 ## Before working on
 
-- Any code (writing, editing or reviewing a diff) → read `CODING_STANDARDS.md`; every rule there applies
 - Credits, `/api/restore`, Stripe checkout or webhook, credit packs or prices → read `.claude/docs/credits-and-billing.md`
 - Clerk webhook, `users` rows or route protection → read `.claude/docs/auth-and-users.md`
 - Schema, SQL functions or migrations → read `.claude/docs/database.md`
 - Marketing copy or SEO pages → read `.agents/product-marketing-context.md` (its prices and free-credit claims are out of date; `lib/constants.ts` wins), then run `pnpm seo:audit`
+
+## Code conventions
+
+- Data access is Supabase (`getSupabaseAdminClient()`, no ORM). Writes that must land together go in a SQL function called with `.rpc()`, because the Supabase client has no transactions. Check `error` on every Supabase call.
+- Open every API route with Clerk `auth()` and return 401 without a `userId`. Webhooks authenticate by signature; `/api/vitals` is the one anonymous route.
+- Parse every input with a Zod schema (`safeParse`, or `parseRequestBody` from `lib/validations/utils.ts`) and return 400 on failure.
+- Scope every query on user-owned rows by the `userId` from `auth()`, matched against `users.clerk_user_id`: the admin client bypasses row-level security, so this filter is the only protection.
+- Return `{ success: true, data }` or `{ success: false, error }`. The exception is `create-checkout`, which returns `{ success: true, url }` because `components/pricing/pricing-cards.tsx` reads `data.url`.
+- Log server-side through `logger` from `lib/logger.ts`, context first, and pass `error.message` under the `error` key: a raw `Error` serialises to `{}`. Client components use `console.error`.
+- Fetch client data with SWR (`useSWR("/api/credits", fetcher)`) and call `mutate("/api/credits")` after anything that changes the balance, because the header and the uploader share that key.
+- Colour only through token classes from `app/globals.css` (`bg-ink`, `text-paper/60`, `border-border`, `ring-ember`). Light mode is a palette swap on `<html data-theme="light">`, so raw hex, `dark:` variants, `white`/`black` utilities and the retired purple accent fail `__tests__/theme/theme-guard.test.ts`. A new palette token goes in both the dark and the light block.
+- Prefer CSS animations in `app/globals.css`, each switched to `animation: none` under `prefers-reduced-motion: reduce`. A component that imports Framer Motion calls `useReducedMotion()` or sets `<MotionConfig reducedMotion="user">`; `__tests__/theme/motion-guard.test.ts` enforces both.
+- Match the home page (`app/page.tsx`, `components/home/`), the reference design: `font-serif` headlines, `font-mono` uppercase labels via `SectionLabel`, the pill `Button` at its `default` or `lg` size (44px or taller) for primary actions.
+- Tests: mock only what cannot run locally; everything else runs for real.
 
 ## Git
 
