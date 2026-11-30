@@ -35,7 +35,7 @@ The rules every diff in this repo is checked against, one per line. Writing code
 
 ## React
 
-- Fetch client data with SWR (`useSWR("/api/credits", fetcher)`) and call `mutate("/api/credits")` after anything that changes the balance, since the header and the uploader share that key. Keep `useEffect` for browser side effects: timers, `localStorage`, toasts.
+- Fetch client data with SWR (`useSWR("/api/credits", fetcher)`) and call `mutate("/api/credits")` after anything that changes the balance, since the header and the uploader share that key. Lint bans `useEffect` and `useLayoutEffect`: put browser side effects (timers, `localStorage`, toasts) in an event handler, or in `useMountEffect` from `hooks/use-mount-effect.ts` (the only file that may call `useEffect`). To run one again when a value changes, render a small component with that value as its `key`.
 - Use named exports in `components/`; default exports are for Next route files (`page.tsx`, `layout.tsx`).
 - Destructure props in the function signature.
 - Build conditional classes with `cn()` from `lib/utils.ts`.

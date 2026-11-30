@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useMountEffect } from "@/hooks/use-mount-effect";
 import { initWebVitals } from "@/lib/seo/core-web-vitals";
 
 export function WebVitalsTracker() {
-  useEffect(() => {
+  useMountEffect(() => {
     initWebVitals();
-  }, []);
+  });
 
   return null;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useDropzone, type FileRejection } from "react-dropzone";
 import useSWR, { mutate } from "swr";
@@ -15,6 +15,7 @@ import {
 } from "./restore-frames";
 import { Button } from "@/components/ui/button";
 import { ErrorAlert, type ErrorType } from "@/components/ui/error-alert";
+import { useMountEffect } from "@/hooks/use-mount-effect";
 import { cn } from "@/lib/utils";
 import {
   fetchCredits,
@@ -179,6 +180,13 @@ async function downloadRestored({
   }
 }
 
+function CreditsErrorToast({ message }: { message: string }) {
+  useMountEffect(() => {
+    toast.error(message, { id: "credits-error" });
+  });
+  return null;
+}
+
 function stopTimer(timer: { current: ReturnType<typeof setInterval> | null }) {
   if (timer.current) {
     clearInterval(timer.current);
@@ -219,10 +227,6 @@ export function RestoreUploader() {
       ? creditsData.error
       : null;
 
-  useEffect(() => {
-    if (creditsError) toast.error(creditsError, { id: "credits-error" });
-  }, [creditsError]);
-
   const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(
     null,
   );
@@ -249,11 +253,9 @@ export function RestoreUploader() {
     setProgress(100);
   };
 
-  useEffect(() => {
-    return () => {
-      stopTimer(progressIntervalRef);
-    };
-  }, []);
+  useMountEffect(() => () => {
+    stopTimer(progressIntervalRef);
+  });
 
   const onDrop = async ({
     acceptedFiles,
@@ -403,6 +405,9 @@ export function RestoreUploader() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16 lg:gap-y-10">
+      {creditsError && (
+        <CreditsErrorToast key={creditsError} message={creditsError} />
+      )}
       <div className="max-w-xl lg:self-end">
         <SectionLabel index={step.index}>{step.label}</SectionLabel>
         <h1 className="font-serif mt-6 text-[clamp(2.75rem,5.6vw,5rem)] leading-[0.95] tracking-[-0.02em] text-paper">
