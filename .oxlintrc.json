@@ -3,7 +3,8 @@
   "extends": [
     "./tooling/oxlint/base.json",
     "./tooling/oxlint/style.json",
-    "./tooling/oxlint/bugs.json"
+    "./tooling/oxlint/bugs.json",
+    "./tooling/oxlint/unsafe.json"
   ],
   "plugins": ["typescript", "import", "react", "nextjs"],
   "env": {

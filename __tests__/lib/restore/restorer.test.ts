@@ -52,11 +52,13 @@ describe("restorePhoto", () => {
       { status: "failed", error: "model crashed" },
     ]);
     const error = await restorePhoto({ photo, deps: { client, sleep } }).catch(
-      (e) => e,
+      (e: unknown) => e,
     );
     expect(error).toBeInstanceOf(RestorationError);
-    expect(error.reason).toBe("failed");
-    expect(error.message).toBe("Restoration failed: model crashed");
+    expect(error).toMatchObject({
+      reason: "failed",
+      message: "Restoration failed: model crashed",
+    });
   });
 
   it("throws a failed RestorationError when a succeeded prediction has no URL output", async () => {
@@ -64,20 +66,22 @@ describe("restorePhoto", () => {
       { status: "succeeded", output: ["https://r/1.png"] },
     ]);
     const error = await restorePhoto({ photo, deps: { client, sleep } }).catch(
-      (e) => e,
+      (e: unknown) => e,
     );
     expect(error).toBeInstanceOf(RestorationError);
-    expect(error.reason).toBe("failed");
+    expect(error).toHaveProperty("reason", "failed");
   });
 
   it("throws a canceled RestorationError", async () => {
     const { client } = fakeClient([{ status: "canceled" }]);
     const error = await restorePhoto({ photo, deps: { client, sleep } }).catch(
-      (e) => e,
+      (e: unknown) => e,
     );
     expect(error).toBeInstanceOf(RestorationError);
-    expect(error.reason).toBe("canceled");
-    expect(error.message).toBe("Restoration failed: canceled");
+    expect(error).toMatchObject({
+      reason: "canceled",
+      message: "Restoration failed: canceled",
+    });
   });
 
   it("times out after maxAttempts polls", async () => {
@@ -86,10 +90,12 @@ describe("restorePhoto", () => {
     const error = await restorePhoto({
       photo,
       deps: { client, sleep, maxAttempts: 5 },
-    }).catch((e) => e);
+    }).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(RestorationError);
-    expect(error.reason).toBe("timed_out");
-    expect(error.message).toBe("Restoration timed out after 60 seconds");
+    expect(error).toMatchObject({
+      reason: "timed_out",
+      message: "Restoration timed out after 60 seconds",
+    });
     expect(get).toHaveBeenCalledTimes(5);
   });
 

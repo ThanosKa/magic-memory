@@ -71,10 +71,10 @@ describe("POST /api/clerk/webhook", () => {
     } as unknown as NextRequest;
 
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.error).toBe("Missing svix headers");
+    expect(data).toHaveProperty("error", "Missing svix headers");
   });
 
   it("returns 400 for invalid signature", async () => {
@@ -84,10 +84,10 @@ describe("POST /api/clerk/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.error).toBe("Webhook processing failed");
+    expect(data).toHaveProperty("error", "Webhook processing failed");
   });
 
   it("provisions a new user on user.created, handing provisionUser the welcome-email sender", async () => {
@@ -111,10 +111,10 @@ describe("POST /api/clerk/webhook", () => {
     });
 
     const response = await POST(createMockRequest("{}"));
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data?.received).toBe(true);
+    expect(data).toHaveProperty("data.received", true);
     expect(provisionUser).toHaveBeenCalledWith({
       profile: {
         clerkUserId: "user_123",
@@ -155,10 +155,10 @@ describe("POST /api/clerk/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data?.received).toBe(true);
+    expect(data).toHaveProperty("data.received", true);
     expect(mockUpdate).toHaveBeenCalledWith({
       email: "kazakis.th@gmail.com",
       name: "Jane Smith",
@@ -189,10 +189,10 @@ describe("POST /api/clerk/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data?.received).toBe(true);
+    expect(data).toHaveProperty("data.received", true);
     expect(mockDelete).toHaveBeenCalled();
   });
 
@@ -261,10 +261,10 @@ describe("POST /api/clerk/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(500);
-    expect(data.error).toBe("Failed to create user");
+    expect(data).toHaveProperty("error", "Failed to create user");
   });
 
   const userCreatedEvent = {

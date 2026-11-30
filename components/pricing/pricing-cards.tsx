@@ -13,6 +13,7 @@ import {
   type PackageType,
 } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { checkoutReplySchema } from "@/lib/validations/replies";
 
 type PricingCardsProps = {
   isSignedIn: boolean;
@@ -71,15 +72,14 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
         body: JSON.stringify({ packageType }),
       });
 
-      const data = await response.json();
+      const body: unknown = await response.json();
+      const data = checkoutReplySchema.parse(body);
 
       if (data.url) {
         window.location.href = data.url;
       } else {
         toast.error(
-          typeof data.error === "string"
-            ? data.error
-            : "Could not start checkout. Please try again.",
+          data.error ?? "Could not start checkout. Please try again.",
         );
       }
     } catch {

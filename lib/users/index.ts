@@ -1,5 +1,6 @@
 import { logger } from "@/lib/logger";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/supabase/database";
 
 export const SIGNUP_CREDITS = 1;
 
@@ -41,7 +42,7 @@ export async function findUser({
   supabase,
 }: {
   clerkUserId: string;
-  supabase: SupabaseClient;
+  supabase: SupabaseClient<Database>;
 }): Promise<FindUserResult> {
   const { data, error } = await supabase
     .from("users")
@@ -60,7 +61,7 @@ export async function provisionUser({
   sendWelcomeEmail,
 }: {
   profile: NewUserProfile;
-  supabase: SupabaseClient;
+  supabase: SupabaseClient<Database>;
   sendWelcomeEmail: WelcomeEmailSender;
 }): Promise<ProvisionResult> {
   const { clerkUserId, email, name, imageUrl, emailVerified } = profile;

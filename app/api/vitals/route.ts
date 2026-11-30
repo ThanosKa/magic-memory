@@ -13,7 +13,7 @@ const vitalsPayloadSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const json = await request.json();
+    const json: unknown = await request.json();
     const parsed = vitalsPayloadSchema.safeParse(json);
 
     if (!parsed.success) {

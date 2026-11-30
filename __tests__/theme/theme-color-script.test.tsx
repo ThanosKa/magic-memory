@@ -9,7 +9,8 @@ function runScript(): void {
     .replace(/^<script[^>]*>/, "")
     .replace(/<\/script>$/, "");
   // oxlint-disable-next-line typescript/no-implied-eval -- the test runs the inline script exactly as a browser would; jsdom does not execute script elements
-  new Function(source)();
+  const run = new Function(source) as () => void;
+  run();
 }
 
 function themeColor(): string | null {
