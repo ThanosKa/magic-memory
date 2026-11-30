@@ -57,6 +57,27 @@ function FeatureList({
   );
 }
 
+async function startCheckout(packageType: PackageType) {
+  try {
+    const response = await fetch("/api/stripe/create-checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ packageType }),
+    });
+
+    const body: unknown = await response.json();
+    const data = checkoutReplySchema.parse(body);
+
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      toast.error(data.error ?? "Could not start checkout. Please try again.");
+    }
+  } catch {
+    toast.error("Could not start checkout. Please try again.");
+  }
+}
+
 export function PricingCards({ isSignedIn }: PricingCardsProps) {
   const [loading, setLoading] = useState<PackageType | null>(null);
   const { isLoaded } = useUser();
@@ -65,28 +86,8 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
     if (!isSignedIn) return;
 
     setLoading(packageType);
-    try {
-      const response = await fetch("/api/stripe/create-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageType }),
-      });
-
-      const body: unknown = await response.json();
-      const data = checkoutReplySchema.parse(body);
-
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        toast.error(
-          data.error ?? "Could not start checkout. Please try again.",
-        );
-      }
-    } catch {
-      toast.error("Could not start checkout. Please try again.");
-    } finally {
-      setLoading(null);
-    }
+    await startCheckout(packageType);
+    setLoading(null);
   };
 
   const packages = Object.keys(CREDIT_PACKAGES)

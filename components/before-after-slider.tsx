@@ -33,12 +33,13 @@ type BeforeAfterSliderProps = {
 
 const START = 50;
 const KEY_STEP = 5;
+const DEFAULT_ASPECT_RATIO = 3 / 2;
 
 export function BeforeAfterSlider({
   before,
   after,
   note,
-  aspectRatio = 3 / 2,
+  aspectRatio = DEFAULT_ASPECT_RATIO,
   sizes = "(max-width: 1024px) 100vw, 58vw",
   preload = false,
   unoptimized = false,
