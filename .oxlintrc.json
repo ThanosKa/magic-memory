@@ -5,7 +5,8 @@
     "./tooling/oxlint/style.json",
     "./tooling/oxlint/bugs.json",
     "./tooling/oxlint/unsafe.json",
-    "./tooling/oxlint/react-compiler.json"
+    "./tooling/oxlint/react-compiler.json",
+    "./tooling/oxlint/no-use-effect.json"
   ],
   "plugins": ["typescript", "import", "react", "nextjs"],
   "env": {
