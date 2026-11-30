@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useDropzone, type FileRejection } from "react-dropzone";
 import useSWR, { mutate } from "swr";
@@ -104,6 +104,88 @@ async function compressImage(
   return { file: compressed, width: targetWidth, height: targetHeight };
 }
 
+type RestoreOutcome =
+  | { kind: "restored"; imageUrl: string }
+  | { kind: "out_of_credits"; message: string }
+  | { kind: "auth_error" }
+  | { kind: "failed_with_toast" }
+  | { kind: "failed" };
+
+async function requestRestore({
+  file,
+  originalFilename,
+}: {
+  file: File;
+  originalFilename: string;
+}): Promise<RestoreOutcome> {
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("originalFilename", originalFilename);
+
+    const restoreResponse = await fetch("/api/restore", {
+      method: "POST",
+      body: formData,
+    });
+
+    const restoreBody: unknown = await restoreResponse.json();
+    const restoreData = restoreReplySchema.parse(restoreBody);
+
+    if (!restoreData.success) {
+      if (restoreData.error?.includes("No credits")) {
+        return { kind: "out_of_credits", message: restoreData.error };
+      }
+      if (restoreResponse.status === 401) return { kind: "auth_error" };
+      return { kind: "failed_with_toast" };
+    }
+
+    if (!restoreData.data) return { kind: "failed" };
+    return { kind: "restored", imageUrl: restoreData.data.restoredImageUrl };
+  } catch {
+    return { kind: "failed" };
+  }
+}
+
+async function downloadRestored({
+  restoredImage,
+  originalFilename,
+}: {
+  restoredImage: string;
+  originalFilename: string;
+}) {
+  try {
+    const response = await fetch(restoredImage);
+    const blob = await response.blob();
+    const contentType = blob.type;
+    const extension =
+      contentType.includes("jpeg") || contentType.includes("jpg")
+        ? "jpg"
+        : "png";
+    const downloadFilename = `${originalFilename}-restored.${extension}`;
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = downloadFilename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  } catch {
+    const link = document.createElement("a");
+    link.href = restoredImage;
+    link.download = `${originalFilename}-restored.png`;
+    link.click();
+  }
+}
+
+function stopTimer(timer: { current: ReturnType<typeof setInterval> | null }) {
+  if (timer.current) {
+    clearInterval(timer.current);
+    timer.current = null;
+  }
+}
+
 export function RestoreUploader() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -145,14 +227,11 @@ export function RestoreUploader() {
     null,
   );
 
-  const clearProgressInterval = useCallback(() => {
-    if (progressIntervalRef.current) {
-      clearInterval(progressIntervalRef.current);
-      progressIntervalRef.current = null;
-    }
-  }, []);
+  const clearProgressInterval = () => {
+    stopTimer(progressIntervalRef);
+  };
 
-  const startRestoringProgress = useCallback(() => {
+  const startRestoringProgress = () => {
     clearProgressInterval();
     setProgress((prev) => (prev < 5 ? 5 : prev));
     progressIntervalRef.current = setInterval(() => {
@@ -163,71 +242,71 @@ export function RestoreUploader() {
         return Math.min(prev + delta, target);
       });
     }, 200);
-  }, [clearProgressInterval]);
+  };
 
-  const completeProgress = useCallback(() => {
+  const completeProgress = () => {
     clearProgressInterval();
     setProgress(100);
-  }, [clearProgressInterval]);
+  };
 
   useEffect(() => {
     return () => {
-      clearProgressInterval();
+      stopTimer(progressIntervalRef);
     };
-  }, [clearProgressInterval]);
+  }, []);
 
-  const onDrop = useCallback(
-    async (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      if (rejectedFiles.length > 0) {
-        const rejection = rejectedFiles[0];
-        if (rejection?.errors[0]?.code === "file-too-large") {
-          setError({ type: "file_too_large" });
-        } else if (rejection?.errors[0]?.code === "file-invalid-type") {
-          setError({
-            type: "generic",
-            message: "Please upload a valid image file (JPG, PNG, or WebP).",
-          });
-        }
-        return;
-      }
-
-      const selectedFile = acceptedFiles[0];
-      if (!selectedFile) return;
-
-      setError(null);
-      if (preview) {
-        URL.revokeObjectURL(preview);
-      }
-
-      setIsPreparing(true);
-      try {
-        const {
-          file: processedFile,
-          width,
-          height,
-        } = await compressImage(selectedFile);
-        setFile(processedFile);
-        setPreview(URL.createObjectURL(processedFile));
-        setRestoredImage(null);
-        setImageDimensions({ width, height });
-        const nameWithoutExt = selectedFile.name.replace(/\.[^/.]+$/, "");
-        setOriginalFilename(nameWithoutExt);
-      } catch {
+  const onDrop = async ({
+    acceptedFiles,
+    rejectedFiles,
+  }: {
+    acceptedFiles: File[];
+    rejectedFiles: FileRejection[];
+  }) => {
+    if (rejectedFiles.length > 0) {
+      const rejection = rejectedFiles[0];
+      if (rejection?.errors[0]?.code === "file-too-large") {
+        setError({ type: "file_too_large" });
+      } else if (rejection?.errors[0]?.code === "file-invalid-type") {
         setError({
           type: "generic",
-          message:
-            "Could not process this image. Please try a different photo.",
+          message: "Please upload a valid image file (JPG, PNG, or WebP).",
         });
-      } finally {
-        setIsPreparing(false);
       }
-    },
-    [preview],
-  );
+      return;
+    }
+
+    const selectedFile = acceptedFiles[0];
+    if (!selectedFile) return;
+
+    setError(null);
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
+
+    setIsPreparing(true);
+    const processed = await compressImage(selectedFile).catch(() => null);
+    if (processed) {
+      setFile(processed.file);
+      setPreview(URL.createObjectURL(processed.file));
+      setRestoredImage(null);
+      setImageDimensions({
+        width: processed.width,
+        height: processed.height,
+      });
+      const nameWithoutExt = selectedFile.name.replace(/\.[^/.]+$/, "");
+      setOriginalFilename(nameWithoutExt);
+    } else {
+      setError({
+        type: "generic",
+        message: "Could not process this image. Please try a different photo.",
+      });
+    }
+    setIsPreparing(false);
+  };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop: (acceptedFiles, rejectedFiles) =>
-      void onDrop(acceptedFiles, rejectedFiles),
+      void onDrop({ acceptedFiles, rejectedFiles }),
     accept: {
       "image/jpeg": [".jpg", ".jpeg"],
       "image/png": [".png"],
@@ -252,47 +331,28 @@ export function RestoreUploader() {
     setError(null);
     startRestoringProgress();
 
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("originalFilename", originalFilename);
+    const outcome = await requestRestore({ file, originalFilename });
 
-      const restoreResponse = await fetch("/api/restore", {
-        method: "POST",
-        body: formData,
-      });
-
-      const restoreBody: unknown = await restoreResponse.json();
-      const restoreData = restoreReplySchema.parse(restoreBody);
-
-      if (!restoreData.success) {
-        if (restoreData.error?.includes("No credits")) {
-          setError({ type: "out_of_credits", message: restoreData.error });
-        } else if (restoreResponse.status === 401) {
-          setError({ type: "auth_error" });
-        } else {
-          setError({ type: "generic", message: FRIENDLY_RESTORE_ERROR });
-          toast.error(FRIENDLY_RESTORE_ERROR);
-        }
-        completeProgress();
-        setStage("idle");
-        return;
-      }
-
-      if (!restoreData.data) throw new Error("Restore reply has no image");
-
-      setRestoredImage(restoreData.data.restoredImageUrl);
+    if (outcome.kind === "restored") {
+      setRestoredImage(outcome.imageUrl);
       setStage("complete");
       completeProgress();
       void mutate("/api/credits");
-    } catch {
-      setError({
-        type: "generic",
-        message: FRIENDLY_RESTORE_ERROR,
-      });
-      completeProgress();
-      setStage("idle");
+      return;
     }
+
+    if (outcome.kind === "out_of_credits") {
+      setError({ type: "out_of_credits", message: outcome.message });
+    } else if (outcome.kind === "auth_error") {
+      setError({ type: "auth_error" });
+    } else {
+      setError({ type: "generic", message: FRIENDLY_RESTORE_ERROR });
+      if (outcome.kind === "failed_with_toast") {
+        toast.error(FRIENDLY_RESTORE_ERROR);
+      }
+    }
+    completeProgress();
+    setStage("idle");
   };
 
   const handleRestoreAnother = () => {
@@ -327,31 +387,7 @@ export function RestoreUploader() {
 
   const handleDownload = async () => {
     if (!restoredImage) return;
-
-    try {
-      const response = await fetch(restoredImage);
-      const blob = await response.blob();
-      const contentType = blob.type;
-      const extension =
-        contentType.includes("jpeg") || contentType.includes("jpg")
-          ? "jpg"
-          : "png";
-      const downloadFilename = `${originalFilename}-restored.${extension}`;
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = downloadFilename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    } catch {
-      const link = document.createElement("a");
-      link.href = restoredImage;
-      link.download = `${originalFilename}-restored.png`;
-      link.click();
-    }
+    await downloadRestored({ restoredImage, originalFilename });
   };
 
   const isProcessing = stage === "restoring";

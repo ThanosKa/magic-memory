@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["./plugins/react-compiler-rules.js"],
+  "rules": {
+    "react-compiler/no-manual-memo": "error"
+  }
+}

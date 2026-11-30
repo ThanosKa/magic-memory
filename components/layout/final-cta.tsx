@@ -8,10 +8,12 @@ type FinalCtaProps = {
   action?: ReactNode;
 };
 
+const DEFAULT_ACTION = <StartButton />;
+
 export function FinalCta({
   title,
   note,
-  action = <StartButton />,
+  action = DEFAULT_ACTION,
 }: FinalCtaProps) {
   return (
     <section className="border-t border-paper/10">
