@@ -1,9 +1,7 @@
-import type { ComponentProps } from "react";
-import type { ClerkProvider } from "@clerk/nextjs";
-
-type Appearance = NonNullable<
-  ComponentProps<typeof ClerkProvider>["appearance"]
->;
+type Appearance = {
+  variables: Record<string, string>;
+  elements: Record<string, string>;
+};
 
 export const clerkAppearance: Appearance = {
   variables: {

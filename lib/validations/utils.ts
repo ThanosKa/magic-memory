@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import type { z, ZodError } from "zod";
 import { logger } from "@/lib/logger";
 
-export async function parseRequestBody<T extends z.ZodType>({
+export async function parseRequestBody<
+  T extends z.ZodType<unknown, z.ZodTypeDef, unknown>,
+>({
   request,
   schema,
 }: {
@@ -12,7 +14,7 @@ export async function parseRequestBody<T extends z.ZodType>({
   { success: true; data: z.infer<T> } | { success: false; error: NextResponse }
 > {
   try {
-    const body = await request.json();
+    const body: unknown = await request.json();
     const parsed = schema.safeParse(body);
 
     if (!parsed.success) {
