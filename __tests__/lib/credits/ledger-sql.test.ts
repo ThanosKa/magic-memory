@@ -43,13 +43,13 @@ async function setBalance(credits: number) {
 }
 
 async function counts() {
-  const [{ n: restorations }] = await pg.query<{ n: number }>(
+  const [restorations] = await pg.query<{ n: number }>(
     "SELECT COUNT(*)::int AS n FROM restorations",
   );
-  const [{ n: purchases }] = await pg.query<{ n: number }>(
+  const [purchases] = await pg.query<{ n: number }>(
     "SELECT COUNT(*)::int AS n FROM purchases",
   );
-  return { restorations, purchases };
+  return { restorations: restorations?.n, purchases: purchases?.n };
 }
 
 beforeAll(async () => {
@@ -66,6 +66,7 @@ beforeEach(async () => {
     "INSERT INTO users (clerk_user_id, email) VALUES ($1, 'sql@example.com') RETURNING id",
     [CLERK_ID],
   );
+  if (!row) throw new Error("test user insert returned no row");
   userId = row.id;
 });
 
@@ -85,8 +86,8 @@ describe("credit ledger on real SQL", () => {
       [userId],
     );
     expect(rows).toHaveLength(1);
-    expect(rows[0].original_image_url).toBe(URLS.originalUrl);
-    expect(result.ok && result.restorationId).toBe(rows[0].id);
+    expect(rows[0]?.original_image_url).toBe(URLS.originalUrl);
+    expect(result.ok && result.restorationId).toBe(rows[0]?.id);
   });
 
   it("a Charge at zero is rejected and writes nothing", async () => {

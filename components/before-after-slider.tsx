@@ -87,9 +87,10 @@ export function BeforeAfterSlider({
       Home: 0,
       End: 100,
     };
-    if (!(event.key in moves)) return;
+    const next = moves[event.key];
+    if (next === undefined) return;
     event.preventDefault();
-    setPosition(moves[event.key]);
+    setPosition(next);
   };
 
   const tagClass =

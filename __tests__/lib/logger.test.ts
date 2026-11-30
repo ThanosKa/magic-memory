@@ -22,7 +22,7 @@ async function loadWorkerLogger() {
 
 function parseOnlyCall(spy: { mock: { calls: unknown[][] } }) {
   expect(spy.mock.calls).toHaveLength(1);
-  return JSON.parse(String(spy.mock.calls[0][0])) as Record<string, unknown>;
+  return JSON.parse(String(spy.mock.calls[0]?.[0])) as Record<string, unknown>;
 }
 
 describe("logger on the Workers runtime", () => {
@@ -99,7 +99,9 @@ describe("logger on the Workers runtime", () => {
     const lines = log.mock.calls.map((call) => String(call[0]));
     expect(lines).toHaveLength(2);
     expect(lines.join("\n")).not.toContain("ana@example.com");
-    const logged: unknown = JSON.parse(lines[0]);
+    const first = lines[0];
+    if (first === undefined) throw new Error("no log line captured");
+    const logged: unknown = JSON.parse(first);
     expect(logged).toHaveProperty("userId", "user_1");
   });
 });

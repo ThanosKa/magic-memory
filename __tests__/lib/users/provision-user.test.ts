@@ -174,7 +174,7 @@ describe("provisionUser", () => {
       supabase,
       sendWelcomeEmail,
     });
-    expect(table.upsert.mock.calls[0][0]).not.toHaveProperty("profile_image");
+    expect(table.upsert.mock.calls[0]?.[0]).not.toHaveProperty("profile_image");
     await provisionUser({
       profile: {
         clerkUserId: "new",
@@ -185,7 +185,7 @@ describe("provisionUser", () => {
       supabase,
       sendWelcomeEmail,
     });
-    expect(table.upsert.mock.calls[1][0]).toHaveProperty(
+    expect(table.upsert.mock.calls[1]?.[0]).toHaveProperty(
       "profile_image",
       "https://x.y/i.png",
     );
