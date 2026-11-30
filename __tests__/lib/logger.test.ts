@@ -99,6 +99,7 @@ describe("logger on the Workers runtime", () => {
     const lines = log.mock.calls.map((call) => String(call[0]));
     expect(lines).toHaveLength(2);
     expect(lines.join("\n")).not.toContain("ana@example.com");
-    expect(JSON.parse(lines[0]).userId).toBe("user_1");
+    const logged: unknown = JSON.parse(lines[0]);
+    expect(logged).toHaveProperty("userId", "user_1");
   });
 });

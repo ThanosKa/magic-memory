@@ -91,11 +91,11 @@ describe("GET /api/credits", () => {
     >);
 
     const response = await GET();
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(401);
-    expect(data.success).toBe(false);
-    expect(data.error).toBe("Unauthorized");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty("error", "Unauthorized");
   });
 
   it("returns 404 when user not found in database and Clerk has no email", async () => {
@@ -112,11 +112,14 @@ describe("GET /api/credits", () => {
     mockClerkUserWithoutEmail();
 
     const response = await GET();
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(404);
-    expect(data.success).toBe(false);
-    expect(data.error).toContain("User not found");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("User not found"),
+    );
   });
 
   it("returns 500 and writes nothing when the User read fails", async () => {
@@ -133,7 +136,7 @@ describe("GET /api/credits", () => {
     const logError = vi.spyOn(logger, "error");
 
     const response = await GET();
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(data).toEqual({
       success: false,
@@ -162,13 +165,13 @@ describe("GET /api/credits", () => {
     );
 
     const response = await GET();
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.success).toBe(true);
-    expect(data.data.paidCredits).toBe(50);
-    expect(data.data.hasFreeDaily).toBe(false);
-    expect(data.data.totalCredits).toBe(50);
+    expect(data).toHaveProperty("success", true);
+    expect(data).toHaveProperty("data.paidCredits", 50);
+    expect(data).toHaveProperty("data.hasFreeDaily", false);
+    expect(data).toHaveProperty("data.totalCredits", 50);
   });
 
   it("returns 0 credits for a user with paid_credits = 0", async () => {
@@ -183,12 +186,12 @@ describe("GET /api/credits", () => {
     );
 
     const response = await GET();
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data.paidCredits).toBe(0);
-    expect(data.data.hasFreeDaily).toBe(false);
-    expect(data.data.totalCredits).toBe(0);
+    expect(data).toHaveProperty("data.paidCredits", 0);
+    expect(data).toHaveProperty("data.hasFreeDaily", false);
+    expect(data).toHaveProperty("data.totalCredits", 0);
   });
 
   describe("Provisioning from the Clerk user", () => {

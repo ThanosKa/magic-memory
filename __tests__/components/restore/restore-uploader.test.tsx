@@ -5,7 +5,7 @@ import { SWRConfig } from "swr";
 
 import { RestoreUploader } from "@/components/restore/restore-uploader";
 
-const toastError = vi.fn();
+const toastError = vi.fn<(...args: unknown[]) => void>();
 vi.mock("sonner", () => ({
   toast: { error: (...args: unknown[]) => toastError(...args) },
 }));

@@ -24,7 +24,7 @@ describe("validation utilities", () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         const data = await result.error.json();
-        expect(data.error).toBe("Invalid JSON body");
+        expect(data).toHaveProperty("error", "Invalid JSON body");
       }
     });
 
@@ -41,8 +41,8 @@ describe("validation utilities", () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         const data = await result.error.json();
-        expect(data.error).toBe("Validation failed");
-        expect(data.details).toBeDefined();
+        expect(data).toHaveProperty("error", "Validation failed");
+        expect(data).toHaveProperty("details");
       }
     });
 
@@ -76,8 +76,8 @@ describe("validation utilities", () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         const data = await result.error.json();
-        expect(data.details.name).toBeDefined();
-        expect(data.details.age).toBeDefined();
+        expect(data).toHaveProperty("details.name");
+        expect(data).toHaveProperty("details.age");
       }
     });
   });

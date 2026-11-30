@@ -60,10 +60,13 @@ describe("POST /api/stripe/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.error).toContain("Webhook processing failed");
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("Webhook processing failed"),
+    );
   });
 
   it("returns received: true for non-checkout events", async () => {
@@ -74,10 +77,10 @@ describe("POST /api/stripe/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data?.received).toBe(true);
+    expect(data).toHaveProperty("data.received", true);
   });
 
   describe("checkout.session.completed", () => {
@@ -141,10 +144,10 @@ describe("POST /api/stripe/webhook", () => {
       const rpc = useGrantResult({ data: true, error: null });
 
       const response = await deliver();
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       expect(response.status).toBe(200);
-      expect(data.data?.received).toBe(true);
+      expect(data).toHaveProperty("data.received", true);
       expect(rpc).toHaveBeenCalledWith("grant_purchase_credits", {
         p_user_id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
         p_stripe_payment_id: "pi_new_123",
@@ -201,10 +204,10 @@ describe("POST /api/stripe/webhook", () => {
       });
 
       const response = await deliver();
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       expect(response.status).toBe(500);
-      expect(data.success).toBe(false);
+      expect(data).toHaveProperty("success", false);
       expect(sendPurchaseEmail).not.toHaveBeenCalled();
     });
 
@@ -235,7 +238,7 @@ describe("POST /api/stripe/webhook", () => {
         context: unknown,
       ) {
         const response = await deliver(overrides);
-        const data = await response.json();
+        const data: unknown = await response.json();
 
         expect(response.status).toBe(200);
         expect(data).toEqual({ success: true, data: { received: true } });

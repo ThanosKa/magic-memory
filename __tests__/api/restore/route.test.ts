@@ -79,11 +79,11 @@ describe("POST /api/restore", () => {
 
     const request = createMockRequest();
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(401);
-    expect(data.success).toBe(false);
-    expect(data.error).toBe("Unauthorized");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty("error", "Unauthorized");
   });
 
   it("returns 400 for missing file", async () => {
@@ -93,11 +93,11 @@ describe("POST /api/restore", () => {
 
     const request = createMockRequest(null);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.success).toBe(false);
-    expect(data.error).toBe("No file provided");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty("error", "No file provided");
   });
 
   it("returns 400 for invalid file type", async () => {
@@ -108,11 +108,14 @@ describe("POST /api/restore", () => {
     const invalidFile = createMockFile("test.gif", "image/gif");
     const request = createMockRequest(invalidFile);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.success).toBe(false);
-    expect(data.error).toContain("Invalid file type");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("Invalid file type"),
+    );
   });
 
   it("returns 400 for oversized file", async () => {
@@ -127,11 +130,14 @@ describe("POST /api/restore", () => {
     );
     const request = createMockRequest(largeFile);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.success).toBe(false);
-    expect(data.error).toContain("File too large");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("File too large"),
+    );
   });
 
   it("returns 403 when no credits available", async () => {
@@ -144,11 +150,14 @@ describe("POST /api/restore", () => {
     const validFile = createMockFile("test.jpg", "image/jpeg");
     const request = createMockRequest(validFile);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(403);
-    expect(data.success).toBe(false);
-    expect(data.error).toContain("No credits available");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("No credits available"),
+    );
   });
 
   it("returns 403 even when SQL function reports free daily credit available", async () => {
@@ -161,11 +170,14 @@ describe("POST /api/restore", () => {
     const validFile = createMockFile("test.jpg", "image/jpeg");
     const request = createMockRequest(validFile, "my-photo.jpg");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(403);
-    expect(data.success).toBe(false);
-    expect(data.error).toContain("No credits available");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("No credits available"),
+    );
     expect(ledger.chargeRestoration).not.toHaveBeenCalled();
   });
 
@@ -195,12 +207,12 @@ describe("POST /api/restore", () => {
     const validFile = createMockFile("test.jpg", "image/jpeg");
     const request = createMockRequest(validFile);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.success).toBe(true);
-    expect(data.data).not.toHaveProperty("usedFreeCredit");
-    expect(data.data.remainingPaidCredits).toBe(49);
+    expect(data).toHaveProperty("success", true);
+    expect(data).not.toHaveProperty("data.usedFreeCredit");
+    expect(data).toHaveProperty("data.remainingPaidCredits", 49);
   });
 
   it("returns restored image URL on success", async () => {
@@ -230,11 +242,11 @@ describe("POST /api/restore", () => {
     const validFile = createMockFile("test.jpg", "image/jpeg");
     const request = createMockRequest(validFile);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data.restoredImageUrl).toBe(expectedUrl);
-    expect(data.data).not.toHaveProperty("restorationId");
+    expect(data).toHaveProperty("data.restoredImageUrl", expectedUrl);
+    expect(data).not.toHaveProperty("data.restorationId");
   });
 
   it("returns 500 and never charges when Replicate fails", async () => {
@@ -257,11 +269,11 @@ describe("POST /api/restore", () => {
     const validFile = createMockFile("test.jpg", "image/jpeg");
     const request = createMockRequest(validFile);
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(500);
-    expect(data.success).toBe(false);
-    expect(data.error).toBe("Restoration failed: model crashed");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty("error", "Restoration failed: model crashed");
     expect(ledger.chargeRestoration).not.toHaveBeenCalled();
   });
 
@@ -315,7 +327,7 @@ describe("POST /api/restore", () => {
         const response = await POST(
           createMockRequest(createMockFile("test.jpg", "image/jpeg")),
         );
-        const data = await response.json();
+        const data: unknown = await response.json();
 
         expect(response.status).toBe(403);
         expect(data).toEqual({ success: false, error: NO_CREDITS });
@@ -338,14 +350,17 @@ describe("POST /api/restore", () => {
       const response = await POST(
         createMockRequest(createMockFile("test.jpg", "image/jpeg")),
       );
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       expect(response.status).toBe(503);
       expect(data).toEqual({
         success: false,
         error: "We couldn't check your credits. Please try again.",
       });
-      expect(data.error).not.toContain("No credits");
+      expect(data).not.toHaveProperty(
+        "error",
+        expect.stringContaining("No credits"),
+      );
       expect(mockPredictionsCreate).not.toHaveBeenCalled();
       expect(ledger.chargeRestoration).not.toHaveBeenCalled();
       expect(logger.error).toHaveBeenCalledWith(
@@ -380,7 +395,7 @@ describe("POST /api/restore", () => {
           "grandma.jpg",
         ),
       );
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       expect(response.status).toBe(200);
       expect(data).toEqual({
@@ -426,7 +441,7 @@ describe("POST /api/restore", () => {
         const response = await POST(
           createMockRequest(createMockFile("test.jpg", "image/jpeg")),
         );
-        const data = await response.json();
+        const data: unknown = await response.json();
 
         expect(response.status).toBe(500);
         expect(data).toEqual({
