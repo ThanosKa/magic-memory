@@ -16,8 +16,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { ErrorAlert, type ErrorType } from "@/components/ui/error-alert";
 import { cn } from "@/lib/utils";
+import {
+  fetchCredits,
+  restoreReplySchema,
+  type CreditsReply,
+} from "@/lib/validations/replies";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
 type RestorationStage = "idle" | "restoring" | "complete";
 type ImageDimensions = { width: number; height: number };
 
@@ -119,7 +123,7 @@ export function RestoreUploader() {
     data: creditsData,
     error: creditsFetchError,
     mutate: reloadCredits,
-  } = useSWR("/api/credits", fetcher);
+  } = useSWR<CreditsReply, Error>("/api/credits", fetchCredits);
   const totalCredits = creditsData?.data?.totalCredits;
   const freeResetTime = creditsData?.data?.freeResetTime;
   const balanceKnown =
@@ -258,7 +262,8 @@ export function RestoreUploader() {
         body: formData,
       });
 
-      const restoreData = await restoreResponse.json();
+      const restoreBody: unknown = await restoreResponse.json();
+      const restoreData = restoreReplySchema.parse(restoreBody);
 
       if (!restoreData.success) {
         if (restoreData.error?.includes("No credits")) {
@@ -273,6 +278,8 @@ export function RestoreUploader() {
         setStage("idle");
         return;
       }
+
+      if (!restoreData.data) throw new Error("Restore reply has no image");
 
       setRestoredImage(restoreData.data.restoredImageUrl);
       setStage("complete");

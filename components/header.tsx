@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CreditsSkeleton } from "@/components/ui/loading-states";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { fetchCredits } from "@/lib/validations/replies";
 
 const headerClass =
   "sticky top-0 z-50 w-full border-b border-paper/10 bg-ink/85 backdrop-blur supports-[backdrop-filter]:bg-ink/70";
@@ -52,8 +53,6 @@ function Brand() {
   );
 }
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
-
 type NavLink = {
   href: string;
   label: string;
@@ -66,7 +65,7 @@ function HeaderWithClerk() {
 
   const { data: creditsData, isLoading: isCreditsLoading } = useSWR(
     isSignedIn ? "/api/credits" : null,
-    fetcher,
+    fetchCredits,
   );
   const totalCredits = creditsData?.data?.totalCredits ?? 0;
 
