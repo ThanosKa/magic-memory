@@ -34,7 +34,8 @@ function parseCss(css: string): CssRule[] {
         });
       }
     } else if (char === ";" && stack.length > 0) {
-      stack[stack.length - 1].body += buffer + ";";
+      const open = stack[stack.length - 1];
+      if (open) open.body += buffer + ";";
       buffer = "";
     } else {
       buffer += char;
@@ -45,7 +46,7 @@ function parseCss(css: string): CssRule[] {
 
 function animationOf(body: string): string | null {
   const match = body.match(/(?:^|;)\s*animation(?:-name)?\s*:\s*([^;]+)/);
-  return match ? match[1].trim() : null;
+  return match?.[1]?.trim() ?? null;
 }
 
 function walk(dir: string, out: string[]): void {

@@ -62,14 +62,12 @@ function declarations(
   const start = css.indexOf(`\n${selector} {`);
   if (start === -1) return {};
   const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
-  return Object.fromEntries(
-    body
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .split(";")
-      .map((decl) => decl.split(":").map((part) => part.trim()))
-      .filter(([name, value]) => name && value)
-      .map(([name, ...rest]) => [name, rest.join(":")]),
-  );
+  const result: Record<string, string> = {};
+  for (const decl of body.replace(/\/\*[\s\S]*?\*\//g, "").split(";")) {
+    const [name, value, ...rest] = decl.split(":").map((part) => part.trim());
+    if (name && value) result[name] = [value, ...rest].join(":");
+  }
+  return result;
 }
 
 function toPosix(p: string): string {

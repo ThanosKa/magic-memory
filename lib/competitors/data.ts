@@ -18,7 +18,7 @@ export type Competitor = {
   features: CompetitorFeature[];
 };
 
-export const competitors: Record<string, Competitor> = {
+export const competitors = {
   remini: {
     id: "remini",
     name: "Remini",
@@ -177,6 +177,6 @@ export const competitors: Record<string, Competitor> = {
       },
     ],
   },
-};
+} satisfies Record<string, Competitor>;
 
 export const allCompetitors = Object.values(competitors);

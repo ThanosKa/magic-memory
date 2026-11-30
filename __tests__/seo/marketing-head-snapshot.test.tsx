@@ -100,7 +100,9 @@ function describeJsonLd(raws: string[]) {
 }
 
 async function headOf(path: string, slug?: string) {
-  const page = await PAGES[path]();
+  const load = PAGES[path];
+  if (!load) throw new Error("no page registered for " + path);
+  const page = await load();
   const params = slug ? { params: Promise.resolve({ slug }) } : undefined;
   const metadata = page.generateMetadata
     ? await page.generateMetadata(params as never)
