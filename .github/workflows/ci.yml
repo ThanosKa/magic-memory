@@ -68,7 +68,7 @@ jobs:
           UPSTASH_REDIS_REST_TOKEN: ci-placeholder-token
           RESEND_API_KEY: re_ci_placeholder
 
-  # Production runs the vinext build on Cloudflare Workers, which needs Node
+  # Production runs the vinext build on Cloudflare Workers, which needs
   # Node 22.23 or newer (Node 26 from .nvmrc). This job builds and tests what `cf deploy` ships.
   workers-build:
     name: Workers Build and Test
