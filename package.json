@@ -125,12 +125,5 @@
     "vitest": "^4.1.12"
   },
   "type": "module",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "workerd"
-    ],
-    "patchedDependencies": {
-      "vinext@1.4.4": "patches/vinext@1.4.4.patch"
-    }
-  }
+  "packageManager": "pnpm@12.25.1"
 }

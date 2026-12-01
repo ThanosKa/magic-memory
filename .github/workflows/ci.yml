@@ -34,13 +34,11 @@ jobs:
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .nvmrc
           cache: "pnpm"
 
       - name: Install dependencies
@@ -71,9 +69,9 @@ jobs:
           RESEND_API_KEY: re_ci_placeholder
 
   # Production runs the vinext build on Cloudflare Workers, which needs Node
-  # ^22.23 or ^24.22. This job builds and tests what `cf deploy` ships.
+  # Node 22.23 or newer (Node 26 from .nvmrc). This job builds and tests what `cf deploy` ships.
   workers-build:
-    name: Workers Build and Test (Node 24)
+    name: Workers Build and Test
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -94,13 +92,11 @@ jobs:
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version-file: .nvmrc
           cache: "pnpm"
 
       - name: Install dependencies
