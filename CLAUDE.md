@@ -47,6 +47,7 @@ Logs: `npx wrangler tail magic-memory --format pretty` streams live requests thr
 - Prefer CSS animations in `app/globals.css`, each switched to `animation: none` under `prefers-reduced-motion: reduce`. A component that imports Framer Motion calls `useReducedMotion()` or sets `<MotionConfig reducedMotion="user">`; `__tests__/theme/motion-guard.test.ts` enforces both.
 - Match the home page (`app/page.tsx`, `components/home/`), the reference design: `font-serif` headlines, `font-mono` uppercase labels via `SectionLabel`, the pill `Button` at its `default` or `lg` size (44px or taller) for primary actions.
 - Tests: mock only what cannot run locally; everything else runs for real.
+- Code explains itself through names and structure. Lint (`local/no-comments`) bans every comment except a license header, `oxlint-disable` or `@ts-expect-error` with a reason, a test-environment or bundler pragma, and a triple-slash reference; that includes `/** */` on exports and links. A comment may stay only when it explains behaviour forced by something we cannot change (a dependency, a platform, a protocol), with an `oxlint-disable-next-line local/no-comments -- <what forces it>` above it.
 
 ## Git
 

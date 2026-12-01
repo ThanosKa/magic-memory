@@ -17,6 +17,7 @@ function getRateLimiter() {
   return new Ratelimit({
     redis,
     limiter: Ratelimit.slidingWindow(10, "1 m"),
+    // oxlint-disable-next-line local/no-comments -- Cloudflare Workers cancel work still running after the response
     // Analytics writes run after the response and Workers cancel them without ctx.waitUntil: https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil
     analytics: false,
     prefix: "ratelimit:restore",
