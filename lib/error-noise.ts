@@ -11,7 +11,6 @@ const HYDRATION_MISMATCH =
 
 const TRANSLATED_PAGE = /\btranslated-(ltr|rtl)\b/;
 
-/** Script URLs of browser extensions, for Sentry's `denyUrls`: their errors are not ours. */
 export const EXTENSION_URLS = [
   /^(chrome|moz|safari|safari-web|ms-browser)-extension:\/\//i,
   /^webkit-masked-url:/i,
@@ -19,7 +18,6 @@ export const EXTENSION_URLS = [
 
 export type PageState = { unloading: boolean; translated: boolean };
 
-/** True for crawlers and automation-driven browsers, whose errors say nothing about real visitors. */
 export function isAutomatedBrowser({
   userAgent,
   webdriver,
@@ -30,7 +28,6 @@ export function isAutomatedBrowser({
   return webdriver || AUTOMATED_USER_AGENT.test(userAgent);
 }
 
-/** True when Chrome's built-in translation has rewritten the page, which it marks with a class on `<html>`. */
 export function isTranslatedPage({
   className,
 }: {
@@ -49,10 +46,6 @@ function eventText(event: ErrorEvent): string {
     .join("\n");
 }
 
-/**
- * True for errors the visitor's browser caused rather than our code: a script download cut off because
- * the visitor left the page, or a hydration mismatch on a page the browser translated before React loaded.
- */
 export function isNoise({
   event,
   page,

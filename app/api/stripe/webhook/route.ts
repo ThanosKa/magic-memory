@@ -128,6 +128,7 @@ export async function POST(request: NextRequest) {
       const customerEmail = session.customer_details?.email;
       if (customerEmail) {
         const customerName = session.customer_details?.name || null;
+        // oxlint-disable-next-line local/no-comments -- Cloudflare Workers cancel work still running after the response
         // Awaited because Workers can cancel work still running after the response: https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil
         await sendPurchaseEmail({
           to: customerEmail,
