@@ -158,6 +158,7 @@ export default function RestorePortraitPhotosPage() {
               label: "Restore Vintage Photos",
             },
             { href: "/fix-blurry-photos", label: "Fix Blurry Photos" },
+            { href: "/enhance-old-photos", label: "Enhance Old Photos" },
           ]}
         />
 

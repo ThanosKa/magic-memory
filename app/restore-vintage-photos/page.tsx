@@ -136,6 +136,7 @@ export default function RestoreVintagePhotosPage() {
             },
             { href: "/restore-family-photos", label: "Restore Family Photos" },
             { href: "/restore-old-photos", label: "Restore Old Photos" },
+            { href: "/blog/restore-old-family-photos-tips", label: "Family Photo Tips (Guide)" },
           ]}
         />
 

@@ -108,7 +108,7 @@ export function HowToRestoreOldPhotosContent() {
 
       <div className="not-prose mt-8">
         <p className="text-sm text-muted-foreground">
-          See also: <Link href="/restore-old-photos" className="text-primary hover:underline">Restore Old Photos Online</Link> · <Link href="/restore-family-photos" className="text-primary hover:underline">Restore Family Photos</Link> · <Link href="/blog/gfpgan-explained" className="text-primary hover:underline">What is GFPGAN?</Link>
+          See also: <Link href="/restore-old-photos" className="text-primary hover:underline">Restore Old Photos Online</Link> · <Link href="/restore-family-photos" className="text-primary hover:underline">Restore Family Photos</Link> · <Link href="/blog/gfpgan-explained" className="text-primary hover:underline">What is GFPGAN?</Link> · <Link href="/blog/restore-old-family-photos-tips" className="text-primary hover:underline">Family Photo Restoration Tips</Link> · <Link href="/blog/photo-restoration-before-after" className="text-primary hover:underline">Before and After Examples</Link>
         </p>
       </div>
     </>
