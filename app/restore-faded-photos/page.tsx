@@ -136,6 +136,7 @@ export default function RestoreFadedPhotosPage() {
               label: "Restore Vintage Photos",
             },
             { href: "/restore-old-photos", label: "Restore Old Photos" },
+            { href: "/enhance-old-photos", label: "Enhance Old Photos" },
           ]}
         />
 

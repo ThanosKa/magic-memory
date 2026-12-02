@@ -146,6 +146,7 @@ export default function RestoreBlackAndWhitePhotosPage() {
               label: "Restore Portrait Photos",
             },
             { href: "/restore-old-photos", label: "Restore Old Photos" },
+            { href: "/blog/photo-restoration-before-after", label: "Before and After Examples" },
           ]}
         />
 

@@ -119,7 +119,7 @@ export function PhotoRestorationBeforeAfterContent() {
 
       <div className="not-prose mt-8">
         <p className="text-sm text-muted-foreground">
-          See also: <Link href="/restore-old-photos" className="text-primary hover:underline">Restore Old Photos Online</Link> · <Link href="/restore-portrait-photos" className="text-primary hover:underline">AI Portrait Restoration</Link>
+          See also: <Link href="/restore-old-photos" className="text-primary hover:underline">Restore Old Photos Online</Link> · <Link href="/restore-portrait-photos" className="text-primary hover:underline">AI Portrait Restoration</Link> · <Link href="/blog/how-to-restore-old-photos" className="text-primary hover:underline">How to Restore Old Photos</Link> · <Link href="/enhance-old-photos" className="text-primary hover:underline">Enhance Old Photos</Link>
         </p>
       </div>
     </>
