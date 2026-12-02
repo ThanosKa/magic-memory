@@ -1,5 +1,5 @@
 import { Redis } from "@upstash/redis";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 let redisClient: Redis | null = null;
 
@@ -9,7 +9,7 @@ export function getRedisClient(): Redis | null {
     !process.env.UPSTASH_REDIS_REST_TOKEN
   ) {
     logger.warn(
-      "Redis credentials not configured, free credit tracking will use DB fallback"
+      "Redis credentials not configured, free credit tracking will use DB fallback",
     );
     return null;
   }

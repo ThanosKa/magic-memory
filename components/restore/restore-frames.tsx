@@ -20,7 +20,12 @@ type UploadFrameProps = {
   isPreparing: boolean;
 };
 
-export function UploadFrame({ rootProps, inputProps, isDragActive, isPreparing }: UploadFrameProps) {
+export function UploadFrame({
+  rootProps,
+  inputProps,
+  isDragActive,
+  isPreparing,
+}: UploadFrameProps) {
   return (
     <div className="rounded-[6px] bg-surface px-3 py-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] sm:px-4">
       <Sprockets />
@@ -32,7 +37,7 @@ export function UploadFrame({ rootProps, inputProps, isDragActive, isPreparing }
             "focus-ring flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-[3px] border border-dashed px-6 py-12 text-center transition-colors duration-200 sm:min-h-[420px]",
             isDragActive
               ? "border-ember bg-ember/[0.06]"
-              : "cursor-pointer border-paper/25 bg-paper/[0.03] hover:border-paper/45 hover:bg-paper/[0.05]"
+              : "cursor-pointer border-paper/25 bg-paper/[0.03] hover:border-paper/45 hover:bg-paper/[0.05]",
           )}
         >
           <input {...inputProps} />
@@ -48,15 +53,17 @@ export function UploadFrame({ rootProps, inputProps, isDragActive, isPreparing }
               <ImageUp
                 className={cn(
                   "size-9 transition-[color,transform] duration-200",
-                  isDragActive ? "-translate-y-1 text-ember" : "text-paper/70"
+                  isDragActive ? "-translate-y-1 text-ember" : "text-paper/70",
                 )}
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
               <p className="text-[16px] leading-[1.6] text-paper/80">
                 Drag and drop or{" "}
-                <span className="mm-underline font-medium text-paper">choose file</span> to
-                upload
+                <span className="mm-underline font-medium text-paper">
+                  choose file
+                </span>{" "}
+                to upload
               </p>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/60">
                 JPG, PNG, WebP up to 20MB
@@ -77,13 +84,21 @@ type PhotoFrameProps = {
   progress?: number;
 };
 
-export function PhotoFrame({ src, alt, aspectRatio, progress }: PhotoFrameProps) {
+export function PhotoFrame({
+  src,
+  alt,
+  aspectRatio,
+  progress,
+}: PhotoFrameProps) {
   const isRestoring = progress !== undefined;
 
   return (
     <figure className="mx-auto w-full" style={photoWidthStyle(aspectRatio)}>
       <div className={PRINT_FRAME_CLASS}>
-        <div className="relative w-full overflow-hidden bg-scrim" style={{ aspectRatio }}>
+        <div
+          className="relative w-full overflow-hidden bg-scrim"
+          style={{ aspectRatio }}
+        >
           <Image
             src={src}
             alt={alt}
@@ -92,7 +107,7 @@ export function PhotoFrame({ src, alt, aspectRatio, progress }: PhotoFrameProps)
             sizes="(max-width: 1024px) 100vw, 58vw"
             className={cn(
               "object-cover transition-[filter] duration-300 ease-(--ease-out)",
-              isRestoring && "blur-[2px] grayscale-[40%]"
+              isRestoring && "blur-[2px] grayscale-[40%]",
             )}
           />
           {isRestoring && (
@@ -102,13 +117,19 @@ export function PhotoFrame({ src, alt, aspectRatio, progress }: PhotoFrameProps)
               className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-scrim/65 px-6 text-center"
             >
               <p className="font-mono flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-scrim-foreground/80">
-                <span className="size-1.5 animate-pulse rounded-full bg-ember" aria-hidden="true" />
+                <span
+                  className="size-1.5 animate-pulse rounded-full bg-ember"
+                  aria-hidden="true"
+                />
                 Restoring your photo...
               </p>
               <p className="font-serif text-[clamp(3rem,8vw,5rem)] leading-none tracking-[-0.02em] text-scrim-foreground tabular-nums">
                 {Math.round(progress)}%
               </p>
-              <Progress value={progress} className="h-1 w-48 max-w-full bg-scrim-foreground/15" />
+              <Progress
+                value={progress}
+                className="h-1 w-48 max-w-full bg-scrim-foreground/15"
+              />
             </div>
           )}
         </div>
@@ -125,7 +146,8 @@ export function OutOfCreditsNote() {
         Out of credits
       </p>
       <p className="mt-3 text-[15px] leading-[1.6] text-paper/70">
-        You have <strong className="font-medium text-paper">0 generations</strong> left.
+        You have{" "}
+        <strong className="font-medium text-paper">0 generations</strong> left.
       </p>
       <Button asChild className="mt-4">
         <Link href="/pricing">

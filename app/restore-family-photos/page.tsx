@@ -37,7 +37,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "AI Family Photo Restoration",
-    description: "Restore old family photos. Perfect for genealogy and family history.",
+    description:
+      "Restore old family photos. Perfect for genealogy and family history.",
   },
 });
 

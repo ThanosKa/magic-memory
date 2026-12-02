@@ -11,7 +11,12 @@ import {
 } from "@/lib/seo/metadata-helpers";
 import type { FAQItem } from "@/lib/seo/faq-data";
 import { LoadingSpinner } from "@/components/ui/loading-states";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { PageContainer } from "@/components/layout/page-container";
 import { SectionColumns } from "@/components/layout/section-columns";
 import { StackedSection } from "@/components/layout/stacked-section";
@@ -22,14 +27,14 @@ const Header = dynamic(
   () => import("@/components/header").then((m) => m.Header),
   {
     ssr: true,
-  }
+  },
 );
 
 const Footer = dynamic(
   () => import("@/components/footer").then((m) => m.Footer),
   {
     ssr: true,
-  }
+  },
 );
 
 const PricingCards = dynamic(
@@ -37,25 +42,22 @@ const PricingCards = dynamic(
     import("@/components/pricing/pricing-cards").then((m) => m.PricingCards),
   {
     ssr: true,
-  }
+  },
 );
 
 const { starter, growth, premium } = CREDIT_PACKAGES;
 
-const PRICING_OFFERS = [
-  ...Object.values(CREDIT_PACKAGES).map((pkg) => ({
-    name: `${pkg.name} Plan`,
-    description: `${pkg.credits} restoration credits that never expire`,
-    price: pkg.price / 100,
-    credits: pkg.credits,
-  })),
-];
+const PRICING_OFFERS = Object.values(CREDIT_PACKAGES).map((pkg) => ({
+  name: `${pkg.name} Plan`,
+  description: `${pkg.credits} restoration credits that never expire`,
+  price: pkg.price / 100,
+  credits: pkg.credits,
+}));
 
 const pricingFaqs: FAQItem[] = [
   {
     question: "Is Magic Memory a subscription?",
-    answer:
-      `No. Magic Memory uses one-time credit packages — not a subscription. You pay once, use the credits whenever you want, and they never expire. Competitors like Remini charge a weekly, monthly or yearly subscription; you can buy ${starter.credits} Magic Memory credits for ${starter.priceDisplay} and keep them forever.`,
+    answer: `No. Magic Memory uses one-time credit packages — not a subscription. You pay once, use the credits whenever you want, and they never expire. Competitors like Remini charge a weekly, monthly or yearly subscription; you can buy ${starter.credits} Magic Memory credits for ${starter.priceDisplay} and keep them forever.`,
   },
   {
     question: "Do my credits ever expire?",
@@ -64,13 +66,11 @@ const pricingFaqs: FAQItem[] = [
   },
   {
     question: "Which plan is right for me?",
-    answer:
-      `If you have a few photos or a batch of up to ${starter.credits} family photos to get through, Starter (${starter.credits} credits for ${starter.priceDisplay}) is the cheapest per-photo option for small projects. Growth (${growth.credits} credits for ${growth.priceDisplay}, ${perPhotoPrice(growth)} per restoration) covers a full album. Premium (${premium.credits} credits for ${premium.priceDisplay}, ${perPhotoPrice(premium)} per restoration) is best for photographers, genealogists, or anyone digitizing decades of prints.`,
+    answer: `If you have a few photos or a batch of up to ${starter.credits} family photos to get through, Starter (${starter.credits} credits for ${starter.priceDisplay}) is the cheapest per-photo option for small projects. Growth (${growth.credits} credits for ${growth.priceDisplay}, ${perPhotoPrice(growth)} per restoration) covers a full album. Premium (${premium.credits} credits for ${premium.priceDisplay}, ${perPhotoPrice(premium)} per restoration) is best for photographers, genealogists, or anyone digitizing decades of prints.`,
   },
   {
     question: "How much does each restoration cost?",
-    answer:
-      `The per-restoration cost drops as you buy larger packs. Starter: ${perPhotoPrice(starter)}/photo. Growth: ${perPhotoPrice(growth)}/photo. Premium: ${perPhotoPrice(premium)}/photo. You pay once, there is no subscription to cancel, and credits never expire.`,
+    answer: `The per-restoration cost drops as you buy larger packs. Starter: ${perPhotoPrice(starter)}/photo. Growth: ${perPhotoPrice(growth)}/photo. Premium: ${perPhotoPrice(premium)}/photo. You pay once, there is no subscription to cancel, and credits never expire.`,
   },
   {
     question: "Why is pricing in Euros instead of USD?",
@@ -89,13 +89,11 @@ const pricingFaqs: FAQItem[] = [
   },
   {
     question: "Can I share credits with family members?",
-    answer:
-      `Credits are tied to the account that purchased them, but there's no limit on how many photos from different sources you can restore. A single Growth pack (${growth.credits} credits) is enough for a whole family's photo archive.`,
+    answer: `Credits are tied to the account that purchased them, but there's no limit on how many photos from different sources you can restore. A single Growth pack (${growth.credits} credits) is enough for a whole family's photo archive.`,
   },
   {
     question: "How does Magic Memory compare to Remini or MyHeritage on price?",
-    answer:
-      `Remini sells an in-app subscription with weekly, monthly and yearly options. MyHeritage Photo Enhancer comes with its Photo subscription or a plan that includes it. Magic Memory's Premium pack is ${premium.priceDisplay} for ${premium.credits} never-expiring credits, with no recurring charge. See our full comparison against Remini, MyHeritage, and VanceAI on the alternatives page.`,
+    answer: `Remini sells an in-app subscription with weekly, monthly and yearly options. MyHeritage Photo Enhancer comes with its Photo subscription or a plan that includes it. Magic Memory's Premium pack is ${premium.priceDisplay} for ${premium.credits} never-expiring credits, with no recurring charge. See our full comparison against Remini, MyHeritage, and VanceAI on the alternatives page.`,
   },
   {
     question: "Is my payment information secure?",
@@ -136,15 +134,13 @@ const WHICH_PLAN = [
 
 export const metadata: Metadata = {
   title: "AI Photo Restoration Pricing: €9.99–€29.99, No Subscription",
-  description:
-    `Pay once, restore forever. Credits never expire — ${starter.priceDisplay} for ${starter.credits} restorations, down to ${perPhotoPrice(premium)}/photo. No subscription.`,
+  description: `Pay once, restore forever. Credits never expire — ${starter.priceDisplay} for ${starter.credits} restorations, down to ${perPhotoPrice(premium)}/photo. No subscription.`,
   alternates: {
     canonical: getCanonicalUrl("/pricing"),
   },
   openGraph: {
     title: "AI Photo Restoration Pricing: €9.99–€29.99, No Subscription",
-    description:
-      `Pay once, restore forever. Credits never expire \u2014 ${starter.priceDisplay} for ${starter.credits} restorations. No subscription, no monthly fees.`,
+    description: `Pay once, restore forever. Credits never expire \u2014 ${starter.priceDisplay} for ${starter.credits} restorations. No subscription, no monthly fees.`,
     url: getCanonicalUrl("/pricing"),
     type: "website",
     images: [
@@ -159,8 +155,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "AI Photo Restoration Pricing: €9.99–€29.99, No Subscription",
-    description:
-      `Pay once, restore forever. Credits never expire \u2014 ${starter.priceDisplay} for ${starter.credits} restorations. No subscription, no monthly fees.`,
+    description: `Pay once, restore forever. Credits never expire \u2014 ${starter.priceDisplay} for ${starter.credits} restorations. No subscription, no monthly fees.`,
     images: [getOgImageUrl()],
   },
   robots: {
@@ -179,8 +174,7 @@ export default async function PricingPage() {
     "@context": "https://schema.org",
     "@type": "Product",
     name: "Magic Memory AI Photo Restoration Credits",
-    description:
-      `One-time credit packs for AI photo restoration using GFPGAN. Credits never expire. Three pack sizes from ${starter.priceDisplay} (${perPhotoPrice(starter)}/photo) to ${premium.priceDisplay} (${perPhotoPrice(premium)}/photo).`,
+    description: `One-time credit packs for AI photo restoration using GFPGAN. Credits never expire. Three pack sizes from ${starter.priceDisplay} (${perPhotoPrice(starter)}/photo) to ${premium.priceDisplay} (${perPhotoPrice(premium)}/photo).`,
     image: [getOgImageUrl()],
     brand: { "@type": "Brand", name: "Magic Memory" },
     offers: {
@@ -268,14 +262,22 @@ export default async function PricingPage() {
                   Not a subscription
                 </h2>
                 <p className="mx-auto mb-12 mt-5 max-w-[40rem] text-center text-[17px] leading-[1.6] text-paper/65">
-                  Most AI photo tools charge you every month — even when you&apos;re not using them. Magic Memory is different.
+                  Most AI photo tools charge you every month — even when
+                  you&apos;re not using them. Magic Memory is different.
                 </p>
               </div>
               <ul className="grid gap-4 sm:grid-cols-3">
                 {NOT_SUBSCRIPTION.map((item) => (
-                  <li key={item.title} className="rounded-2xl border border-border bg-card p-6">
-                    <h3 className="font-serif mb-3 text-[22px] leading-[1.15] text-paper">{item.title}</h3>
-                    <p className="text-[15px] leading-[1.6] text-paper/65">{item.body}</p>
+                  <li
+                    key={item.title}
+                    className="rounded-2xl border border-border bg-card p-6"
+                  >
+                    <h3 className="font-serif mb-3 text-[22px] leading-[1.15] text-paper">
+                      {item.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.6] text-paper/65">
+                      {item.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -287,14 +289,22 @@ export default async function PricingPage() {
                   Which plan is right for you?
                 </h2>
                 <p className="mx-auto mb-12 mt-5 max-w-[40rem] text-center text-[17px] leading-[1.6] text-paper/65">
-                  Pick based on how many photos you plan to restore — not how often.
+                  Pick based on how many photos you plan to restore — not how
+                  often.
                 </p>
               </div>
               <ul className="space-y-4">
                 {WHICH_PLAN.map((item) => (
-                  <li key={item.title} className="rounded-2xl border border-border bg-card p-6">
-                    <h3 className="font-serif mb-2 text-[22px] leading-[1.15] text-paper">{item.title}</h3>
-                    <p className="text-[15px] leading-[1.6] text-paper/65">{item.body}</p>
+                  <li
+                    key={item.title}
+                    className="rounded-2xl border border-border bg-card p-6"
+                  >
+                    <h3 className="font-serif mb-2 text-[22px] leading-[1.15] text-paper">
+                      {item.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.6] text-paper/65">
+                      {item.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -307,14 +317,20 @@ export default async function PricingPage() {
               stickyAside
               aside={
                 <>
-                  <SectionLabel index="01" tone="paper">Questions</SectionLabel>
+                  <SectionLabel index="01" tone="paper">
+                    Questions
+                  </SectionLabel>
                   <h2 className="font-serif mt-6 text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1] tracking-[-0.02em]">
                     Pricing FAQ
                   </h2>
                 </>
               }
             >
-              <Accordion type="single" collapsible className="w-full border-t border-ink/12">
+              <Accordion
+                type="single"
+                collapsible
+                className="w-full border-t border-ink/12"
+              >
                 {pricingFaqs.map((faq, i) => (
                   <AccordionItem key={faq.question} value={`item-${i}`}>
                     <AccordionTrigger>{faq.question}</AccordionTrigger>
@@ -331,22 +347,41 @@ export default async function PricingPage() {
                 Compared to other tools
               </h2>
               <p className="mx-auto mb-8 mt-4 max-w-[36rem] text-[17px] leading-[1.6] text-paper/65">
-                See how Magic Memory pricing stacks up against the alternatives before you buy.
+                See how Magic Memory pricing stacks up against the alternatives
+                before you buy.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-[15px]">
-                <Link href="/vs/remini" className="mm-underline text-paper/80 hover:text-paper">
+                <Link
+                  href="/vs/remini"
+                  className="mm-underline text-paper/80 hover:text-paper"
+                >
                   vs Remini
                 </Link>
-                <span className="text-paper/60" aria-hidden="true">·</span>
-                <Link href="/vs/myheritage" className="mm-underline text-paper/80 hover:text-paper">
+                <span className="text-paper/60" aria-hidden="true">
+                  ·
+                </span>
+                <Link
+                  href="/vs/myheritage"
+                  className="mm-underline text-paper/80 hover:text-paper"
+                >
                   vs MyHeritage
                 </Link>
-                <span className="text-paper/60" aria-hidden="true">·</span>
-                <Link href="/vs/vanceai" className="mm-underline text-paper/80 hover:text-paper">
+                <span className="text-paper/60" aria-hidden="true">
+                  ·
+                </span>
+                <Link
+                  href="/vs/vanceai"
+                  className="mm-underline text-paper/80 hover:text-paper"
+                >
                   vs VanceAI
                 </Link>
-                <span className="text-paper/60" aria-hidden="true">·</span>
-                <Link href="/alternatives" className="mm-underline text-paper/80 hover:text-paper">
+                <span className="text-paper/60" aria-hidden="true">
+                  ·
+                </span>
+                <Link
+                  href="/alternatives"
+                  className="mm-underline text-paper/80 hover:text-paper"
+                >
                   Full alternatives comparison
                 </Link>
               </div>

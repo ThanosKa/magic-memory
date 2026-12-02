@@ -7,7 +7,7 @@ import {
   verifyCheckoutSession,
 } from "@/lib/billing/verify-checkout-session";
 import { sendPurchaseEmail } from "@/lib/email";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 function getStripeClient() {
   const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -83,7 +83,9 @@ export async function POST(request: NextRequest) {
           packageType,
           credits: creditsToAdd,
           paymentIntent:
-            typeof session.payment_intent === "string" ? session.payment_intent : null,
+            typeof session.payment_intent === "string"
+              ? session.payment_intent
+              : null,
         },
         "Processing successful payment",
       );
@@ -97,7 +99,11 @@ export async function POST(request: NextRequest) {
 
       if (!grant.ok) {
         logger.error(
-          { userId, paymentId, error: grant.reason === "db_error" ? grant.message : grant.reason },
+          {
+            userId,
+            paymentId,
+            error: grant.reason === "db_error" ? grant.message : grant.reason,
+          },
           "Failed to grant purchased credits",
         );
         return NextResponse.json(
@@ -122,6 +128,7 @@ export async function POST(request: NextRequest) {
       const customerEmail = session.customer_details?.email;
       if (customerEmail) {
         const customerName = session.customer_details?.name || null;
+        // oxlint-disable-next-line local/no-comments -- Cloudflare Workers cancel work still running after the response
         // Awaited because Workers can cancel work still running after the response: https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil
         await sendPurchaseEmail({
           to: customerEmail,

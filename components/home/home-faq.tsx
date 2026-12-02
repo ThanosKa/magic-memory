@@ -1,4 +1,9 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { SectionColumns } from "@/components/layout/section-columns";
 import { SectionLabel } from "@/components/layout/section-label";
 import { StackedSection } from "@/components/layout/stacked-section";
@@ -30,7 +35,11 @@ export function HomeFaq() {
           </>
         }
       >
-        <Accordion type="single" collapsible className="w-full border-t border-border">
+        <Accordion
+          type="single"
+          collapsible
+          className="w-full border-t border-border"
+        >
           {homepageFaqs.map((faq, index) => (
             <AccordionItem key={faq.question} value={`item-${index}`}>
               <AccordionTrigger>{faq.question}</AccordionTrigger>

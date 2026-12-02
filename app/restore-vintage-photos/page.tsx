@@ -37,7 +37,8 @@ export const metadata: Metadata = pageMetadata({
   },
   twitter: {
     title: "Restore Vintage Photos With AI",
-    description: "Restore 1920s–1970s vintage photos. Film grain and sepia handled well.",
+    description:
+      "Restore 1920s–1970s vintage photos. Film grain and sepia handled well.",
   },
 });
 
@@ -136,7 +137,10 @@ export default function RestoreVintagePhotosPage() {
             },
             { href: "/restore-family-photos", label: "Restore Family Photos" },
             { href: "/restore-old-photos", label: "Restore Old Photos" },
-            { href: "/blog/restore-old-family-photos-tips", label: "Family Photo Tips (Guide)" },
+            {
+              href: "/blog/restore-old-family-photos-tips",
+              label: "Family Photo Tips (Guide)",
+            },
           ]}
         />
 

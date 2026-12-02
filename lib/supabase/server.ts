@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
+import type { Database } from "@/lib/supabase/database";
 import { cookies } from "next/headers";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 export async function getSupabaseServerClient() {
   const cookieStore = await cookies();
@@ -11,7 +12,7 @@ export async function getSupabaseServerClient() {
     throw new Error("Supabase environment variables are missing");
   }
 
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  return createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -19,12 +20,12 @@ export async function getSupabaseServerClient() {
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
+            cookieStore.set(name, value, options),
           );
         } catch (error) {
           logger.error(
             { error: error instanceof Error ? error.message : "Unknown error" },
-            "Failed to set Supabase cookies"
+            "Failed to set Supabase cookies",
           );
         }
       },
@@ -40,7 +41,7 @@ export function getSupabaseAdminClient() {
     throw new Error("Supabase admin environment variables are missing");
   }
 
-  return createServerClient(supabaseUrl, serviceRoleKey, {
+  return createServerClient<Database>(supabaseUrl, serviceRoleKey, {
     cookies: {
       getAll() {
         return [];

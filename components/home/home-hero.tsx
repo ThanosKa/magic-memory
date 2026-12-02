@@ -17,14 +17,19 @@ export function HomeHero() {
       <PageContainer className="grid min-h-[calc(100svh-4rem)] items-center gap-12 pb-16 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pb-20 lg:pt-12">
         <div className="mm-rise max-w-xl">
           <p className="font-mono flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-paper/60">
-            <span className="size-1.5 rounded-full bg-ember" aria-hidden="true" />
+            <span
+              className="size-1.5 rounded-full bg-ember"
+              aria-hidden="true"
+            />
             AI photo restoration
           </p>
 
           <h1 className="font-serif mt-6 text-[clamp(3.25rem,6.6vw,6.75rem)] leading-[0.95] tracking-[-0.02em] text-paper">
             {HEADLINE.map((word) => (
               <span key={word.text}>
-                <span className={word.italic ? "italic text-paper/70" : undefined}>
+                <span
+                  className={word.italic ? "italic text-paper/70" : undefined}
+                >
                   {word.text}
                 </span>
                 {word.br ? <br /> : " "}
@@ -34,8 +39,8 @@ export function HomeHero() {
 
           <p className="mt-7 max-w-[30rem] text-[17px] leading-[1.6] text-paper/70 sm:text-lg">
             Magic Memory is a web app that repairs blurry, faded and damaged
-            photos of people. Upload a scan and AI rebuilds the faces, usually in
-            under a minute, ready to download.
+            photos of people. Upload a scan and AI rebuilds the faces, usually
+            in under a minute, ready to download.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

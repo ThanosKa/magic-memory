@@ -3,7 +3,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
 import { findUser, provisionUser } from "@/lib/users";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { z } from "zod";
 
 const creditResponseSchema = z.object({
@@ -22,7 +22,7 @@ export async function GET() {
       logger.warn({ userId: "anonymous" }, "Unauthorized credits request");
       return NextResponse.json(
         { success: false, error: "Unauthorized" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -36,25 +36,25 @@ export async function GET() {
     if (found.status === "error") {
       logger.error(
         { userId, error: found.message },
-        "Failed to read user from database"
+        "Failed to read user from database",
       );
       return NextResponse.json(
         { success: false, error: "Failed to load credits. Please try again." },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     if (!user) {
       logger.warn(
         { userId },
-        "User not found in database, attempting to create"
+        "User not found in database, attempting to create",
       );
 
       try {
         const client = await clerkClient();
         const clerkUser = await client.users.getUser(userId);
         const primary = clerkUser.emailAddresses.find(
-          (address) => address.id === clerkUser.primaryEmailAddressId
+          (address) => address.id === clerkUser.primaryEmailAddressId,
         );
         const email = (primary ?? clerkUser.emailAddresses[0])?.emailAddress;
         const emailVerified = primary?.verification?.status === "verified";
@@ -62,21 +62,20 @@ export async function GET() {
         if (!email) {
           logger.error(
             { userId },
-            "User not found in database and no email from Clerk"
+            "User not found in database and no email from Clerk",
           );
           return NextResponse.json(
             {
               success: false,
               error: "User not found. Please contact support.",
             },
-            { status: 404 }
+            { status: 404 },
           );
         }
 
         const name =
-          [clerkUser.firstName, clerkUser.lastName]
-            .filter(Boolean)
-            .join(" ") || null;
+          [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
+          null;
 
         const ensured = await provisionUser({
           profile: { clerkUserId: userId, email, name, emailVerified },
@@ -87,21 +86,21 @@ export async function GET() {
         if (!ensured.ok) {
           logger.error(
             { userId, error: ensured.message },
-            "Failed to create user"
+            "Failed to create user",
           );
           return NextResponse.json(
             {
               success: false,
               error: "Failed to create user. Please contact support.",
             },
-            { status: 500 }
+            { status: 500 },
           );
         }
 
         if (ensured.outcome === "relinked") {
           logger.warn(
             { userId, email },
-            "Existing user row re-linked to new Clerk id"
+            "Existing user row re-linked to new Clerk id",
           );
         }
         user = ensured.user;
@@ -111,14 +110,14 @@ export async function GET() {
           clerkError instanceof Error ? clerkError.message : "Unknown error";
         logger.error(
           { userId, error: errorMessage },
-          "Failed to fetch user from Clerk"
+          "Failed to fetch user from Clerk",
         );
         return NextResponse.json(
           {
             success: false,
             error: "Failed to fetch user details. Please contact support.",
           },
-          { status: 500 }
+          { status: 500 },
         );
       }
     }
@@ -129,7 +128,7 @@ export async function GET() {
 
     logger.debug(
       { userId, paidCredits, source: "database" },
-      "Credits fetched from database"
+      "Credits fetched from database",
     );
 
     const responseData = {
@@ -142,17 +141,17 @@ export async function GET() {
     if (!validatedResponse.success) {
       logger.error(
         { userId, error: validatedResponse.error.message },
-        "Internal data validation error"
+        "Internal data validation error",
       );
       return NextResponse.json(
         { success: false, error: "Internal data validation error" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     logger.info(
       { userId, totalCredits, paidCredits, hasFreeDaily },
-      "Credits fetched successfully"
+      "Credits fetched successfully",
     );
 
     return NextResponse.json({
@@ -164,11 +163,11 @@ export async function GET() {
       error instanceof Error ? error.message : "Unknown error";
     logger.error(
       { error: errorMessage },
-      "Internal server error in GET /api/credits"
+      "Internal server error in GET /api/credits",
     );
     return NextResponse.json(
       { success: false, error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

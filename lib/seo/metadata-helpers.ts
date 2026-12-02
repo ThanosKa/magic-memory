@@ -47,7 +47,7 @@ export const webApplicationJsonLd = (): Thing => ({
 });
 
 export const breadcrumbJsonLd = (
-  items: Array<{ name: string; url: string }>
+  items: Array<{ name: string; url: string }>,
 ): Thing => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -88,7 +88,7 @@ export const offerCatalogJsonLd = (
     description: string;
     price: number;
     credits: number;
-  }>
+  }>,
 ): Thing => ({
   "@context": "https://schema.org",
   "@type": "OfferCatalog",
@@ -110,7 +110,7 @@ export const offerCatalogJsonLd = (
 });
 
 export const faqPageJsonLd = (
-  faqs: Array<{ question: string; answer: string }>
+  faqs: Array<{ question: string; answer: string }>,
 ): Thing => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -130,7 +130,7 @@ export const getCanonicalUrl = (path: string): string => {
 };
 
 export const getOgImageUrl = (
-  imagePath: string = "/og-image-restore.png"
+  imagePath: string = "/og-image-restore.png",
 ): string => {
   if (imagePath.startsWith("http")) return imagePath;
   return `${SITE_URL}${imagePath}`;

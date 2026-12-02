@@ -7,8 +7,17 @@ type PageContainerProps = {
   as?: "div" | "section" | "header" | "footer" | "main";
 };
 
-export const PAGE_CONTAINER_CLASS = "mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-14";
+export const PAGE_CONTAINER_CLASS =
+  "mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-14";
 
-export function PageContainer({ children, className, as: Component = "div" }: PageContainerProps) {
-  return <Component className={cn(PAGE_CONTAINER_CLASS, className)}>{children}</Component>;
+export function PageContainer({
+  children,
+  className,
+  as: Component = "div",
+}: PageContainerProps) {
+  return (
+    <Component className={cn(PAGE_CONTAINER_CLASS, className)}>
+      {children}
+    </Component>
+  );
 }

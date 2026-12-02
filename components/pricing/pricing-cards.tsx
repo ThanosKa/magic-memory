@@ -7,8 +7,13 @@ import { toast } from "sonner";
 import { PlanCell, PlanGrid } from "@/components/pricing/plan-grid";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CREDIT_PACKAGES, isPackageType, type PackageType } from "@/lib/constants";
+import {
+  CREDIT_PACKAGES,
+  isPackageType,
+  type PackageType,
+} from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { checkoutReplySchema } from "@/lib/validations/replies";
 
 type PricingCardsProps = {
   isSignedIn: boolean;
@@ -20,7 +25,11 @@ type FeatureListProps = {
   emphasizeFirst?: boolean;
 };
 
-function FeatureList({ items, popular = false, emphasizeFirst = false }: FeatureListProps) {
+function FeatureList({
+  items,
+  popular = false,
+  emphasizeFirst = false,
+}: FeatureListProps) {
   return (
     <ul className="mt-6 space-y-3">
       {items.map((item, i) => (
@@ -30,11 +39,14 @@ function FeatureList({ items, popular = false, emphasizeFirst = false }: Feature
             "flex items-start gap-2.5 text-[14px] leading-[1.5]",
             popular ? "text-paper/80" : "text-ink/75",
             emphasizeFirst && i === 0 && "text-[15px] font-medium",
-            emphasizeFirst && i === 0 && (popular ? "text-paper" : "text-ink")
+            emphasizeFirst && i === 0 && (popular ? "text-paper" : "text-ink"),
           )}
         >
           <Check
-            className={cn("mt-0.5 size-4 shrink-0", popular ? "text-ember" : "text-ink")}
+            className={cn(
+              "mt-0.5 size-4 shrink-0",
+              popular ? "text-ember" : "text-ink",
+            )}
             strokeWidth={1.8}
             aria-hidden="true"
           />
@@ -45,6 +57,27 @@ function FeatureList({ items, popular = false, emphasizeFirst = false }: Feature
   );
 }
 
+async function startCheckout(packageType: PackageType) {
+  try {
+    const response = await fetch("/api/stripe/create-checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ packageType }),
+    });
+
+    const body: unknown = await response.json();
+    const data = checkoutReplySchema.parse(body);
+
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      toast.error(data.error ?? "Could not start checkout. Please try again.");
+    }
+  } catch {
+    toast.error("Could not start checkout. Please try again.");
+  }
+}
+
 export function PricingCards({ isSignedIn }: PricingCardsProps) {
   const [loading, setLoading] = useState<PackageType | null>(null);
   const { isLoaded } = useUser();
@@ -53,31 +86,8 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
     if (!isSignedIn) return;
 
     setLoading(packageType);
-    try {
-      const response = await fetch("/api/stripe/create-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageType }),
-      });
-
-      const data = await response.json();
-
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        console.error("Failed to create checkout session");
-        toast.error(
-          typeof data.error === "string"
-            ? data.error
-            : "Could not start checkout. Please try again."
-        );
-      }
-    } catch (error) {
-      console.error("Error creating checkout:", error);
-      toast.error("Could not start checkout. Please try again.");
-    } finally {
-      setLoading(null);
-    }
+    await startCheckout(packageType);
+    setLoading(null);
   };
 
   const packages = Object.keys(CREDIT_PACKAGES)
@@ -93,7 +103,7 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
               <h3
                 className={cn(
                   "font-mono text-[11px] uppercase tracking-[0.2em]",
-                  pkg.popular ? "text-paper/70" : "text-ink/65"
+                  pkg.popular ? "text-paper/70" : "text-ink/65",
                 )}
               >
                 {pkg.name}
@@ -105,34 +115,45 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
               <span
                 className={cn(
                   "font-sans text-[15px] tracking-normal",
-                  pkg.popular ? "text-paper/70" : "text-ink/65"
+                  pkg.popular ? "text-paper/70" : "text-ink/65",
                 )}
               >
                 {" "}
                 one-time
               </span>
             </p>
-            <p className={cn("mt-5 text-[14px]", pkg.popular ? "text-paper/70" : "text-ink/65")}>
+            <p
+              className={cn(
+                "mt-5 text-[14px]",
+                pkg.popular ? "text-paper/70" : "text-ink/65",
+              )}
+            >
               {pkg.description}
             </p>
             <FeatureList
               popular={pkg.popular}
               emphasizeFirst
-              items={[`${pkg.credits} photo restorations`, ...pkg.features.slice(1)]}
+              items={[
+                `${pkg.credits} photo restorations`,
+                ...pkg.features.slice(1),
+              ]}
             />
             <div className="mt-auto pt-8">
               {isSignedIn ? (
                 <Button
                   tone={pkg.popular ? "dark" : "paper"}
                   className="w-full"
-                  onClick={() => handlePurchase(key)}
+                  onClick={() => void handlePurchase(key)}
                   disabled={loading === key}
                 >
                   {loading === key ? "Loading..." : `Purchase ${pkg.name}`}
                 </Button>
               ) : (
                 <SignUpButton mode="modal">
-                  <Button tone={pkg.popular ? "dark" : "paper"} className="w-full">
+                  <Button
+                    tone={pkg.popular ? "dark" : "paper"}
+                    className="w-full"
+                  >
                     {isLoaded ? "Sign Up to Purchase" : "Loading..."}
                   </Button>
                 </SignUpButton>

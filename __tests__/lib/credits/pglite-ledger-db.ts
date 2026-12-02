@@ -1,9 +1,9 @@
-import { readFileSync, readdirSync } from "node:fs"
-import path from "node:path"
-import { PGlite } from "@electric-sql/pglite"
-import type { LedgerDb, LedgerFunction } from "@/lib/credits/ledger-db"
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import type { LedgerDb, LedgerFunction } from "@/lib/credits/ledger-db";
 
-const SCRIPTS_DIR = path.resolve(__dirname, "../../../scripts")
+const SCRIPTS_DIR = path.resolve(__dirname, "../../../scripts");
 
 const SUPABASE_STUBS = `
   CREATE ROLE anon NOLOGIN;
@@ -12,61 +12,72 @@ const SUPABASE_STUBS = `
   CREATE SCHEMA auth;
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
   CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT 'service_role'::text $$;
-`
+`;
 
 const SCALAR_FUNCTIONS: ReadonlySet<LedgerFunction> = new Set([
   "grant_purchase_credits",
   "rollback_restoration",
-])
+]);
 
 export type PgliteLedger = {
-  db: LedgerDb
-  query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]>
-  close(): Promise<void>
-}
+  db: LedgerDb;
+  query<T = Record<string, unknown>>(
+    sql: string,
+    params?: unknown[],
+  ): Promise<T[]>;
+  close(): Promise<void>;
+};
 
 export async function createPgliteLedger(): Promise<PgliteLedger> {
-  const pg = new PGlite()
-  await pg.exec(SUPABASE_STUBS)
+  const pg = new PGlite();
+  await pg.exec(SUPABASE_STUBS);
 
   const files = readdirSync(SCRIPTS_DIR)
     .filter((name) => /^\d{3}_.*\.sql$/.test(name))
-    .sort()
+    .sort();
   for (const file of files) {
-    await pg.exec(readFileSync(path.join(SCRIPTS_DIR, file), "utf8"))
+    await pg.exec(readFileSync(path.join(SCRIPTS_DIR, file), "utf8"));
   }
 
-  const query = async <T,>(sql: string, params: unknown[] = []) =>
-    (await pg.query<T>(sql, params)).rows
+  const query = async <T>(sql: string, params: unknown[] = []) =>
+    (await pg.query<T>(sql, params)).rows;
 
   const db: LedgerDb = {
     async findUserId(clerkUserId) {
       try {
-        const rows = await query<{ id: string }>("SELECT id FROM users WHERE clerk_user_id = $1", [
-          clerkUserId,
-        ])
-        return rows[0] ? { id: rows[0].id } : { missing: true }
+        const rows = await query<{ id: string }>(
+          "SELECT id FROM users WHERE clerk_user_id = $1",
+          [clerkUserId],
+        );
+        return rows[0] ? { id: rows[0].id } : { missing: true };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) }
+        return {
+          error: error instanceof Error ? error.message : String(error),
+        };
       }
     },
 
     async call(fn, args) {
-      const names = Object.keys(args)
-      const named = names.map((name, i) => `${name} => $${i + 1}`).join(", ")
-      const scalar = SCALAR_FUNCTIONS.has(fn)
-      const sql = scalar ? `SELECT ${fn}(${named}) AS result` : `SELECT * FROM ${fn}(${named})`
+      const names = Object.keys(args);
+      const named = names.map((name, i) => `${name} => $${i + 1}`).join(", ");
+      const scalar = SCALAR_FUNCTIONS.has(fn);
+      const sql = scalar
+        ? `SELECT ${fn}(${named}) AS result`
+        : `SELECT * FROM ${fn}(${named})`;
       try {
         const rows = await query<Record<string, unknown>>(
           sql,
           names.map((name) => args[name]),
-        )
-        return { data: scalar ? rows[0]?.result : rows, error: null }
+        );
+        return { data: scalar ? rows[0]?.result : rows, error: null };
       } catch (error) {
-        return { data: null, error: error instanceof Error ? error.message : String(error) }
+        return {
+          data: null,
+          error: error instanceof Error ? error.message : String(error),
+        };
       }
     },
-  }
+  };
 
-  return { db, query, close: () => pg.close() }
+  return { db, query, close: () => pg.close() };
 }

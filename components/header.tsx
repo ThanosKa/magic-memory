@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CreditsSkeleton } from "@/components/ui/loading-states";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { fetchCredits } from "@/lib/validations/replies";
 
 const headerClass =
   "sticky top-0 z-50 w-full border-b border-paper/10 bg-ink/85 backdrop-blur supports-[backdrop-filter]:bg-ink/70";
@@ -20,21 +21,30 @@ const headerClass =
 const creditsPillClass =
   "focus-ring font-mono items-center gap-2 rounded-full border border-paper/15 px-3.5 py-2 text-[12px] uppercase tracking-[0.12em] text-paper transition-colors hover:border-paper/40 hover:bg-paper/[0.06]";
 
-function navLinkClass({ isActive, variant }: { isActive: boolean; variant: "desktop" | "mobile" }) {
+function navLinkClass({
+  isActive,
+  variant,
+}: {
+  isActive: boolean;
+  variant: "desktop" | "mobile";
+}) {
   return variant === "desktop"
     ? cn(
         "focus-ring mm-underline text-sm transition-colors hover:text-paper",
-        isActive ? "text-paper" : "text-paper/70"
+        isActive ? "text-paper" : "text-paper/70",
       )
     : cn(
         "focus-ring flex min-h-11 w-full items-center border-b border-paper/10 py-3 font-serif text-[32px] leading-none tracking-[-0.01em] transition-colors hover:text-paper",
-        isActive ? "text-paper" : "text-paper/70"
+        isActive ? "text-paper" : "text-paper/70",
       );
 }
 
 function Brand() {
   return (
-    <Link href="/" className="focus-ring flex min-h-11 items-center gap-2.5 rounded-md">
+    <Link
+      href="/"
+      className="focus-ring flex min-h-11 items-center gap-2.5 rounded-md"
+    >
       <BrandMark className="text-paper" />
       <span className="font-serif text-[22px] leading-none tracking-[-0.01em] text-paper">
         Magic Memory
@@ -42,8 +52,6 @@ function Brand() {
     </Link>
   );
 }
-
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 type NavLink = {
   href: string;
@@ -57,7 +65,7 @@ function HeaderWithClerk() {
 
   const { data: creditsData, isLoading: isCreditsLoading } = useSWR(
     isSignedIn ? "/api/credits" : null,
-    fetcher
+    fetchCredits,
   );
   const totalCredits = creditsData?.data?.totalCredits ?? 0;
 
@@ -68,7 +76,13 @@ function HeaderWithClerk() {
     { href: "/blog", label: "Blog" },
   ];
 
-  const renderNavLink = ({ link, variant }: { link: NavLink; variant: "desktop" | "mobile" }) => {
+  const renderNavLink = ({
+    link,
+    variant,
+  }: {
+    link: NavLink;
+    variant: "desktop" | "mobile";
+  }) => {
     const isActive = pathname === link.href;
     const classes = navLinkClass({ isActive, variant });
     const handleClick =
@@ -107,7 +121,9 @@ function HeaderWithClerk() {
           <Brand />
 
           <nav className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => renderNavLink({ link, variant: "desktop" }))}
+            {navLinks.map((link) =>
+              renderNavLink({ link, variant: "desktop" }),
+            )}
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-4">
@@ -161,12 +177,17 @@ function HeaderWithClerk() {
                         onClick={() => setMobileOpen(false)}
                         className={cn(creditsPillClass, "flex w-fit")}
                       >
-                        <Coins className="size-4 text-ember" aria-hidden="true" />
+                        <Coins
+                          className="size-4 text-ember"
+                          aria-hidden="true"
+                        />
                         <span>{totalCredits} credits</span>
                       </Link>
                     ))}
                   <nav className="flex flex-col">
-                    {navLinks.map((link) => renderNavLink({ link, variant: "mobile" }))}
+                    {navLinks.map((link) =>
+                      renderNavLink({ link, variant: "mobile" }),
+                    )}
                   </nav>
                   <ThemeToggle variant="row" />
                   {!isSignedIn && (
@@ -213,7 +234,10 @@ function HeaderWithoutClerk() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={navLinkClass({ isActive: pathname === link.href, variant: "desktop" })}
+                className={navLinkClass({
+                  isActive: pathname === link.href,
+                  variant: "desktop",
+                })}
               >
                 {link.label}
               </Link>
@@ -255,7 +279,10 @@ function HeaderWithoutClerk() {
                         key={link.href}
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className={navLinkClass({ isActive: pathname === link.href, variant: "mobile" })}
+                        className={navLinkClass({
+                          isActive: pathname === link.href,
+                          variant: "mobile",
+                        })}
                       >
                         {link.label}
                       </Link>

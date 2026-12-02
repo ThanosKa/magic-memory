@@ -11,7 +11,16 @@ const LEVEL_PATTERN = /"level":"(\w+)"/;
 const OPTIONS: LoggerOptions = {
   level: process.env.LOG_LEVEL || (IS_DEV ? "debug" : "info"),
   redact: {
-    paths: ["password", "token", "apiKey", "secret", "authorization", "cookie", "email", "to"],
+    paths: [
+      "password",
+      "token",
+      "apiKey",
+      "secret",
+      "authorization",
+      "cookie",
+      "email",
+      "to",
+    ],
     censor: "[REDACTED]",
   },
 };
@@ -29,11 +38,11 @@ const CONSOLE_DESTINATION: DestinationStream = {
   write(line) {
     const level = LEVEL_PATTERN.exec(line)?.[1] ?? "info";
     const text = line.trimEnd();
-    /* eslint-disable no-console -- the one place server logs reach the console */
+    /* oxlint-disable no-console -- the one place server logs reach the console */
     if (ERROR_LEVELS.has(level)) console.error(text);
     else if (level === "warn") console.warn(text);
     else console.log(text);
-    /* eslint-enable no-console */
+    /* oxlint-enable no-console */
   },
 };
 
@@ -49,5 +58,3 @@ function createLogger() {
 }
 
 export const logger = createLogger();
-
-export default logger;

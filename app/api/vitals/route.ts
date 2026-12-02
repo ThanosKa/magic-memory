@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 const vitalsPayloadSchema = z.object({
   name: z.string().min(1),
@@ -13,17 +13,17 @@ const vitalsPayloadSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const json = await request.json();
+    const json: unknown = await request.json();
     const parsed = vitalsPayloadSchema.safeParse(json);
 
     if (!parsed.success) {
       logger.warn(
         { errors: parsed.error.flatten() },
-        "Invalid web vitals payload"
+        "Invalid web vitals payload",
       );
       return NextResponse.json(
         { success: false, error: "Invalid payload" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
     logger.error({ error, message: "Failed to process web vitals" });
     return NextResponse.json(
       { success: false, error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -19,7 +19,7 @@ type ErrorAlertProps = {
   freeResetTime?: string;
   onDismiss?: () => void;
   onRetry?: () => void;
-}
+};
 
 const errorConfig: Record<
   ErrorType,
@@ -68,7 +68,6 @@ export function ErrorAlert({
 }: ErrorAlertProps) {
   const config = errorConfig[type];
   const Icon = config.icon;
-
 
   return (
     <div

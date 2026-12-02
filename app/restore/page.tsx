@@ -10,17 +10,17 @@ const Header = dynamic(
   () => import("@/components/header").then((m) => m.Header),
   {
     ssr: true,
-  }
+  },
 );
 
 const RestoreUploader = dynamic(
   () =>
     import("@/components/restore/restore-uploader").then(
-      (m) => m.RestoreUploader
+      (m) => m.RestoreUploader,
     ),
   {
     ssr: true,
-  }
+  },
 );
 
 export const metadata: Metadata = {

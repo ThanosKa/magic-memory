@@ -1,30 +1,31 @@
-import { createHash } from "node:crypto"
-import { describe, expect, it, vi } from "vitest"
-import { JsonLd } from "@/components/seo/json-ld"
-import { blogPosts } from "@/lib/blog/posts"
+import { createHash } from "node:crypto";
+import { describe, expect, it, vi } from "vitest";
+import { JsonLd } from "@/components/seo/json-ld";
+import { blogPosts } from "@/lib/blog/posts";
 
 vi.hoisted(() => {
-  process.env.NEXT_PUBLIC_APP_URL = "https://magic-memory.dev"
-  process.env.NEXT_PUBLIC_STRIPE_PRICE_STARTER = "price_snapshot_starter"
-  process.env.NEXT_PUBLIC_STRIPE_PRICE_GROWTH = "price_snapshot_growth"
-  process.env.NEXT_PUBLIC_STRIPE_PRICE_PREMIUM = "price_snapshot_premium"
-})
+  process.env.NEXT_PUBLIC_APP_URL = "https://magic-memory.dev";
+  process.env.NEXT_PUBLIC_STRIPE_PRICE_STARTER = "price_snapshot_starter";
+  process.env.NEXT_PUBLIC_STRIPE_PRICE_GROWTH = "price_snapshot_growth";
+  process.env.NEXT_PUBLIC_STRIPE_PRICE_PREMIUM = "price_snapshot_premium";
+});
 
 vi.mock("@clerk/nextjs/server", () => ({
   auth: vi.fn(() => Promise.resolve({ userId: "user_snapshot" })),
-}))
+}));
 
 type PageModule = {
-  metadata?: unknown
+  metadata?: unknown;
   generateMetadata?: (props: {
-    params: Promise<{ slug: string }>
-  }) => Promise<unknown>
-  default: (props: never) => unknown
-}
+    params: Promise<{ slug: string }>;
+  }) => Promise<unknown>;
+  default: (props: never) => unknown;
+};
 
 const PAGES: Record<string, () => Promise<PageModule>> = {
   "/fix-blurry-photos": () => import("@/app/fix-blurry-photos/page"),
-  "/restore-portrait-photos": () => import("@/app/restore-portrait-photos/page"),
+  "/restore-portrait-photos": () =>
+    import("@/app/restore-portrait-photos/page"),
   "/restore-family-photos": () => import("@/app/restore-family-photos/page"),
   "/restore-damaged-photos": () => import("@/app/restore-damaged-photos/page"),
   "/restore-black-and-white-photos": () =>
@@ -48,7 +49,8 @@ const PAGES: Record<string, () => Promise<PageModule>> = {
   "/vs/vanceai": () => import("@/app/vs/vanceai/page"),
   "/alternatives": () => import("@/app/alternatives/page"),
   "/alternatives/remini": () => import("@/app/alternatives/remini/page"),
-  "/alternatives/myheritage": () => import("@/app/alternatives/myheritage/page"),
+  "/alternatives/myheritage": () =>
+    import("@/app/alternatives/myheritage/page"),
   "/alternatives/vanceai": () => import("@/app/alternatives/vanceai/page"),
   "/for/real-estate": () => import("@/app/for/real-estate/page"),
   "/for/genealogists": () => import("@/app/for/genealogists/page"),
@@ -57,72 +59,74 @@ const PAGES: Record<string, () => Promise<PageModule>> = {
   "/blog/[slug]": () => import("@/app/blog/[slug]/page"),
   "/restore": () => import("@/app/restore/page"),
   "/pricing": () => import("@/app/pricing/page"),
-}
+};
 
 function collectJsonLd(node: unknown, found: string[] = []): string[] {
   if (Array.isArray(node)) {
-    node.forEach((child) => collectJsonLd(child, found))
-    return found
+    node.forEach((child) => collectJsonLd(child, found));
+    return found;
   }
-  if (!node || typeof node !== "object") return found
+  if (!node || typeof node !== "object") return found;
   const element = node as {
-    type?: unknown
+    type?: unknown;
     props?: {
-      type?: string
-      children?: unknown
-      dangerouslySetInnerHTML?: { __html: string }
-    }
-  }
-  if (!element.props) return found
+      type?: string;
+      children?: unknown;
+      dangerouslySetInnerHTML?: { __html: string };
+    };
+  };
+  if (!element.props) return found;
   if (element.type === JsonLd) {
     return collectJsonLd(
       JsonLd(element.props as unknown as Parameters<typeof JsonLd>[0]),
-      found
-    )
+      found,
+    );
   }
   if (
     element.type === "script" &&
     element.props.type === "application/ld+json"
   ) {
-    found.push(element.props.dangerouslySetInnerHTML?.__html ?? "")
+    found.push(element.props.dangerouslySetInnerHTML?.__html ?? "");
   }
-  collectJsonLd(element.props.children, found)
-  return found
+  collectJsonLd(element.props.children, found);
+  return found;
 }
 
 function describeJsonLd(raws: string[]) {
   return raws.map((raw) => ({
     sha256: createHash("sha256").update(raw).digest("hex"),
     data: JSON.parse(raw),
-  }))
+  }));
 }
 
 async function headOf(path: string, slug?: string) {
-  const page = await PAGES[path]()
-  const params = slug ? { params: Promise.resolve({ slug }) } : undefined
+  const load = PAGES[path];
+  if (!load) throw new Error("no page registered for " + path);
+  const page = await load();
+  const params = slug ? { params: Promise.resolve({ slug }) } : undefined;
   const metadata = page.generateMetadata
     ? await page.generateMetadata(params as never)
-    : page.metadata
-  const tree = await page.default(params as never)
-  return { metadata, jsonLd: describeJsonLd(collectJsonLd(tree)) }
+    : page.metadata;
+  const tree = await page.default(params as never);
+  return { metadata, jsonLd: describeJsonLd(collectJsonLd(tree)) };
 }
 
 describe("marketing page head snapshot", () => {
   it("covers the 29 marketing pages", () => {
-    expect(Object.keys(PAGES)).toHaveLength(29)
-  })
+    expect(Object.keys(PAGES)).toHaveLength(29);
+  });
 
   it("records metadata and structured data for every page", async () => {
-    const heads: Record<string, unknown> = {}
+    const heads: Record<string, unknown> = {};
     for (const path of Object.keys(PAGES)) {
       if (path === "/blog/[slug]") {
         for (const post of blogPosts) {
-          heads[`/blog/${post.slug}`] = await headOf(path, post.slug)
+          heads[`/blog/${post.slug}`] = await headOf(path, post.slug);
         }
       } else {
-        heads[path] = await headOf(path)
+        heads[path] = await headOf(path);
       }
     }
-    expect(heads).toMatchSnapshot()
-  }, 60_000)
-})
+    expect(heads).toMatchSnapshot();
+  }, 60_000);
+});

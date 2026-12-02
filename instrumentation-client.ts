@@ -1,5 +1,10 @@
 import { init } from "@sentry/browser";
-import { EXTENSION_URLS, isAutomatedBrowser, isNoise, isTranslatedPage } from "@/lib/error-noise";
+import {
+  EXTENSION_URLS,
+  isAutomatedBrowser,
+  isNoise,
+  isTranslatedPage,
+} from "@/lib/error-noise";
 import { getErrorTrackingOptions } from "@/lib/error-tracking";
 
 let unloading = false;
@@ -25,8 +30,12 @@ init({
   enabled: options.enabled && !automated,
   denyUrls: EXTENSION_URLS,
   beforeSend: (event) => {
-    const page = { unloading, translated: isTranslatedPage(document.documentElement) };
+    const page = {
+      unloading,
+      translated: isTranslatedPage(document.documentElement),
+    };
     return isNoise({ event, page }) ? null : options.beforeSend(event);
   },
-  integrations: (defaults) => defaults.filter(({ name }) => name !== "BrowserSession"),
+  integrations: (defaults) =>
+    defaults.filter(({ name }) => name !== "BrowserSession"),
 });

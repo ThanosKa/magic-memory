@@ -20,14 +20,19 @@ type PlanCellProps = {
   children: ReactNode;
 };
 
-export function PlanCell({ index, popular = false, className, children }: PlanCellProps) {
+export function PlanCell({
+  index,
+  popular = false,
+  className,
+  children,
+}: PlanCellProps) {
   return (
     <li
       className={cn(
         "relative flex flex-col border-ink/12 p-7 sm:p-8",
         index > 0 && "border-t lg:border-l lg:border-t-0",
         popular && "bg-ink text-paper",
-        className
+        className,
       )}
     >
       {children}

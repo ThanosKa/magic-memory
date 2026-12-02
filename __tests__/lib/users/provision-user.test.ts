@@ -21,7 +21,11 @@ function chain(result: unknown) {
   return c;
 }
 
-function fakeClient(params: { upsert: unknown; update?: unknown; read?: unknown }) {
+function fakeClient(params: {
+  upsert: unknown;
+  update?: unknown;
+  read?: unknown;
+}) {
   const upsertChain = chain(params.upsert);
   const updateChain = chain(params.update);
   const readChain = chain(params.read);
@@ -31,7 +35,12 @@ function fakeClient(params: { upsert: unknown; update?: unknown; read?: unknown 
     select: vi.fn(() => readChain),
   };
   const supabase = { from: vi.fn(() => table) };
-  return { supabase: supabase as unknown as SupabaseClient, table, updateChain, readChain };
+  return {
+    supabase: supabase as unknown as SupabaseClient,
+    table,
+    updateChain,
+    readChain,
+  };
 }
 
 const sendWelcomeEmail = vi.fn();
@@ -43,7 +52,11 @@ describe("provisionUser", () => {
 
   it("returns created user", async () => {
     const { supabase } = fakeClient({ upsert: { data: row, error: null } });
-    const r = await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: null }, supabase, sendWelcomeEmail });
+    const r = await provisionUser({
+      profile: { clerkUserId: "new", email: "a@b.c", name: null },
+      supabase,
+      sendWelcomeEmail,
+    });
     expect(r).toEqual({ ok: true, user: row, outcome: "created" });
   });
 
@@ -51,12 +64,28 @@ describe("provisionUser", () => {
     const { supabase, table, updateChain } = fakeClient({
       upsert: {
         data: null,
-        error: { code: "23505", message: 'duplicate key value violates unique constraint "users_email_key"' },
+        error: {
+          code: "23505",
+          message:
+            'duplicate key value violates unique constraint "users_email_key"',
+        },
       },
       update: { data: row, error: null },
     });
-    const r = await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: "N", emailVerified: true }, supabase, sendWelcomeEmail });
-    expect(table.update).toHaveBeenCalledWith({ clerk_user_id: "new", name: "N" });
+    const r = await provisionUser({
+      profile: {
+        clerkUserId: "new",
+        email: "a@b.c",
+        name: "N",
+        emailVerified: true,
+      },
+      supabase,
+      sendWelcomeEmail,
+    });
+    expect(table.update).toHaveBeenCalledWith({
+      clerk_user_id: "new",
+      name: "N",
+    });
     expect(updateChain.eq).toHaveBeenCalledWith("email", "a@b.c");
     expect(r).toEqual({ ok: true, user: row, outcome: "relinked" });
   });
@@ -65,12 +94,29 @@ describe("provisionUser", () => {
     const { supabase, table } = fakeClient({
       upsert: {
         data: null,
-        error: { code: "23505", message: 'duplicate key value violates unique constraint "users_email_key"' },
+        error: {
+          code: "23505",
+          message:
+            'duplicate key value violates unique constraint "users_email_key"',
+        },
       },
       update: { data: row, error: null },
     });
-    await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: null, imageUrl: "https://x.y/i.png", emailVerified: true }, supabase, sendWelcomeEmail });
-    expect(table.update).toHaveBeenCalledWith({ clerk_user_id: "new", profile_image: "https://x.y/i.png" });
+    await provisionUser({
+      profile: {
+        clerkUserId: "new",
+        email: "a@b.c",
+        name: null,
+        imageUrl: "https://x.y/i.png",
+        emailVerified: true,
+      },
+      supabase,
+      sendWelcomeEmail,
+    });
+    expect(table.update).toHaveBeenCalledWith({
+      clerk_user_id: "new",
+      profile_image: "https://x.y/i.png",
+    });
   });
 
   describe.each([
@@ -82,10 +128,18 @@ describe("provisionUser", () => {
       const { supabase, table } = fakeClient({
         upsert: {
           data: null,
-          error: { code: "23505", message: 'duplicate key value violates unique constraint "users_email_key"' },
+          error: {
+            code: "23505",
+            message:
+              'duplicate key value violates unique constraint "users_email_key"',
+          },
         },
       });
-      const r = await provisionUser({ profile: { clerkUserId: "new", name: "N", ...extra }, supabase, sendWelcomeEmail });
+      const r = await provisionUser({
+        profile: { clerkUserId: "new", name: "N", ...extra },
+        supabase,
+        sendWelcomeEmail,
+      });
       expect(r.ok).toBe(false);
       expect(table.update).not.toHaveBeenCalled();
     });
@@ -97,27 +151,55 @@ describe("provisionUser", () => {
       upsert: { data: null, error: null },
       read: { data: existing, error: null },
     });
-    const r = await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: null }, supabase, sendWelcomeEmail });
+    const r = await provisionUser({
+      profile: { clerkUserId: "new", email: "a@b.c", name: null },
+      supabase,
+      sendWelcomeEmail,
+    });
     expect(r).toEqual({ ok: true, user: existing, outcome: "already_existed" });
     expect(table.upsert).toHaveBeenCalledWith(
       { clerk_user_id: "new", email: "a@b.c", name: null, paid_credits: 1 },
-      { onConflict: "clerk_user_id", ignoreDuplicates: true }
+      { onConflict: "clerk_user_id", ignoreDuplicates: true },
     );
     expect(readChain.eq).toHaveBeenCalledWith("clerk_user_id", "new");
     expect(table.update).not.toHaveBeenCalled();
   });
 
   it("leaves profile_image out of the insert unless an image URL is given", async () => {
-    const { supabase, table } = fakeClient({ upsert: { data: row, error: null } });
-    await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: null }, supabase, sendWelcomeEmail });
-    expect(table.upsert.mock.calls[0][0]).not.toHaveProperty("profile_image");
-    await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: null, imageUrl: "https://x.y/i.png" }, supabase, sendWelcomeEmail });
-    expect(table.upsert.mock.calls[1][0]).toHaveProperty("profile_image", "https://x.y/i.png");
+    const { supabase, table } = fakeClient({
+      upsert: { data: row, error: null },
+    });
+    await provisionUser({
+      profile: { clerkUserId: "new", email: "a@b.c", name: null },
+      supabase,
+      sendWelcomeEmail,
+    });
+    expect(table.upsert.mock.calls[0]?.[0]).not.toHaveProperty("profile_image");
+    await provisionUser({
+      profile: {
+        clerkUserId: "new",
+        email: "a@b.c",
+        name: null,
+        imageUrl: "https://x.y/i.png",
+      },
+      supabase,
+      sendWelcomeEmail,
+    });
+    expect(table.upsert.mock.calls[1]?.[0]).toHaveProperty(
+      "profile_image",
+      "https://x.y/i.png",
+    );
   });
 
   it("fails on other errors", async () => {
-    const { supabase } = fakeClient({ upsert: { data: null, error: { code: "XX", message: "boom" } } });
-    const r = await provisionUser({ profile: { clerkUserId: "new", email: "a@b.c", name: null }, supabase, sendWelcomeEmail });
+    const { supabase } = fakeClient({
+      upsert: { data: null, error: { code: "XX", message: "boom" } },
+    });
+    const r = await provisionUser({
+      profile: { clerkUserId: "new", email: "a@b.c", name: null },
+      supabase,
+      sendWelcomeEmail,
+    });
     expect(r).toEqual({ ok: false, message: "boom" });
   });
 
@@ -132,7 +214,10 @@ describe("provisionUser", () => {
     });
 
     it("sends none when the row already existed", async () => {
-      const { supabase } = fakeClient({ upsert: { data: null, error: null }, read: { data: row, error: null } });
+      const { supabase } = fakeClient({
+        upsert: { data: null, error: null },
+        read: { data: row, error: null },
+      });
       await provisionUser({ profile, supabase, sendWelcomeEmail });
       expect(sendWelcomeEmail).not.toHaveBeenCalled();
     });
@@ -141,30 +226,47 @@ describe("provisionUser", () => {
       const { supabase } = fakeClient({
         upsert: {
           data: null,
-          error: { code: "23505", message: 'duplicate key value violates unique constraint "users_email_key"' },
+          error: {
+            code: "23505",
+            message:
+              'duplicate key value violates unique constraint "users_email_key"',
+          },
         },
         update: { data: row, error: null },
       });
-      const r = await provisionUser({ profile: { ...profile, emailVerified: true }, supabase, sendWelcomeEmail });
+      const r = await provisionUser({
+        profile: { ...profile, emailVerified: true },
+        supabase,
+        sendWelcomeEmail,
+      });
       expect(r).toMatchObject({ ok: true, outcome: "relinked" });
       expect(sendWelcomeEmail).not.toHaveBeenCalled();
     });
 
     it("sends none on a database error", async () => {
-      const { supabase } = fakeClient({ upsert: { data: null, error: { code: "XX", message: "boom" } } });
+      const { supabase } = fakeClient({
+        upsert: { data: null, error: { code: "XX", message: "boom" } },
+      });
       const r = await provisionUser({ profile, supabase, sendWelcomeEmail });
       expect(r.ok).toBe(false);
       expect(sendWelcomeEmail).not.toHaveBeenCalled();
     });
 
     it("sends exactly one in total for two concurrent calls", async () => {
-      const upsertResults = [{ data: row, error: null }, { data: null, error: null }];
+      const upsertResults = [
+        { data: row, error: null },
+        { data: null, error: null },
+      ];
       const upsertChain = () => {
         const result = upsertResults.shift();
         const c = { select: () => c, maybeSingle: async () => result };
         return c;
       };
-      const readChain = { select: () => readChain, eq: () => readChain, maybeSingle: async () => ({ data: row, error: null }) };
+      const readChain = {
+        select: () => readChain,
+        eq: () => readChain,
+        maybeSingle: async () => ({ data: row, error: null }),
+      };
       const table = { upsert: upsertChain, select: () => readChain };
       const supabase = { from: () => table } as unknown as SupabaseClient;
 

@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import type { z, ZodError } from "zod";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
-export async function parseRequestBody<T extends z.ZodType>({
+export async function parseRequestBody<
+  T extends z.ZodType<unknown, z.ZodTypeDef, unknown>,
+>({
   request,
   schema,
 }: {
@@ -12,13 +14,13 @@ export async function parseRequestBody<T extends z.ZodType>({
   { success: true; data: z.infer<T> } | { success: false; error: NextResponse }
 > {
   try {
-    const body = await request.json();
+    const body: unknown = await request.json();
     const parsed = schema.safeParse(body);
 
     if (!parsed.success) {
       logger.warn(
         { errors: parsed.error.flatten() },
-        "Request validation failed"
+        "Request validation failed",
       );
       return {
         success: false,
@@ -28,7 +30,7 @@ export async function parseRequestBody<T extends z.ZodType>({
             error: "Validation failed",
             details: parsed.error.flatten().fieldErrors,
           },
-          { status: 400 }
+          { status: 400 },
         ),
       };
     }
@@ -40,13 +42,19 @@ export async function parseRequestBody<T extends z.ZodType>({
       success: false,
       error: NextResponse.json(
         { success: false, error: "Invalid JSON body" },
-        { status: 400 }
+        { status: 400 },
       ),
     };
   }
 }
 
-export function createApiResponse<T>({ data, status = 200 }: { data: T; status?: number }): NextResponse {
+export function createApiResponse<T>({
+  data,
+  status = 200,
+}: {
+  data: T;
+  status?: number;
+}): NextResponse {
   return NextResponse.json({ success: true, data }, { status });
 }
 

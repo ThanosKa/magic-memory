@@ -13,13 +13,15 @@ const steps = [
     icon: Sparkles,
     step: "2",
     title: "AI Restores It",
-    description: "GFPGAN AI restores faces and enhances photo quality, usually in under a minute.",
+    description:
+      "GFPGAN AI restores faces and enhances photo quality, usually in under a minute.",
   },
   {
     icon: Download,
     step: "3",
     title: "Download Your Result",
-    description: "Download your restored photo in full resolution, ready to share or print.",
+    description:
+      "Download your restored photo in full resolution, ready to share or print.",
   },
 ];
 
@@ -41,7 +43,11 @@ export function UseCaseHowItWorks() {
             <li key={item.step}>
               <div className="h-full rounded-[6px] bg-surface-2 p-6 sm:p-7">
                 <div className="flex items-center justify-between">
-                  <item.icon className="size-7 text-ember" strokeWidth={1.5} aria-hidden="true" />
+                  <item.icon
+                    className="size-7 text-ember"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                   <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/60">
                     0{item.step}
                   </span>
@@ -49,7 +55,9 @@ export function UseCaseHowItWorks() {
                 <h3 className="mt-8 text-[20px] font-medium tracking-[-0.01em] text-paper">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-[1.6] text-paper/70">{item.description}</p>
+                <p className="mt-2 text-[15px] leading-[1.6] text-paper/70">
+                  {item.description}
+                </p>
               </div>
             </li>
           ))}

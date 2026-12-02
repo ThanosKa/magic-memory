@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { onLCP, onCLS, onINP, type Metric } from 'web-vitals';
+import { onLCP, onCLS, onINP, type Metric } from "web-vitals";
 
 type VitalsPayload = {
   name: string;
   value: number;
   id: string;
   path: string;
-  rating: 'good' | 'needs-improvement' | 'poor';
+  rating: "good" | "needs-improvement" | "poor";
   navigationType: string;
 };
 
@@ -22,34 +22,29 @@ const sendToAnalytics = (metric: Metric): void => {
   };
 
   if (navigator.sendBeacon) {
-    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-    navigator.sendBeacon('/api/vitals', blob);
+    const blob = new Blob([JSON.stringify(payload)], {
+      type: "application/json",
+    });
+    navigator.sendBeacon("/api/vitals", blob);
   } else {
-    fetch('/api/vitals', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    fetch("/api/vitals", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
       keepalive: true,
-    }).catch(console.error);
-  }
-
-  if (process.env.NODE_ENV === 'development') {
-    console.warn('[Web Vitals]', metric.name, {
-      value: Math.round(metric.value),
-      rating: metric.rating,
-    });
+    }).catch(() => undefined);
   }
 };
 
 export function initWebVitals(): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === "undefined") return;
 
   try {
     onLCP(sendToAnalytics);
     onCLS(sendToAnalytics);
     onINP(sendToAnalytics);
-  } catch (error) {
-    console.error('[Web Vitals] Error initializing:', error);
+  } catch {
+    return;
   }
 }
 

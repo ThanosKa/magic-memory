@@ -8,6 +8,7 @@ import { PRINT_FRAME_CLASS } from "@/components/layout/film";
 import { cn } from "@/lib/utils";
 
 declare module "react" {
+  // oxlint-disable-next-line typescript/consistent-type-definitions -- augments react's CSSProperties type
   interface CSSProperties {
     "--split"?: string;
   }
@@ -32,12 +33,13 @@ type BeforeAfterSliderProps = {
 
 const START = 50;
 const KEY_STEP = 5;
+const DEFAULT_ASPECT_RATIO = 3 / 2;
 
 export function BeforeAfterSlider({
   before,
   after,
   note,
-  aspectRatio = 3 / 2,
+  aspectRatio = DEFAULT_ASPECT_RATIO,
   sizes = "(max-width: 1024px) 100vw, 58vw",
   preload = false,
   unoptimized = false,
@@ -85,9 +87,10 @@ export function BeforeAfterSlider({
       Home: 0,
       End: 100,
     };
-    if (!(event.key in moves)) return;
+    const next = moves[event.key];
+    if (next === undefined) return;
     event.preventDefault();
-    setPosition(moves[event.key]);
+    setPosition(next);
   };
 
   const tagClass =
@@ -131,8 +134,12 @@ export function BeforeAfterSlider({
             />
           </div>
 
-          <span className={cn(tagClass, "left-3 sm:left-4")}>{before.label}</span>
-          <span className={cn(tagClass, "right-3 sm:right-4")}>{after.label}</span>
+          <span className={cn(tagClass, "left-3 sm:left-4")}>
+            {before.label}
+          </span>
+          <span className={cn(tagClass, "right-3 sm:right-4")}>
+            {after.label}
+          </span>
 
           <div
             className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-scrim-foreground/90"

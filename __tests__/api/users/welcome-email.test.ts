@@ -18,7 +18,13 @@ vi.mock("svix", () => ({
   },
 }));
 
-type Row = { id: string; clerk_user_id: string; email: string; name: string | null; paid_credits: number };
+type Row = {
+  id: string;
+  clerk_user_id: string;
+  email: string;
+  name: string | null;
+  paid_credits: number;
+};
 
 function fakeUsersTable() {
   const rows = new Map<string, Row>();
@@ -35,7 +41,10 @@ function fakeUsersTable() {
     }),
     select: () => ({
       eq: (_column: string, clerkUserId: string) => ({
-        maybeSingle: async () => ({ data: rows.get(clerkUserId) ?? null, error: null }),
+        maybeSingle: async () => ({
+          data: rows.get(clerkUserId) ?? null,
+          error: null,
+        }),
       }),
     }),
   };
@@ -43,11 +52,19 @@ function fakeUsersTable() {
 }
 
 function clerkHasUser() {
-  vi.mocked(auth).mockResolvedValue({ userId: "clerk_new" } as Awaited<ReturnType<typeof auth>>);
+  vi.mocked(auth).mockResolvedValue({ userId: "clerk_new" } as Awaited<
+    ReturnType<typeof auth>
+  >);
   vi.mocked(clerkClient).mockResolvedValue({
     users: {
       getUser: vi.fn().mockResolvedValue({
-        emailAddresses: [{ id: "e1", emailAddress: "ada@example.com", verification: { status: "verified" } }],
+        emailAddresses: [
+          {
+            id: "e1",
+            emailAddress: "ada@example.com",
+            verification: { status: "verified" },
+          },
+        ],
         primaryEmailAddressId: "e1",
         firstName: "Ada",
         lastName: "Lovelace",
@@ -59,7 +76,11 @@ function clerkHasUser() {
 function webhookRequest(): NextRequest {
   return {
     text: () => Promise.resolve("{}"),
-    headers: new Headers({ "svix-id": "m", "svix-timestamp": "1", "svix-signature": "v1,x" }),
+    headers: new Headers({
+      "svix-id": "m",
+      "svix-timestamp": "1",
+      "svix-signature": "v1,x",
+    }),
   } as unknown as NextRequest;
 }
 
@@ -67,7 +88,13 @@ const userCreated = {
   type: "user.created",
   data: {
     id: "clerk_new",
-    email_addresses: [{ id: "e1", email_address: "ada@example.com", verification: { status: "verified" } }],
+    email_addresses: [
+      {
+        id: "e1",
+        email_address: "ada@example.com",
+        verification: { status: "verified" },
+      },
+    ],
     primary_email_address_id: "e1",
     first_name: "Ada",
     last_name: "Lovelace",
@@ -88,14 +115,19 @@ describe("the welcome email goes out from whichever path created the User", () =
 
   it("GET /api/credits creating the User sends exactly one email, and a later user.created sends none", async () => {
     const { supabase, rows } = fakeUsersTable();
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(supabase as unknown as ReturnType<typeof getSupabaseAdminClient>);
+    vi.mocked(getSupabaseAdminClient).mockReturnValue(
+      supabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
+    );
     clerkHasUser();
 
     const credits = await GET();
     expect(credits.status).toBe(200);
     expect(rows.size).toBe(1);
     expect(sendWelcomeEmail).toHaveBeenCalledTimes(1);
-    expect(sendWelcomeEmail).toHaveBeenCalledWith({ to: "ada@example.com", name: "Ada Lovelace" });
+    expect(sendWelcomeEmail).toHaveBeenCalledWith({
+      to: "ada@example.com",
+      name: "Ada Lovelace",
+    });
 
     mockWebhookVerify.mockReturnValue(userCreated);
     const webhook = await POST(webhookRequest());
@@ -105,7 +137,9 @@ describe("the welcome email goes out from whichever path created the User", () =
 
   it("user.created winning the race sends one email, and a later GET /api/credits sends none", async () => {
     const { supabase } = fakeUsersTable();
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(supabase as unknown as ReturnType<typeof getSupabaseAdminClient>);
+    vi.mocked(getSupabaseAdminClient).mockReturnValue(
+      supabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
+    );
     clerkHasUser();
 
     mockWebhookVerify.mockReturnValue(userCreated);
@@ -113,6 +147,9 @@ describe("the welcome email goes out from whichever path created the User", () =
     await GET();
 
     expect(sendWelcomeEmail).toHaveBeenCalledTimes(1);
-    expect(sendWelcomeEmail).toHaveBeenCalledWith({ to: "ada@example.com", name: "Ada Lovelace" });
+    expect(sendWelcomeEmail).toHaveBeenCalledWith({
+      to: "ada@example.com",
+      name: "Ada Lovelace",
+    });
   });
 });

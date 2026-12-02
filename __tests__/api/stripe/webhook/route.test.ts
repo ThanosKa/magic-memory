@@ -4,7 +4,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { POST } from "@/app/api/stripe/webhook/route";
 import { CREDIT_PACKAGES } from "@/lib/constants";
 import { sendPurchaseEmail } from "@/lib/email";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 
 vi.mock("@/lib/supabase/server");
 vi.mock("@/lib/logger");
@@ -27,7 +27,7 @@ vi.mock("stripe", () => {
 
 function createMockRequest(
   body: string,
-  signature = "valid_signature"
+  signature = "valid_signature",
 ): NextRequest {
   return {
     text: () => Promise.resolve(body),
@@ -60,10 +60,13 @@ describe("POST /api/stripe/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.error).toContain("Webhook processing failed");
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("Webhook processing failed"),
+    );
   });
 
   it("returns received: true for non-checkout events", async () => {
@@ -74,10 +77,10 @@ describe("POST /api/stripe/webhook", () => {
 
     const request = createMockRequest("{}");
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.data?.received).toBe(true);
+    expect(data).toHaveProperty("data.received", true);
   });
 
   describe("checkout.session.completed", () => {
@@ -116,7 +119,10 @@ describe("POST /api/stripe/webhook", () => {
       return POST(createMockRequest("{}"));
     }
 
-    function useGrantResult(result: { data: boolean | null; error: { message: string } | null }) {
+    function useGrantResult(result: {
+      data: boolean | null;
+      error: { message: string } | null;
+    }) {
       const rpc = vi.fn().mockResolvedValue(result);
       vi.mocked(getSupabaseAdminClient).mockReturnValue({
         rpc,
@@ -138,10 +144,10 @@ describe("POST /api/stripe/webhook", () => {
       const rpc = useGrantResult({ data: true, error: null });
 
       const response = await deliver();
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       expect(response.status).toBe(200);
-      expect(data.data?.received).toBe(true);
+      expect(data).toHaveProperty("data.received", true);
       expect(rpc).toHaveBeenCalledWith("grant_purchase_credits", {
         p_user_id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
         p_stripe_payment_id: "pi_new_123",
@@ -167,7 +173,7 @@ describe("POST /api/stripe/webhook", () => {
       expect(response.status).toBe(200);
       expect(rpc).toHaveBeenCalledWith(
         "grant_purchase_credits",
-        expect.objectContaining({ p_credits: 25 })
+        expect.objectContaining({ p_credits: 25 }),
       );
       expect(logger.warn).toHaveBeenCalledTimes(1);
       expect(logger.warn).toHaveBeenCalledWith(
@@ -178,7 +184,7 @@ describe("POST /api/stripe/webhook", () => {
           metadataCredits: 25,
           packCredits: CREDIT_PACKAGES.starter.credits,
         },
-        "Purchased credits differ from Credit pack"
+        "Purchased credits differ from Credit pack",
       );
       expect(sendPurchaseEmail).toHaveBeenCalledTimes(1);
     });
@@ -192,13 +198,16 @@ describe("POST /api/stripe/webhook", () => {
     });
 
     it("answers 500 when the grant fails, so Stripe redelivers", async () => {
-      useGrantResult({ data: null, error: { message: "database unavailable" } });
+      useGrantResult({
+        data: null,
+        error: { message: "database unavailable" },
+      });
 
       const response = await deliver();
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       expect(response.status).toBe(500);
-      expect(data.success).toBe(false);
+      expect(data).toHaveProperty("success", false);
       expect(sendPurchaseEmail).not.toHaveBeenCalled();
     });
 
@@ -215,7 +224,9 @@ describe("POST /api/stripe/webhook", () => {
       let logError: ReturnType<typeof vi.spyOn>;
 
       beforeEach(() => {
-        logError = vi.spyOn(logger, "error").mockImplementation(() => undefined);
+        logError = vi
+          .spyOn(logger, "error")
+          .mockImplementation(() => undefined);
         rpc = useGrantResult({ data: true, error: null });
       });
 
@@ -224,11 +235,10 @@ describe("POST /api/stripe/webhook", () => {
       async function expectRejected(
         overrides: Record<string, unknown>,
         message: string,
-        context: unknown
+        context: unknown,
       ) {
-
         const response = await deliver(overrides);
-        const data = await response.json();
+        const data: unknown = await response.json();
 
         expect(response.status).toBe(200);
         expect(data).toEqual({ success: true, data: { received: true } });
@@ -242,7 +252,7 @@ describe("POST /api/stripe/webhook", () => {
         await expectRejected(
           { payment_intent: null },
           "Missing payment intent in checkout session",
-          { sessionId: "cs_test_123" }
+          { sessionId: "cs_test_123" },
         );
       });
     });

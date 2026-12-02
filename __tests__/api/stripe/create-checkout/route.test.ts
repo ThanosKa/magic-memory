@@ -57,11 +57,11 @@ describe("POST /api/stripe/create-checkout", () => {
 
     const request = createMockRequest({ packageType: "starter" });
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(401);
-    expect(data.success).toBe(false);
-    expect(data.error).toBe("Unauthorized");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty("error", "Unauthorized");
   });
 
   it("returns 400 for invalid package type", async () => {
@@ -71,10 +71,10 @@ describe("POST /api/stripe/create-checkout", () => {
 
     const request = createMockRequest({ packageType: "invalid" });
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(400);
-    expect(data.success).toBe(false);
+    expect(data).toHaveProperty("success", false);
   });
 
   it("returns error when user not found in database", async () => {
@@ -95,7 +95,7 @@ describe("POST /api/stripe/create-checkout", () => {
       }),
     };
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     const originalPriceId = CREDIT_PACKAGES.starter.priceId;
@@ -107,11 +107,14 @@ describe("POST /api/stripe/create-checkout", () => {
 
     const request = createMockRequest({ packageType: "starter" });
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(404);
-    expect(data.success).toBe(false);
-    expect(data.error).toContain("couldn't find your account");
+    expect(data).toHaveProperty("success", false);
+    expect(data).toHaveProperty(
+      "error",
+      expect.stringContaining("couldn't find your account"),
+    );
 
     Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
       value: originalPriceId,
@@ -140,7 +143,7 @@ describe("POST /api/stripe/create-checkout", () => {
       }),
     };
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     const originalPriceId = CREDIT_PACKAGES.starter.priceId;
@@ -152,11 +155,11 @@ describe("POST /api/stripe/create-checkout", () => {
 
     const request = createMockRequest({ packageType: "starter" });
     const response = await POST(request);
-    const data = await response.json();
+    const data: unknown = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.success).toBe(true);
-    expect(data.url).toBe("https://checkout.stripe.com/test");
+    expect(data).toHaveProperty("success", true);
+    expect(data).toHaveProperty("url", "https://checkout.stripe.com/test");
 
     Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
       value: originalPriceId,
@@ -170,7 +173,10 @@ describe("POST /api/stripe/create-checkout", () => {
       ReturnType<typeof auth>
     >);
 
-    const mockUser = { id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c", email: "kazakis.th@gmail.com" };
+    const mockUser = {
+      id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
+      email: "kazakis.th@gmail.com",
+    };
 
     const mockSupabase = {
       from: vi.fn().mockReturnValue({
@@ -182,7 +188,7 @@ describe("POST /api/stripe/create-checkout", () => {
       }),
     };
     vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>
+      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
     );
 
     const originalPriceId = CREDIT_PACKAGES.growth.priceId;
@@ -203,7 +209,7 @@ describe("POST /api/stripe/create-checkout", () => {
           packageType: "growth",
           credits: "60",
         }),
-      })
+      }),
     );
 
     Object.defineProperty(CREDIT_PACKAGES.growth, "priceId", {

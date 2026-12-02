@@ -41,7 +41,8 @@ Quality gates (run before pushing):
 
 ```bash
 pnpm lint
-pnpm type-check
+pnpm format:check
+pnpm typecheck
 pnpm test:run
 pnpm build
 ```
@@ -65,7 +66,7 @@ pnpm run seo:audit
 
 - Fill out the PR template with summary, testing, and screenshots if UI changes.
 - Link related issues and note breaking changes.
-- Ensure CI passes (lint, type-check, tests, build).
+- Ensure CI passes (lint, format check, typecheck, tests, build).
 - Request review once ready; convert to draft if still in progress.
 
 ## Filing issues

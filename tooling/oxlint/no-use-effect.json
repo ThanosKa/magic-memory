@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["./plugins/no-use-effect-rules.js"],
+  "rules": {
+    "react-effects/no-use-effect": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/hooks/use-mount-effect.{ts,js}"],
+      "rules": {
+        "react-effects/no-use-effect": "off"
+      }
+    }
+  ]
+}

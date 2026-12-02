@@ -142,12 +142,12 @@ export default function RestoreDamagedPhotosPage() {
           <h2>Honest Limitations</h2>
           <p>
             GFPGAN is a face restoration model. It does not remove scratches,
-            join tears or fill holes. For a photo
-            with that kind of damage, repair the damage first in scanner
-            software or an editor, then restore the faces here. Where a face is
-            missing or mostly covered, the model reconstructs a plausible face
-            rather than the original one. One credit restores one photo and a
-            failed restoration does not use a credit.
+            join tears or fill holes. For a photo with that kind of damage,
+            repair the damage first in scanner software or an editor, then
+            restore the faces here. Where a face is missing or mostly covered,
+            the model reconstructs a plausible face rather than the original
+            one. One credit restores one photo and a failed restoration does not
+            use a credit.
           </p>
         </UseCaseArticle>
 
@@ -159,7 +159,10 @@ export default function RestoreDamagedPhotosPage() {
             { href: "/restore-old-photos", label: "Restore Old Photos" },
             { href: "/restore-faded-photos", label: "Fix Faded Photos" },
             { href: "/fix-blurry-photos", label: "Fix Blurry Photos" },
-            { href: "/blog/photo-restoration-before-after", label: "Before and After Examples" },
+            {
+              href: "/blog/photo-restoration-before-after",
+              label: "Before and After Examples",
+            },
           ]}
         />
 

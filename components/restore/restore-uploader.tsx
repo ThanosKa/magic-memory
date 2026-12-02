@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useDropzone, type FileRejection } from "react-dropzone";
 import useSWR, { mutate } from "swr";
@@ -15,9 +15,14 @@ import {
 } from "./restore-frames";
 import { Button } from "@/components/ui/button";
 import { ErrorAlert, type ErrorType } from "@/components/ui/error-alert";
+import { useMountEffect } from "@/hooks/use-mount-effect";
 import { cn } from "@/lib/utils";
+import {
+  fetchCredits,
+  restoreReplySchema,
+  type CreditsReply,
+} from "@/lib/validations/replies";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
 type RestorationStage = "idle" | "restoring" | "complete";
 type ImageDimensions = { width: number; height: number };
 
@@ -39,7 +44,7 @@ async function loadImage(file: File): Promise<HTMLImageElement> {
 }
 
 async function compressImage(
-  file: File
+  file: File,
 ): Promise<{ file: File; width: number; height: number }> {
   const img = await loadImage(file);
   const origWidth = img.width;
@@ -87,7 +92,7 @@ async function compressImage(
       },
       "image/jpeg",
       0.9,
-    )
+    ),
   );
 
   canvas.width = 0;
@@ -98,6 +103,95 @@ async function compressImage(
   });
 
   return { file: compressed, width: targetWidth, height: targetHeight };
+}
+
+type RestoreOutcome =
+  | { kind: "restored"; imageUrl: string }
+  | { kind: "out_of_credits"; message: string }
+  | { kind: "auth_error" }
+  | { kind: "failed_with_toast" }
+  | { kind: "failed" };
+
+async function requestRestore({
+  file,
+  originalFilename,
+}: {
+  file: File;
+  originalFilename: string;
+}): Promise<RestoreOutcome> {
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("originalFilename", originalFilename);
+
+    const restoreResponse = await fetch("/api/restore", {
+      method: "POST",
+      body: formData,
+    });
+
+    const restoreBody: unknown = await restoreResponse.json();
+    const restoreData = restoreReplySchema.parse(restoreBody);
+
+    if (!restoreData.success) {
+      if (restoreData.error?.includes("No credits")) {
+        return { kind: "out_of_credits", message: restoreData.error };
+      }
+      if (restoreResponse.status === 401) return { kind: "auth_error" };
+      return { kind: "failed_with_toast" };
+    }
+
+    if (!restoreData.data) return { kind: "failed" };
+    return { kind: "restored", imageUrl: restoreData.data.restoredImageUrl };
+  } catch {
+    return { kind: "failed" };
+  }
+}
+
+async function downloadRestored({
+  restoredImage,
+  originalFilename,
+}: {
+  restoredImage: string;
+  originalFilename: string;
+}) {
+  try {
+    const response = await fetch(restoredImage);
+    const blob = await response.blob();
+    const contentType = blob.type;
+    const extension =
+      contentType.includes("jpeg") || contentType.includes("jpg")
+        ? "jpg"
+        : "png";
+    const downloadFilename = `${originalFilename}-restored.${extension}`;
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = downloadFilename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  } catch {
+    const link = document.createElement("a");
+    link.href = restoredImage;
+    link.download = `${originalFilename}-restored.png`;
+    link.click();
+  }
+}
+
+function CreditsErrorToast({ message }: { message: string }) {
+  useMountEffect(() => {
+    toast.error(message, { id: "credits-error" });
+  });
+  return null;
+}
+
+function stopTimer(timer: { current: ReturnType<typeof setInterval> | null }) {
+  if (timer.current) {
+    clearInterval(timer.current);
+    timer.current = null;
+  }
 }
 
 export function RestoreUploader() {
@@ -119,7 +213,7 @@ export function RestoreUploader() {
     data: creditsData,
     error: creditsFetchError,
     mutate: reloadCredits,
-  } = useSWR("/api/credits", fetcher);
+  } = useSWR<CreditsReply, Error>("/api/credits", fetchCredits);
   const totalCredits = creditsData?.data?.totalCredits;
   const freeResetTime = creditsData?.data?.freeResetTime;
   const balanceKnown =
@@ -133,22 +227,15 @@ export function RestoreUploader() {
       ? creditsData.error
       : null;
 
-  useEffect(() => {
-    if (creditsError) toast.error(creditsError, { id: "credits-error" });
-  }, [creditsError]);
-
   const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(
-    null
+    null,
   );
 
-  const clearProgressInterval = useCallback(() => {
-    if (progressIntervalRef.current) {
-      clearInterval(progressIntervalRef.current);
-      progressIntervalRef.current = null;
-    }
-  }, []);
+  const clearProgressInterval = () => {
+    stopTimer(progressIntervalRef);
+  };
 
-  const startRestoringProgress = useCallback(() => {
+  const startRestoringProgress = () => {
     clearProgressInterval();
     setProgress((prev) => (prev < 5 ? 5 : prev));
     progressIntervalRef.current = setInterval(() => {
@@ -159,66 +246,69 @@ export function RestoreUploader() {
         return Math.min(prev + delta, target);
       });
     }, 200);
-  }, [clearProgressInterval]);
+  };
 
-  const completeProgress = useCallback(() => {
+  const completeProgress = () => {
     clearProgressInterval();
     setProgress(100);
-  }, [clearProgressInterval]);
+  };
 
-  useEffect(() => {
-    return () => {
-      clearProgressInterval();
-    };
-  }, [clearProgressInterval]);
+  useMountEffect(() => () => {
+    stopTimer(progressIntervalRef);
+  });
 
-  const onDrop = useCallback(
-    async (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      if (rejectedFiles.length > 0) {
-        const rejection = rejectedFiles[0];
-        if (rejection?.errors[0]?.code === "file-too-large") {
-          setError({ type: "file_too_large" });
-        } else if (rejection?.errors[0]?.code === "file-invalid-type") {
-          setError({
-            type: "generic",
-            message: "Please upload a valid image file (JPG, PNG, or WebP).",
-          });
-        }
-        return;
-      }
-
-      const selectedFile = acceptedFiles[0];
-      if (!selectedFile) return;
-
-      setError(null);
-      if (preview) {
-        URL.revokeObjectURL(preview);
-      }
-
-      setIsPreparing(true);
-      try {
-        const { file: processedFile, width, height } =
-          await compressImage(selectedFile);
-        setFile(processedFile);
-        setPreview(URL.createObjectURL(processedFile));
-        setRestoredImage(null);
-        setImageDimensions({ width, height });
-        const nameWithoutExt = selectedFile.name.replace(/\.[^/.]+$/, "");
-        setOriginalFilename(nameWithoutExt);
-      } catch {
+  const onDrop = async ({
+    acceptedFiles,
+    rejectedFiles,
+  }: {
+    acceptedFiles: File[];
+    rejectedFiles: FileRejection[];
+  }) => {
+    if (rejectedFiles.length > 0) {
+      const rejection = rejectedFiles[0];
+      if (rejection?.errors[0]?.code === "file-too-large") {
+        setError({ type: "file_too_large" });
+      } else if (rejection?.errors[0]?.code === "file-invalid-type") {
         setError({
           type: "generic",
-          message: "Could not process this image. Please try a different photo.",
+          message: "Please upload a valid image file (JPG, PNG, or WebP).",
         });
-      } finally {
-        setIsPreparing(false);
       }
-    },
-    [preview]
-  );
+      return;
+    }
+
+    const selectedFile = acceptedFiles[0];
+    if (!selectedFile) return;
+
+    setError(null);
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
+
+    setIsPreparing(true);
+    const processed = await compressImage(selectedFile).catch(() => null);
+    if (processed) {
+      setFile(processed.file);
+      setPreview(URL.createObjectURL(processed.file));
+      setRestoredImage(null);
+      setImageDimensions({
+        width: processed.width,
+        height: processed.height,
+      });
+      const nameWithoutExt = selectedFile.name.replace(/\.[^/.]+$/, "");
+      setOriginalFilename(nameWithoutExt);
+    } else {
+      setError({
+        type: "generic",
+        message: "Could not process this image. Please try a different photo.",
+      });
+    }
+    setIsPreparing(false);
+  };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
+    onDrop: (acceptedFiles, rejectedFiles) =>
+      void onDrop({ acceptedFiles, rejectedFiles }),
     accept: {
       "image/jpeg": [".jpg", ".jpeg"],
       "image/png": [".png"],
@@ -243,47 +333,28 @@ export function RestoreUploader() {
     setError(null);
     startRestoringProgress();
 
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("originalFilename", originalFilename);
+    const outcome = await requestRestore({ file, originalFilename });
 
-      const restoreResponse = await fetch("/api/restore", {
-        method: "POST",
-        body: formData,
-      });
-
-      const restoreData = await restoreResponse.json();
-
-      if (!restoreData.success) {
-        console.error("Restore failed", restoreData.error);
-
-        if (restoreData.error?.includes("No credits")) {
-          setError({ type: "out_of_credits", message: restoreData.error });
-        } else if (restoreResponse.status === 401) {
-          setError({ type: "auth_error" });
-        } else {
-          setError({ type: "generic", message: FRIENDLY_RESTORE_ERROR });
-          toast.error(FRIENDLY_RESTORE_ERROR);
-        }
-        completeProgress();
-        setStage("idle");
-        return;
-      }
-
-      setRestoredImage(restoreData.data.restoredImageUrl);
+    if (outcome.kind === "restored") {
+      setRestoredImage(outcome.imageUrl);
       setStage("complete");
       completeProgress();
-      mutate("/api/credits");
-    } catch (err) {
-      console.error("Restore error", err);
-      setError({
-        type: "generic",
-        message: FRIENDLY_RESTORE_ERROR,
-      });
-      completeProgress();
-      setStage("idle");
+      void mutate("/api/credits");
+      return;
     }
+
+    if (outcome.kind === "out_of_credits") {
+      setError({ type: "out_of_credits", message: outcome.message });
+    } else if (outcome.kind === "auth_error") {
+      setError({ type: "auth_error" });
+    } else {
+      setError({ type: "generic", message: FRIENDLY_RESTORE_ERROR });
+      if (outcome.kind === "failed_with_toast") {
+        toast.error(FRIENDLY_RESTORE_ERROR);
+      }
+    }
+    completeProgress();
+    setStage("idle");
   };
 
   const handleRestoreAnother = () => {
@@ -299,7 +370,7 @@ export function RestoreUploader() {
     setProgress(0);
     setOriginalFilename("photo");
     setImageDimensions(null);
-    mutate("/api/credits");
+    void mutate("/api/credits");
   };
 
   const handleClear = () => {
@@ -318,31 +389,7 @@ export function RestoreUploader() {
 
   const handleDownload = async () => {
     if (!restoredImage) return;
-
-    try {
-      const response = await fetch(restoredImage);
-      const blob = await response.blob();
-      const contentType = blob.type;
-      const extension =
-        contentType.includes("jpeg") || contentType.includes("jpg")
-          ? "jpg"
-          : "png";
-      const downloadFilename = `${originalFilename}-restored.${extension}`;
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = downloadFilename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    } catch {
-      const link = document.createElement("a");
-      link.href = restoredImage;
-      link.download = `${originalFilename}-restored.png`;
-      link.click();
-    }
+    await downloadRestored({ restoredImage, originalFilename });
   };
 
   const isProcessing = stage === "restoring";
@@ -358,6 +405,9 @@ export function RestoreUploader() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16 lg:gap-y-10">
+      {creditsError && (
+        <CreditsErrorToast key={creditsError} message={creditsError} />
+      )}
       <div className="max-w-xl lg:self-end">
         <SectionLabel index={step.index}>{step.label}</SectionLabel>
         <h1 className="font-serif mt-6 text-[clamp(2.75rem,5.6vw,5rem)] leading-[0.95] tracking-[-0.02em] text-paper">
@@ -376,7 +426,11 @@ export function RestoreUploader() {
               message={error.message}
               freeResetTime={freeResetTime}
               onDismiss={() => setError(null)}
-              onRetry={error.type === "generic" ? handleRestore : undefined}
+              onRetry={
+                error.type === "generic"
+                  ? () => void handleRestore()
+                  : undefined
+              }
             />
           </div>
         )}
@@ -406,7 +460,11 @@ export function RestoreUploader() {
             <BeforeAfterSlider
               key={restoredImage}
               before={{ src: preview, alt: "Original photo", label: "Before" }}
-              after={{ src: restoredImage, alt: "Restored photo", label: "After" }}
+              after={{
+                src: restoredImage,
+                alt: "Restored photo",
+                label: "After",
+              }}
               aspectRatio={aspectRatio}
               sizes="(max-width: 1024px) 100vw, 58vw"
               unoptimized
@@ -431,7 +489,7 @@ export function RestoreUploader() {
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {!restoredImage ? (
                 <>
-                  <Button size="lg" onClick={handleRestore}>
+                  <Button size="lg" onClick={() => void handleRestore()}>
                     <ImageIcon aria-hidden="true" />
                     Restore Photo
                   </Button>
@@ -441,11 +499,15 @@ export function RestoreUploader() {
                 </>
               ) : (
                 <>
-                  <Button size="lg" onClick={handleDownload}>
+                  <Button size="lg" onClick={() => void handleDownload()}>
                     <Download aria-hidden="true" />
                     Download
                   </Button>
-                  <Button variant="outline" size="lg" onClick={handleRestoreAnother}>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={handleRestoreAnother}
+                  >
                     <RefreshCw aria-hidden="true" />
                     Restore Another Photo
                   </Button>

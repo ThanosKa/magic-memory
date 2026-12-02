@@ -17,7 +17,9 @@ export function BlogCard({ post }: BlogCardProps) {
       <h2 className="font-serif text-2xl leading-[1.15] tracking-[-0.02em] text-paper">
         {post.title}
       </h2>
-      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-paper/65">{post.description}</p>
+      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-paper/65">
+        {post.description}
+      </p>
       <p className="mt-auto pt-6 text-sm font-medium text-paper">
         <span className="border-b border-ember pb-0.5">Read article</span>
         <span

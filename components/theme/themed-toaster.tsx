@@ -14,7 +14,8 @@ export function ThemedToaster() {
       position="top-center"
       toastOptions={{
         classNames: {
-          toast: "!bg-surface !text-paper !border-border !rounded-lg !font-sans",
+          toast:
+            "!bg-surface !text-paper !border-border !rounded-lg !font-sans",
           description: "!text-muted-foreground",
           success: "!text-success",
           error: "!text-destructive",

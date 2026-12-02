@@ -9,6 +9,7 @@ assignees: []
 ## Summary
 
 ## Steps to reproduce
+
 1.
 2.
 3.
@@ -20,9 +21,9 @@ assignees: []
 ## Screenshots or logs
 
 ## Environment
+
 - OS:
 - Browser:
 - Branch/commit:
 
 ## Additional context
-

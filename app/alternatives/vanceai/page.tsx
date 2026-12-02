@@ -10,16 +10,24 @@ import { ComparisonTable } from "@/components/competitor/comparison-table";
 import { competitors } from "@/lib/competitors/data";
 import type { FAQItem } from "@/lib/seo/faq-data";
 
-const Header = dynamic(() => import("@/components/header").then((m) => m.Header), { ssr: true });
-const Footer = dynamic(() => import("@/components/footer").then((m) => m.Footer), { ssr: true });
+const Header = dynamic(
+  () => import("@/components/header").then((m) => m.Header),
+  { ssr: true },
+);
+const Footer = dynamic(
+  () => import("@/components/footer").then((m) => m.Footer),
+  { ssr: true },
+);
 
 export const metadata: Metadata = pageMetadata({
   path: "/alternatives/vanceai",
   title: "VanceAI Alternative for Photo Restoration (One-Click)",
-  description: "Looking for a simpler VanceAI alternative? Magic Memory offers one-click AI photo restoration without the complex interface. Compare features, pricing, and ease of use.",
+  description:
+    "Looking for a simpler VanceAI alternative? Magic Memory offers one-click AI photo restoration without the complex interface. Compare features, pricing, and ease of use.",
   social: {
     title: "VanceAI Alternative for Photo Restoration — Magic Memory",
-    description: "One-click photo restoration vs VanceAI's complex tools. Compare Magic Memory vs VanceAI.",
+    description:
+      "One-click photo restoration vs VanceAI's complex tools. Compare Magic Memory vs VanceAI.",
     imageAlt: "VanceAI Alternative",
   },
 });
@@ -69,78 +77,129 @@ export default function VanceAIAlternativePage() {
       <main className="flex-1">
         <section className="pb-24 pt-10 md:pb-32 md:pt-14">
           <PageContainer>
-          <div className="max-w-4xl">
-            <nav className="mb-10 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
-              <Link href="/" className="mm-underline hover:text-paper">Home</Link>
-              <span>/</span>
-              <Link href="/alternatives" className="mm-underline hover:text-paper">Alternatives</Link>
-              <span>/</span>
-              <span className="text-paper">VanceAI Alternative</span>
-            </nav>
+            <div className="max-w-4xl">
+              <nav className="mb-10 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">
+                <Link href="/" className="mm-underline hover:text-paper">
+                  Home
+                </Link>
+                <span>/</span>
+                <Link
+                  href="/alternatives"
+                  className="mm-underline hover:text-paper"
+                >
+                  Alternatives
+                </Link>
+                <span>/</span>
+                <span className="text-paper">VanceAI Alternative</span>
+              </nav>
 
-            <h1 className="font-serif text-balance mb-8 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] tracking-[-0.02em] text-paper">
-              VanceAI Alternative for Photo Restoration
-            </h1>
+              <h1 className="font-serif text-balance mb-8 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] tracking-[-0.02em] text-paper">
+                VanceAI Alternative for Photo Restoration
+              </h1>
 
-            <p className="text-lg leading-[1.6] text-paper/70 mb-12">
-              VanceAI is a powerful tool suite for professionals who want manual control over many AI image operations. Magic Memory is for people who want one thing done simply: restore old portrait photos.
-            </p>
+              <p className="text-lg leading-[1.6] text-paper/70 mb-12">
+                VanceAI is a powerful tool suite for professionals who want
+                manual control over many AI image operations. Magic Memory is
+                for people who want one thing done simply: restore old portrait
+                photos.
+              </p>
 
-            <div className="rounded-2xl border border-border bg-card p-6 mb-12">
-              <h2 className="font-serif text-2xl text-paper mb-2">TL;DR</h2>
-              <ul className="space-y-2 text-paper/70">
-                <li><strong className="text-paper">Magic Memory:</strong> One-click portrait restoration, €9.99–€29.99 one-time, simple interface</li>
-                <li><strong className="text-paper">VanceAI:</strong> Multi-tool AI suite, monthly credits from $15/month billed yearly, powerful but complex</li>
-              </ul>
-            </div>
-
-            <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">Simplicity vs. Power</h2>
-            <p className="text-paper/70 mb-4">
-              VanceAI is built for power users — photographers, designers, and professionals who want control over multiple AI image operations. It offers upscaling, denoising, sharpening, background removal, colorization, and more, each with adjustable parameters.
-            </p>
-            <p className="text-paper/70 mb-12">
-              Magic Memory is built for everyone else: people who have an old family photo that needs restoration, want it done in about a minute, and do not want to navigate a complex interface with dozens of settings. Upload, wait, download.
-            </p>
-
-            <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">Feature Comparison</h2>
-            <div className="mb-12">
-              <ComparisonTable competitorName="VanceAI" features={vanceai.features} />
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 mb-12">
-              <div className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="font-serif text-xl text-paper mb-3">When Magic Memory makes sense</h3>
-                <ul className="space-y-2 text-sm text-paper/70">
-                  <li>→ You want simple, fast portrait restoration</li>
-                  <li>→ You do not need batch processing or complex tools</li>
-                  <li>→ You prefer pay-once-use-forever over subscription</li>
+              <div className="rounded-2xl border border-border bg-card p-6 mb-12">
+                <h2 className="font-serif text-2xl text-paper mb-2">TL;DR</h2>
+                <ul className="space-y-2 text-paper/70">
+                  <li>
+                    <strong className="text-paper">Magic Memory:</strong>{" "}
+                    One-click portrait restoration, €9.99–€29.99 one-time,
+                    simple interface
+                  </li>
+                  <li>
+                    <strong className="text-paper">VanceAI:</strong> Multi-tool
+                    AI suite, monthly credits from $15/month billed yearly,
+                    powerful but complex
+                  </li>
                 </ul>
               </div>
-              <div className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="font-serif text-xl text-paper mb-3">When VanceAI makes sense</h3>
-                <ul className="space-y-2 text-sm text-paper/70">
-                  <li>→ You need multiple types of AI image editing</li>
-                  <li>→ You want manual control over AI parameters</li>
-                  <li>→ You batch process large numbers of photos</li>
-                </ul>
-              </div>
-            </div>
 
-            <h2 className="font-serif mb-8 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">Frequently Asked Questions</h2>
-            <div className="space-y-4 mb-12">
-              {faqs.map((faq, i) => (
-                <div key={i} className="border-b border-border pb-4 last:border-0">
-                  <h3 className="font-semibold mb-2">{faq.question}</h3>
-                  <p className="text-paper/70 text-sm">{faq.answer}</p>
+              <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                Simplicity vs. Power
+              </h2>
+              <p className="text-paper/70 mb-4">
+                VanceAI is built for power users — photographers, designers, and
+                professionals who want control over multiple AI image
+                operations. It offers upscaling, denoising, sharpening,
+                background removal, colorization, and more, each with adjustable
+                parameters.
+              </p>
+              <p className="text-paper/70 mb-12">
+                Magic Memory is built for everyone else: people who have an old
+                family photo that needs restoration, want it done in about a
+                minute, and do not want to navigate a complex interface with
+                dozens of settings. Upload, wait, download.
+              </p>
+
+              <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                Feature Comparison
+              </h2>
+              <div className="mb-12">
+                <ComparisonTable
+                  competitorName="VanceAI"
+                  features={vanceai.features}
+                />
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2 mb-12">
+                <div className="rounded-2xl border border-border bg-card p-6">
+                  <h3 className="font-serif text-xl text-paper mb-3">
+                    When Magic Memory makes sense
+                  </h3>
+                  <ul className="space-y-2 text-sm text-paper/70">
+                    <li>→ You want simple, fast portrait restoration</li>
+                    <li>→ You do not need batch processing or complex tools</li>
+                    <li>→ You prefer pay-once-use-forever over subscription</li>
+                  </ul>
                 </div>
-              ))}
-            </div>
+                <div className="rounded-2xl border border-border bg-card p-6">
+                  <h3 className="font-serif text-xl text-paper mb-3">
+                    When VanceAI makes sense
+                  </h3>
+                  <ul className="space-y-2 text-sm text-paper/70">
+                    <li>→ You need multiple types of AI image editing</li>
+                    <li>→ You want manual control over AI parameters</li>
+                    <li>→ You batch process large numbers of photos</li>
+                  </ul>
+                </div>
+              </div>
 
-            <div className="flex flex-wrap gap-4 text-sm text-paper/70">
-              <Link href="/alternatives" className="mm-underline hover:text-paper">All Alternatives →</Link>
-              <Link href="/alternatives/remini" className="mm-underline hover:text-paper">Remini Alternative →</Link>
+              <h2 className="font-serif mb-8 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-4 mb-12">
+                {faqs.map((faq, i) => (
+                  <div
+                    key={i}
+                    className="border-b border-border pb-4 last:border-0"
+                  >
+                    <h3 className="font-semibold mb-2">{faq.question}</h3>
+                    <p className="text-paper/70 text-sm">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-4 text-sm text-paper/70">
+                <Link
+                  href="/alternatives"
+                  className="mm-underline hover:text-paper"
+                >
+                  All Alternatives →
+                </Link>
+                <Link
+                  href="/alternatives/remini"
+                  className="mm-underline hover:text-paper"
+                >
+                  Remini Alternative →
+                </Link>
+              </div>
             </div>
-          </div>
           </PageContainer>
         </section>
 

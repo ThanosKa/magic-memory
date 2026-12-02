@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
-import logger from "@/lib/logger";
+import { logger } from "@/lib/logger";
 import { parseRequestBody } from "@/lib/validations/utils";
 import { createCheckoutRequestSchema } from "@/lib/validations/api";
 import { CREDIT_PACKAGES } from "@/lib/constants";
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
       logger.warn({ userId: "anonymous" }, "Unauthorized checkout attempt");
       return NextResponse.json(
         { success: false, error: "Unauthorized" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     if (!parseResult.success) {
       logger.warn(
         { userId, error: "Invalid request body" },
-        "Validation failed"
+        "Validation failed",
       );
       return parseResult.error;
     }
@@ -52,13 +52,13 @@ export async function POST(request: NextRequest) {
       logger.error({ packageType }, "Missing Stripe price id for package");
       return NextResponse.json(
         { success: false, error: "Configuration error" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     logger.info(
       { userId, packageType, credits: pkg.credits, price: pkg.price },
-      "Creating checkout session"
+      "Creating checkout session",
     );
 
     const supabase = getSupabaseAdminClient();
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     if (error || !user) {
       logger.warn(
         { userId, error: error?.message },
-        "User not found for checkout"
+        "User not found for checkout",
       );
       return NextResponse.json(
         {
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
           error:
             "We couldn't find your account. Please refresh the page and try again, or contact support.",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
 
     logger.info(
       { userId, sessionId: session.id, packageType },
-      "Checkout session created"
+      "Checkout session created",
     );
 
     return NextResponse.json({ success: true, url: session.url });
@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
     logger.error({ error: errorMessage }, "Failed to create checkout session");
     return NextResponse.json(
       { success: false, error: "Failed to create checkout session" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

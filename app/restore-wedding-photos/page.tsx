@@ -119,9 +119,9 @@ export default function RestoreWeddingPhotosPage() {
             own — creates a tangible piece of family history.
           </p>
           <p>
-            Magic Memory usually processes your photo in under a minute. Download,
-            print at your local photo shop, and frame. Total time investment:
-            under an hour, including the scan.
+            Magic Memory usually processes your photo in under a minute.
+            Download, print at your local photo shop, and frame. Total time
+            investment: under an hour, including the scan.
           </p>
         </UseCaseArticle>
 
@@ -133,7 +133,10 @@ export default function RestoreWeddingPhotosPage() {
             { href: "/restore-old-photos", label: "Restore Old Photos" },
             { href: "/restore-family-photos", label: "Restore Family Photos" },
             { href: "/restore-faded-photos", label: "Fix Faded Photos" },
-            { href: "/blog/restore-old-family-photos-tips", label: "Family Photo Tips (Guide)" },
+            {
+              href: "/blog/restore-old-family-photos-tips",
+              label: "Family Photo Tips (Guide)",
+            },
           ]}
         />
 

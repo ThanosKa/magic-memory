@@ -1,17 +1,36 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog/posts";
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_APP_URL || "https://magic-memory.dev";
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://magic-memory.dev";
 
 const LAST_REVIEWED = new Date("2026-11-06");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/`, lastModified: LAST_REVIEWED, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${BASE_URL}/pricing`, lastModified: LAST_REVIEWED, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/privacy`, lastModified: LAST_REVIEWED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE_URL}/terms`, lastModified: LAST_REVIEWED, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: `${BASE_URL}/`,
+      lastModified: LAST_REVIEWED,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${BASE_URL}/pricing`,
+      lastModified: LAST_REVIEWED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/privacy`,
+      lastModified: LAST_REVIEWED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/terms`,
+      lastModified: LAST_REVIEWED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 
   const useCasePages: MetadataRoute.Sitemap = [
@@ -177,7 +196,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const blogPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/blog`, lastModified: LAST_REVIEWED, changeFrequency: "weekly", priority: 0.8 },
+    {
+      url: `${BASE_URL}/blog`,
+      lastModified: LAST_REVIEWED,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     ...blogPosts.map((post) => ({
       url: `${BASE_URL}/blog/${post.slug}`,
       changeFrequency: "monthly" as const,

@@ -1,64 +1,40 @@
 # Magic Memory
 
-AI photo restoration SaaS on the Next.js 16 App Router. A signed-in user uploads an old photo, GFPGAN on Replicate restores it, and a successful run costs one prepaid credit.
+AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Replicate restores it, and a successful run costs one prepaid credit. Next.js 16 App Router on a Cloudflare Worker (vinext), Clerk, Supabase, Stripe.
 
-## Data flow
+## Where things are
 
-- **Restore**: `components/restore/restore-uploader.tsx` → `POST /api/restore` (multipart, image held in memory) → Replicate (polled) → SQL function `deduct_credit_and_record_restoration` → Replicate output URL back to the browser
-- **Purchase**: `components/pricing/pricing-cards.tsx` → `POST /api/stripe/create-checkout` → Stripe Checkout → `POST /api/stripe/webhook` adds credits and records the purchase
-- **New user**: Clerk → `POST /api/clerk/webhook` creates the `users` row; `GET /api/credits` creates it as a fallback when the webhook has not landed
-- **Balance**: the header and the uploader read `GET /api/credits` through SWR
+- Restore: `components/restore/restore-uploader.tsx` → `POST /api/restore` (multipart, image held in memory) → Replicate (polled) → SQL function `deduct_credit_and_record_restoration` → Replicate output URL back to the browser.
+- Purchase: `components/pricing/pricing-cards.tsx` → `POST /api/stripe/create-checkout` → Stripe Checkout → `POST /api/stripe/webhook` adds credits and records the purchase.
+- New user: Clerk → `POST /api/clerk/webhook` creates the `users` row; `GET /api/credits` creates it as a fallback.
+- Balance: the header and the uploader share the SWR key `/api/credits`, so `mutate("/api/credits")` after anything that changes it.
+- `proxy.ts` is Next 16's middleware and guards only the `/restore` and `/profile` pages; each API route calls `auth()` itself.
+- Data access: `getSupabaseAdminClient()` (service role) and SQL functions, no ORM. The admin client bypasses row-level security, so the `users.clerk_user_id` filter in each route is the only access check. The client has no transactions: writes that land together are SQL functions called with `.rpc()`.
+- `scripts/`: the numbered SQL migrations (applied by hand) and `seo-audit.ts`.
+- Env vars: listed in `.env.example`, read from `process.env`. On the Worker a server-only name reaches `process.env` only when `cloudflare.config.ts` declares it (`bindings.secret()`).
+- Look and feel: the home page (`app/page.tsx`, `components/home/`) is the reference design. Colours are token classes from `app/globals.css`; light mode is a palette swap on `<html data-theme="light">`, so a new token goes in both blocks. `__tests__/theme/` guards colours and reduced motion.
+- Terms: `GLOSSARY.md`.
+- Before working on credits, `/api/restore`, Stripe or credit packs, read `.claude/docs/credits-and-billing.md`.
+- Before working on the Clerk webhook, `users` rows or route protection, read `.claude/docs/auth-and-users.md`.
+- Before changing the schema, SQL functions or migrations, read `.claude/docs/database.md`.
+- Before writing marketing copy or SEO pages, read `.agents/product-marketing-context.md`.
 
-## What the layout does not show
+## Run it
 
-- `proxy.ts` is Next 16's middleware; it guards the `/restore` and `/profile` pages only, so each API route calls `auth()` itself
-- Server data access goes through `getSupabaseAdminClient()` (service role) and SQL functions; there is no ORM
-- `scripts/` holds the numbered SQL migrations, applied by hand, plus the file-based `seo-audit.ts`
-- Redis (Upstash) only rate-limits `/api/restore`, and the route keeps working when Redis is down
-- Tests live in `__tests__/`, mirroring the source tree
-- `worker/index.ts` is the Worker entry: it wraps vinext's fetch handler with `@sentry/cloudflare`, and `instrumentation.ts` / `instrumentation-client.ts` report server and browser errors to Better Stack (README, Error tracking)
-- Env vars are listed in `.env.example` and read from `process.env`; there is no validation module. On the Worker a server-only name reaches `process.env` only when `cloudflare.config.ts` declares it (`bindings.secret()`), so a new name goes there too
+- `pnpm dev` at `localhost:3000`. Tests: `pnpm test:run` runs once (`pnpm test` is watch mode); they live in `__tests__/`, mirroring the source tree.
+- `pnpm seo:audit` audits the running dev server, so start `pnpm dev` first.
+- Redis (Upstash) only rate-limits `/api/restore`, and the route works without it.
 
-## Commands
+## Deploy
 
-pnpm only. Run tests once with `pnpm test:run` (`pnpm test` is watch mode). Before committing run `pnpm lint`, `pnpm type-check` and `pnpm test:run`, the three checks CI runs before its build step. CI also runs `pnpm build` on pull requests, with placeholder env values (see `.github/workflows/ci.yml`). `pnpm build` ignores type errors (`ignoreBuildErrors` in `next.config.mjs`), so it never replaces `pnpm type-check`. `pnpm test:coverage` prints line coverage (provider `@vitest/coverage-v8`).
+- Production is the Cloudflare Worker `magic-memory`. Merging to `main` deploys it once CI passes (`.github/workflows/deploy.yml`); there is no hand deploy.
+- Migrations are manual: the developer runs one on production before the code that needs it reaches `main`. The deploy stops when a `scripts/*.sql` file changed; the developer then uses Run workflow in the Actions tab (README, Deployment).
+- Logs: `npx wrangler tail magic-memory --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "Magic Memory (Cloudflare Worker)".
+- Errors: `worker/index.ts` wraps vinext's handler with `@sentry/cloudflare`, and `instrumentation.ts` / `instrumentation-client.ts` report server and browser errors to Better Stack (README, Error tracking).
 
-Production is the Cloudflare Worker `magic-memory`. Every merge to `main` deploys it automatically once CI passes (`.github/workflows/deploy.yml`), so the merge is the developer's yes and every PR must be safe to ship on its own. Never deploy by hand. Migrations stay manual: the developer runs a migration on production before merging code that needs it. The deploy stops when a `scripts/*.sql` file changed, and the developer then uses the manual run (Run workflow in the Actions tab; see README, Deployment).
+## Code
 
-Logs: `npx wrangler tail magic-memory --format pretty` streams live requests through the owner's `wrangler login`, so start it before the request you want to see. The last 3 days of production logs are in Better Stack Logs, source "Magic Memory (Cloudflare Worker)", which the Better Stack MCP can query.
-
-## Before working on
-
-- Any code (writing, editing or reviewing a diff) → read `CODING_STANDARDS.md`; every rule there applies
-- Credits, `/api/restore`, Stripe checkout or webhook, credit packs or prices → read `.claude/docs/credits-and-billing.md`
-- Clerk webhook, `users` rows or route protection → read `.claude/docs/auth-and-users.md`
-- Schema, SQL functions or migrations → read `.claude/docs/database.md`
-- Marketing copy or SEO pages → read `.agents/product-marketing-context.md` (its prices and free-credit claims are out of date; `lib/constants.ts` wins), then run `pnpm seo:audit`
-
-## Git
-
-- Commits: `type(scope): description`, lower case, e.g. `fix(header): show sign-in buttons while Clerk is loading`. Types in use: feat, fix, refactor, perf, chore, docs, test
-- Branches: `type/short-name` from `main` (`feat/darkroom-ui`, `chore/env-example-sync`), merged through a PR using `.github/pull_request_template.md`
-- If your change makes a line in these docs false, fix that line in the same PR.
-- Run `git reset --hard` or `git push --force` only when the developer asks for that exact command
-
-## Guardrails
-
-- Ask the developer before installing a dependency, running a migration against Supabase or editing a `.env*` file
-- Keep image bytes in memory: the privacy page promises we never store photos, so uploads and results stay out of Supabase Storage and every other store we own; the database holds metadata and the Replicate URL
-- Keep secrets server-side (`SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `REPLICATE_API_TOKEN`, `CLERK_SECRET_KEY`, webhook secrets); client code reads only `NEXT_PUBLIC_*`
-- Change a credit balance only through the paths in `.claude/docs/credits-and-billing.md`
-
-## Agent skills
-
-### Issue tracker
-
-Issues and specs are local markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default labels, recorded as a `Status:` line in each issue. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context. See `docs/agents/domain.md`.
+- Images live only in memory: the privacy page promises photos are never stored. The database holds metadata and the Replicate URL.
+- API responses are `{ success: true, data }` or `{ success: false, error }`, except `create-checkout`, which returns `{ success: true, url }` because `pricing-cards.tsx` reads `data.url`. Inputs go through Zod, or `parseRequestBody` in `lib/validations/utils.ts`. `/api/vitals` is the one anonymous route.
+- `logger` (`lib/logger.ts`) takes the context first; a raw `Error` under the `error` key serialises to `{}`, so pass `error.message`.
+- One-time setup runs in `useMountEffect` (`hooks/use-mount-effect.ts`).

@@ -1,19 +1,19 @@
 import fs from "fs";
 import path from "path";
 
-interface SEOCheck {
+type SEOCheck = {
   name: string;
   description: string;
   check: (content: string, filePath: string) => boolean;
   severity: "error" | "warning";
-}
+};
 
-interface AuditResult {
+type AuditResult = {
   file: string;
   passed: string[];
   failed: string[];
   warnings: string[];
-}
+};
 
 function pageMetadataCall(content: string): string | null {
   const start = content.indexOf("pageMetadata(");
@@ -121,7 +121,7 @@ const seoChecks: SEOCheck[] = [
     check: (content) => {
       const linkMatches = content.match(/<Link[^>]*>[^<]*<\/Link>/g) || [];
       const emptyLinks = linkMatches.filter(
-        (link) => link.includes("></Link>") && !link.includes("aria-label")
+        (link) => link.includes("></Link>") && !link.includes("aria-label"),
       );
       return emptyLinks.length === 0;
     },
@@ -161,7 +161,7 @@ const seoChecks: SEOCheck[] = [
         (btn) =>
           btn.includes("router.push") ||
           btn.includes("navigate") ||
-          btn.includes("window.location")
+          btn.includes("window.location"),
       );
       return !hasNavigationButtons;
     },
@@ -216,7 +216,13 @@ function auditFile(filePath: string): AuditResult | null {
   return result;
 }
 
-function findPages({ dir, pages = [] }: { dir: string; pages?: string[] }): string[] {
+function findPages({
+  dir,
+  pages = [],
+}: {
+  dir: string;
+  pages?: string[];
+}): string[] {
   const files = fs.readdirSync(dir);
 
   for (const file of files) {
