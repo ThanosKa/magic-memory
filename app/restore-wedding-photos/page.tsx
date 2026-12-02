@@ -133,6 +133,10 @@ export default function RestoreWeddingPhotosPage() {
             { href: "/restore-old-photos", label: "Restore Old Photos" },
             { href: "/restore-family-photos", label: "Restore Family Photos" },
             { href: "/restore-faded-photos", label: "Fix Faded Photos" },
+            {
+              href: "/blog/restore-old-family-photos-tips",
+              label: "Family Photo Tips (Guide)",
+            },
           ]}
         />
 

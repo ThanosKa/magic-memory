@@ -159,6 +159,10 @@ export default function RestoreDamagedPhotosPage() {
             { href: "/restore-old-photos", label: "Restore Old Photos" },
             { href: "/restore-faded-photos", label: "Fix Faded Photos" },
             { href: "/fix-blurry-photos", label: "Fix Blurry Photos" },
+            {
+              href: "/blog/photo-restoration-before-after",
+              label: "Before and After Examples",
+            },
           ]}
         />
 

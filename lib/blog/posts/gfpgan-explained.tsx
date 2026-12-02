@@ -31,6 +31,38 @@ export function GFPGANExplainedContent() {
         knowledge to reconstruct degraded faces.
       </p>
 
+      <h2>How to Use GFPGAN</h2>
+      <p>There are three ways to run GFPGAN on your own photos:</p>
+      <ul>
+        <li>
+          <strong>Run it yourself.</strong> Clone the{" "}
+          <a
+            href="https://github.com/TencentARC/GFPGAN"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            TencentARC/GFPGAN
+          </a>{" "}
+          repository. The README asks for Python 3.7 or newer and PyTorch 1.7 or
+          newer; an NVIDIA GPU with CUDA is optional. A typical command is{" "}
+          <code>
+            python inference_gfpgan.py -i inputs/whole_imgs -o results -v 1.3 -s
+            2
+          </code>
+          , where <code>-v</code> picks the model version and <code>-s</code>{" "}
+          the upscaling factor.
+        </li>
+        <li>
+          <strong>Call a hosted model.</strong> The README links online demos on
+          Replicate and Hugging Face, so you can try it in a browser or through
+          an API without installing anything.
+        </li>
+        <li>
+          <strong>Use an app built on it.</strong> Magic Memory runs GFPGAN for
+          you: upload a photo, get the restored version back, no setup.
+        </li>
+      </ul>
+
       <h2>How GFPGAN Works (Plain English)</h2>
       <p>GFPGAN&apos;s architecture has two components working together:</p>
 
@@ -78,8 +110,8 @@ export function GFPGANExplainedContent() {
           blur and noise common in vintage and old photos
         </li>
         <li>
-          <strong>Speed:</strong> Processes a photo in seconds on a cloud GPU —
-          suitable for consumer applications
+          <strong>Speed:</strong> Runs on a cloud GPU rather than on your own
+          machine, which is what makes it practical for a web app
         </li>
         <li>
           <strong>Blind restoration:</strong> Works without knowing the specific
@@ -137,38 +169,6 @@ export function GFPGANExplainedContent() {
         <li>The output is returned to you, usually in under a minute</li>
         <li>Your original photo is not retained after processing</li>
       </ol>
-
-      <h2>How to Use GFPGAN</h2>
-      <p>There are three ways to run GFPGAN on your own photos:</p>
-      <ul>
-        <li>
-          <strong>Run it yourself.</strong> Clone the{" "}
-          <a
-            href="https://github.com/TencentARC/GFPGAN"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            TencentARC/GFPGAN
-          </a>{" "}
-          repository. The README asks for Python 3.7 or newer and PyTorch 1.7 or
-          newer; an NVIDIA GPU with CUDA is optional. A typical command is{" "}
-          <code>
-            python inference_gfpgan.py -i inputs/whole_imgs -o results -v 1.3 -s
-            2
-          </code>
-          , where <code>-v</code> picks the model version and <code>-s</code>{" "}
-          the upscaling factor.
-        </li>
-        <li>
-          <strong>Call a hosted model.</strong> The README links online demos on
-          Replicate and Hugging Face, so you can try it in a browser or through
-          an API without installing anything.
-        </li>
-        <li>
-          <strong>Use an app built on it.</strong> Magic Memory runs GFPGAN for
-          you: upload a photo, get the restored version back, no setup.
-        </li>
-      </ul>
 
       <h2>GFPGAN Versions: 1.2, 1.3 and 1.4</h2>
       <p>

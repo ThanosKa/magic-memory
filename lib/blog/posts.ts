@@ -31,12 +31,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "gfpgan-explained",
-    title: "GFPGAN Explained: How It Works and How to Use It",
+    title: "GFPGAN Guide: How It Works and How to Run It",
     description:
-      "GFPGAN is Tencent ARC's open-source face restoration model. How it works in plain English, its versions, how to run it yourself, and the settings we use.",
+      "GFPGAN is Tencent ARC's open-source face restoration model. Three ways to run it (GitHub, hosted demo, app), how it works, and versions 1.2 to 1.4.",
     date: "February 23, 2026",
     datePublished: "2026-02-23",
-    dateModified: "2026-11-20",
+    dateModified: "2026-11-30",
     readingTime: 7,
   },
   {

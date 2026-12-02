@@ -221,6 +221,20 @@ export function HowToRestoreOldPhotosContent() {
             className="text-primary hover:underline"
           >
             What is GFPGAN?
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/blog/restore-old-family-photos-tips"
+            className="text-primary hover:underline"
+          >
+            Family Photo Restoration Tips
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/blog/photo-restoration-before-after"
+            className="text-primary hover:underline"
+          >
+            Before and After Examples
           </Link>
         </p>
       </div>

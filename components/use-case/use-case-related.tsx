@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/page-container";
+import { cn } from "@/lib/utils";
 
 type UseCaseRelatedProps = {
   links: { href: string; label: string }[];
@@ -17,7 +18,12 @@ export function UseCaseRelated({
           <h2 className="font-serif text-[clamp(1.75rem,2.8vw,2.25rem)] leading-[1.1] tracking-[-0.01em] text-paper">
             {title}
           </h2>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <div
+            className={cn(
+              "mt-8 grid gap-3",
+              links.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3",
+            )}
+          >
             {links.map((link) => (
               <Link
                 key={link.href}

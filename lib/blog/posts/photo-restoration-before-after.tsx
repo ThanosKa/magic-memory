@@ -226,6 +226,20 @@ export function PhotoRestorationBeforeAfterContent() {
             className="text-primary hover:underline"
           >
             AI Portrait Restoration
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/blog/how-to-restore-old-photos"
+            className="text-primary hover:underline"
+          >
+            How to Restore Old Photos
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/enhance-old-photos"
+            className="text-primary hover:underline"
+          >
+            Enhance Old Photos
           </Link>
         </p>
       </div>
