@@ -1,0 +1,12 @@
+nodeLinker: hoisted
+
+# Packages whose install scripts may run. Everything else is denied.
+allowBuilds:
+  "@clerk/shared": false
+  "@tailwindcss/oxide": false
+  msw: false
+  sharp: false
+  workerd: true
+
+patchedDependencies:
+  vinext@1.4.4: patches/vinext@1.4.4.patch

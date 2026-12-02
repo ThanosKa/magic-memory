@@ -133,8 +133,8 @@ Quick preview of the flow: upload → Replicate GFPGAN → credit deduction → 
 
 ### Prerequisites
 
-- Node.js `^22.23` or `^24.22` (the vinext build and `cf` need it; `next dev` and `next build` also run on Node 20)
-- pnpm
+- Node.js 26, the version in `.nvmrc` (the vinext build and `cf` need Node 22.23 or newer)
+- pnpm, the version in `packageManager` in `package.json`
 - Accounts: Clerk, Supabase, Stripe, Replicate, Upstash Redis
 
 ### Installation
@@ -230,7 +230,7 @@ magic-memory/
 
 magic-memory.dev runs on Cloudflare Workers through [vinext](https://github.com/cloudflare/vinext). `cloudflare.config.ts` is the source of truth for the Worker.
 
-1. Use Node `^22.23` or `^24.22`, and sign in with `pnpm exec cf auth login`.
+1. Use Node 26 (`.nvmrc`), and sign in with `pnpm exec cf auth login`.
 2. Put production values in `.env.production.local`. `vite build` reads the `NEXT_PUBLIC_*` values from it.
 3. Upload every other value as a Worker secret. Each name must be listed as `bindings.secret()` in `cloudflare.config.ts`, or the app will not see it.
 4. To deploy by hand, run `pnpm build:vinext`, then `pnpm exec cf deploy --prebuilt`.
@@ -272,7 +272,7 @@ Uptime is public at [thanoska.betteruptime.com](https://thanoska.betteruptime.co
 
 ## CI
 
-`.github/workflows/ci.yml` runs two jobs. On Node 20: lint, format check, typecheck, Vitest and the Next.js build. On Node 24: Vitest and `pnpm build:vinext`, the build that production runs. Neither job deploys; `deploy.yml` does that after they pass.
+`.github/workflows/ci.yml` runs two jobs. Both on Node 26 from `.nvmrc`. First job: lint, format check, typecheck, Vitest and the Next.js build. Second job: Vitest and `pnpm build:vinext`, the build that production runs. Neither job deploys; `deploy.yml` does that after they pass.
 
 ## Contributing
 
