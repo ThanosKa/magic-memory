@@ -175,8 +175,9 @@ pnpm dev
 - `pnpm lint` — Oxlint quality gate (`pnpm lint:fix` fixes what it can).
 - `pnpm format:check` — oxfmt check (`pnpm format` writes).
 - `pnpm typecheck` — TypeScript without emit.
-- `pnpm test:run` — Vitest suite used in CI.
+- `pnpm test` — Vitest suite, runs once (`pnpm test:watch` for watch mode).
 - `pnpm test:coverage` — Vitest with coverage.
+- `pnpm check` — lint, format check, typecheck and tests in one go, stopping at the first failure. The `.githooks/pre-push` hook runs it before every push (`pnpm install` turns the hook on; `git push --no-verify` skips it).
 
 ### SEO Check
 
@@ -237,7 +238,7 @@ magic-memory.dev runs on Cloudflare Workers through [vinext](https://github.com/
 
 The port changed a few versions on purpose: `vinext init` moved React and React DOM to 19.3.1 and `@vitejs/plugin-react` to 6, and Vitest had to follow to 4.1 to share Vite 8. `patches/vinext@1.4.4.patch` gives `fill` images a `srcset`.
 
-Merging to `main` updates the Worker: `.github/workflows/deploy.yml` builds and deploys once CI passes on `main`. It needs the repo secret `CLOUDFLARE_API_TOKEN` and the repo variables `CLOUDFLARE_ACCOUNT_ID` and `NEXT_PUBLIC_*`; Worker secrets stay on the Worker. If a merge changes `scripts/*.sql`, the deploy stops: apply the migration, then press Run workflow in the Actions tab.
+Merging to `main` updates the Worker: `.github/workflows/deploy.yml` builds and deploys on every push to `main`, without running CI again. It needs the repo secret `CLOUDFLARE_API_TOKEN` and the repo variables `CLOUDFLARE_ACCOUNT_ID` and `NEXT_PUBLIC_*`; Worker secrets stay on the Worker. If a merge changes `scripts/*.sql`, the deploy stops: apply the migration, then press Run workflow in the Actions tab.
 
 ### Preview the Worker build locally
 
@@ -272,7 +273,7 @@ Uptime is public at [thanoska.betteruptime.com](https://thanoska.betteruptime.co
 
 ## CI
 
-`.github/workflows/ci.yml` runs two jobs. Both on Node 26 from `.nvmrc`. First job: lint, format check, typecheck, Vitest and the Next.js build. Second job: Vitest and `pnpm build:vinext`, the build that production runs. Neither job deploys; `deploy.yml` does that after they pass.
+`.github/workflows/ci.yml` runs on pull requests only, on Node 26 from `.nvmrc`. A PR into `dev` runs the fast job: lint, format check and typecheck. A PR into `main` runs the full job: lint, format check, typecheck, Vitest, the Next.js build and `pnpm build:vinext`, the build that production runs. Nothing runs on a push, and a newer run on the same PR cancels the older one. `[skip ci]` in the head commit skips a run. CI never deploys; `deploy.yml` does that on the push to `main`.
 
 ## Contributing
 
