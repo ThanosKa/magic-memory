@@ -8,6 +8,7 @@
     "typeAware": true
   },
   "rules": {
+    "no-empty": "error",
     "typescript/no-misused-promises": "error",
     "typescript/no-deprecated": "error",
     "typescript/only-throw-error": "error",
@@ -26,7 +27,7 @@
       "files": [
         "**/*.{test,spec}.{js,jsx,ts,tsx,mjs,mts}",
         "**/__tests__/**",
-        "{test,tests,e2e}/**",
+        "**/{test,tests,e2e}/**",
         "**/{vitest,jest,playwright}.setup.{js,ts}"
       ],
       "rules": {
