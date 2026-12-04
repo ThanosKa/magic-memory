@@ -249,7 +249,7 @@ pnpm build:vinext
 pnpm start:vinext
 ```
 
-`pnpm build` and `pnpm start` still run the plain Next.js build. Production does not use it; it stays only while the Vercel project is the way back.
+`pnpm build` and `pnpm start` still run the plain Next.js build. Production does not use it; CI runs it on pull requests into `main` (see CI).
 
 ### Error tracking
 
