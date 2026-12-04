@@ -21,13 +21,15 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 
 ## Run it
 
-- `pnpm dev` at `localhost:3000`. Tests: `pnpm test:run` runs once (`pnpm test` is watch mode); they live in `__tests__/`, mirroring the source tree.
+- `pnpm dev` at `localhost:3000`. Tests: `pnpm test` runs once (`pnpm test:watch` is watch mode); they live in `__tests__/`, mirroring the source tree.
+- Done means `pnpm check` passes (lint, format check, typecheck, tests). The `.githooks/pre-push` hook runs it before every push; `pnpm install` turns the hook on.
+- CI (`.github/workflows/ci.yml`): a PR into `dev` runs lint, format check and typecheck; a PR into `main` runs the `check` steps, `pnpm build` and `pnpm build:vinext`. Nothing runs on a push.
 - `pnpm seo:audit` audits the running dev server, so start `pnpm dev` first.
 - Redis (Upstash) only rate-limits `/api/restore`, and the route works without it.
 
 ## Deploy
 
-- Production is the Cloudflare Worker `magic-memory`. Merging to `main` deploys it once CI passes (`.github/workflows/deploy.yml`); there is no hand deploy.
+- Production is the Cloudflare Worker `magic-memory`. Every push to `main` deploys it (`.github/workflows/deploy.yml`) without running CI again; there is no hand deploy.
 - Migrations are manual: the developer runs one on production before the code that needs it reaches `main`. The deploy stops when a `scripts/*.sql` file changed; the developer then uses Run workflow in the Actions tab (README, Deployment).
 - Logs: `npx wrangler tail magic-memory --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "Magic Memory (Cloudflare Worker)".
 - Errors: `worker/index.ts` wraps vinext's handler with `@sentry/cloudflare`, and `instrumentation.ts` / `instrumentation-client.ts` report server and browser errors to Better Stack (README, Error tracking).

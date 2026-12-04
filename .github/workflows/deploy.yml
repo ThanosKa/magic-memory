@@ -1,11 +1,10 @@
 name: Deploy
 
-# Puts main on the Cloudflare Worker after CI passes on it.
+# Puts main on the Cloudflare Worker on every push to main. CI does not run again here:
+# the full checks ran on the PR into main.
 # "Run workflow" in the Actions tab deploys main by hand and skips the database check.
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -20,7 +19,6 @@ permissions:
 jobs:
   deploy:
     name: Deploy to Cloudflare Workers
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -37,19 +35,19 @@ jobs:
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SENTRY_ENVIRONMENT: production
-      NEXT_PUBLIC_SENTRY_RELEASE: ${{ github.event.workflow_run.head_sha || github.sha }}
+      NEXT_PUBLIC_SENTRY_RELEASE: ${{ github.sha }}
 
     steps:
-      - name: Checkout the commit CI passed on
+      - name: Checkout the pushed commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       # Migrations are applied by hand and must land before the code that needs them.
       # Compares with the last successful deploy, so it keeps stopping until a manual run.
       - name: Stop if a database migration is waiting
-        if: ${{ github.event_name == 'workflow_run' }}
+        if: ${{ github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -37,14 +37,11 @@ Run locally:
 pnpm dev
 ```
 
-Quality gates (run before pushing):
+Quality gates: `pnpm check` runs lint, format check, typecheck and tests. The pre-push hook in `.githooks/` runs it before every push (`pnpm install` turns it on). Before a PR into `main`, also run:
 
 ```bash
-pnpm lint
-pnpm format:check
-pnpm typecheck
-pnpm test:run
 pnpm build
+pnpm build:vinext
 ```
 
 For SEO checks:
@@ -66,7 +63,7 @@ pnpm run seo:audit
 
 - Fill out the PR template with summary, testing, and screenshots if UI changes.
 - Link related issues and note breaking changes.
-- Ensure CI passes (lint, format check, typecheck, tests, build).
+- Ensure CI passes: lint, format check and typecheck on a PR into `dev`; those plus tests and both builds on a PR into `main`.
 - Request review once ready; convert to draft if still in progress.
 
 ## Filing issues

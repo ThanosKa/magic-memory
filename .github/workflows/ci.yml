@@ -1,32 +1,65 @@
 name: CI
 
+# PR into dev: the fast job (lint, format check, typecheck).
+# PR into main: the full job (`pnpm check` steps, the Next.js build and the vinext build).
+# Nothing runs on a push; deploy.yml handles main. `[skip ci]` in the head commit skips a run.
 on:
-  push:
-    branches: ["main", "dev"]
   pull_request:
     branches: ["main", "dev"]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-and-test:
-    name: Build and Test
+  fast:
+    name: Lint, Format and Typecheck
+    if: ${{ github.base_ref == 'dev' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
-      SKIP_ENV_VALIDATION: "true"
       NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Format Check
+        run: pnpm run format:check
+
+      - name: Type Check
+        run: pnpm run typecheck
+
+  full:
+    name: Check and Build
+    if: ${{ github.base_ref == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholders so the build can inline NEXT_PUBLIC_* values. Not real credentials.
       NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "dummy-key"
-      SUPABASE_SERVICE_ROLE_KEY: "dummy-key"
-      SUPABASE_DB_URL: "postgresql://postgres:postgres@localhost:5432/postgres"
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS5jb20k"
-      CLERK_SECRET_KEY: "sk_test_Y2xlcmsuZXhhbXBsZS5jb20k"
       NEXT_PUBLIC_APP_URL: "http://localhost:3000"
-      STRIPE_SECRET_KEY: "sk_test_dummy"
-      STRIPE_WEBHOOK_SECRET: "whsec_dummy"
       NEXT_PUBLIC_STRIPE_PRICE_STARTER: "price_dummy_starter"
       NEXT_PUBLIC_STRIPE_PRICE_GROWTH: "price_dummy_growth"
       NEXT_PUBLIC_STRIPE_PRICE_PREMIUM: "price_dummy_premium"
-      OPENROUTER_API_KEY: "dummy-key"
-      REPLICATE_API_TOKEN: "dummy-key"
 
     steps:
       - name: Checkout repository
@@ -61,6 +94,14 @@ jobs:
         env:
           # Placeholders so `next build` can evaluate modules that read env
           # vars at import time. Not real credentials.
+          SKIP_ENV_VALIDATION: "true"
+          SUPABASE_SERVICE_ROLE_KEY: "dummy-key"
+          SUPABASE_DB_URL: "postgresql://postgres:postgres@localhost:5432/postgres"
+          CLERK_SECRET_KEY: "sk_test_Y2xlcmsuZXhhbXBsZS5jb20k"
+          STRIPE_SECRET_KEY: "sk_test_dummy"
+          STRIPE_WEBHOOK_SECRET: "whsec_dummy"
+          OPENROUTER_API_KEY: "dummy-key"
+          REPLICATE_API_TOKEN: "dummy-key"
           LOG_LEVEL: warn
           CLERK_WEBHOOK_SECRET: whsec_ci_placeholder
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_placeholder
@@ -68,42 +109,10 @@ jobs:
           UPSTASH_REDIS_REST_TOKEN: ci-placeholder-token
           RESEND_API_KEY: re_ci_placeholder
 
-  # Production runs the vinext build on Cloudflare Workers, which needs
-  # Node 22.23 or newer (Node 26 from .nvmrc). This job builds and tests what `cf deploy` ships.
-  workers-build:
-    name: Workers Build and Test
-    runs-on: ubuntu-latest
-    env:
-      NEXT_TELEMETRY_DISABLED: "1"
-      # Keep the Cloudflare Vite plugin off the account: no remote bindings in CI.
-      CLOUDFLARE_VITE_FORCE_LOCAL: "true"
-      # Placeholders so `vite build` can inline NEXT_PUBLIC_* values. Not real credentials.
-      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: "dummy-key"
-      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS5jb20k"
-      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
-      NEXT_PUBLIC_STRIPE_PRICE_STARTER: "price_dummy_starter"
-      NEXT_PUBLIC_STRIPE_PRICE_GROWTH: "price_dummy_growth"
-      NEXT_PUBLIC_STRIPE_PRICE_PREMIUM: "price_dummy_premium"
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Run Tests
-        run: pnpm run test:run
-
+      # Production runs the vinext build on Cloudflare Workers (Node 26 from .nvmrc).
+      # This is the build that `cf deploy` ships.
       - name: Build for Workers
         run: pnpm run build:vinext
+        env:
+          # Keep the Cloudflare Vite plugin off the account: no remote bindings in CI.
+          CLOUDFLARE_VITE_FORCE_LOCAL: "true"

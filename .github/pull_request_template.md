@@ -2,10 +2,7 @@
 
 ## Testing
 
-- [ ] pnpm lint
-- [ ] pnpm format:check
-- [ ] pnpm typecheck
-- [ ] pnpm test:run
+- [ ] pnpm check (lint, format check, typecheck, tests)
 - [ ] pnpm build
 
 ## Screenshots (if UI changes)
