@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/for/photographers",
   title: "AI Photo Restoration for Photographers — Fix Old Client Photos",
   description:
-    "Restore old and degraded client photos with GFPGAN AI. Magic Memory helps photographers rescue blurry portraits, fix damaged prints, and deliver restored versions to clients. No subscription.",
+    "Restore old client photos with GFPGAN AI. Magic Memory helps photographers rescue blurry portraits and deliver restored versions. No subscription.",
   social: {
     title: "AI Photo Restoration for Photographers — Fix Old Client Photos",
     description:

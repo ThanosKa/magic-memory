@@ -1669,7 +1669,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/for/genealogists",
       },
-      "description": "Restore old ancestor photos for genealogy research. Magic Memory uses GFPGAN AI to sharpen faces in degraded historical photos. One-time credits, no subscription. Put clear faces to the names in your family tree.",
+      "description": "Restore old ancestor photos for genealogy. Magic Memory uses GFPGAN AI to sharpen faces in degraded historical photos. One-time credits, no subscription.",
       "openGraph": {
         "description": "Restore old ancestor photos for family tree research. GFPGAN AI sharpens faces in degraded historical photos in seconds.",
         "images": [
@@ -1759,7 +1759,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/for/photographers",
       },
-      "description": "Restore old and degraded client photos with GFPGAN AI. Magic Memory helps photographers rescue blurry portraits, fix damaged prints, and deliver restored versions to clients. No subscription.",
+      "description": "Restore old client photos with GFPGAN AI. Magic Memory helps photographers rescue blurry portraits and deliver restored versions. No subscription.",
       "openGraph": {
         "description": "Restore old client photos with GFPGAN AI. Fix blurry portraits and damaged prints in seconds.",
         "images": [
@@ -1849,7 +1849,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/for/real-estate",
       },
-      "description": "Enhance real estate listing photos with AI. Magic Memory uses GFPGAN to sharpen faces in agent headshots and team photos. Improve photo quality for property listings, agent profiles, and marketing materials.",
+      "description": "Magic Memory uses GFPGAN to sharpen faces in real estate agent headshots and team photos for listings and agent profiles. It targets faces, not interiors.",
       "openGraph": {
         "description": "Enhance agent headshots and team photos for real estate listings with GFPGAN AI.",
         "images": [
@@ -1945,7 +1945,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/glossary/ai-photo-enhancement",
       },
-      "description": "AI photo enhancement uses neural networks to automatically improve photo quality — fixing blur, noise, low resolution, and color issues. Learn how it works, which models power it, and how it compares to manual editing.",
+      "description": "AI photo enhancement uses neural networks to fix blur, noise, low resolution and color. Learn how it works and how it compares to manual editing.",
       "openGraph": {
         "description": "Learn how AI photo enhancement uses neural networks to fix blur, noise, and low resolution in photographs automatically.",
         "images": [
@@ -2041,7 +2041,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/glossary/face-restoration",
       },
-      "description": "Face restoration is the process of recovering facial detail in degraded photos using AI. Learn how models like GFPGAN detect, restore, and enhance faces in old and blurry photographs.",
+      "description": "Face restoration recovers facial detail in degraded photos using AI. Learn how models like GFPGAN detect and restore faces in old and blurry photographs.",
       "openGraph": {
         "description": "Learn how AI face restoration recovers facial detail in old, blurry, and damaged photographs using models like GFPGAN.",
         "images": [
@@ -2233,7 +2233,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/glossary/image-upscaling",
       },
-      "description": "Image upscaling increases the resolution of a photo by adding new pixels using AI. Learn how super-resolution models like Real-ESRGAN work, when to use upscaling vs face restoration, and which tools deliver the best results.",
+      "description": "Image upscaling raises a photo's resolution by adding pixels with AI. Learn how super-resolution models like Real-ESRGAN work and when to restore faces instead.",
       "openGraph": {
         "description": "Learn how AI image upscaling increases photo resolution by generating new detail using neural networks.",
         "images": [
@@ -3810,7 +3810,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/vs/myheritage",
       },
-      "description": "Compare Magic Memory and MyHeritage Photo Enhancer for AI photo restoration. Magic Memory is a standalone tool from €9.99. MyHeritage Photo Enhancer comes with a recurring Photo subscription. See which fits your needs.",
+      "description": "Magic Memory vs MyHeritage Photo Enhancer: a standalone tool from €9.99 versus a recurring MyHeritage Photo subscription. See which fits your needs.",
       "openGraph": {
         "description": "Standalone AI photo restoration vs genealogy-bundled enhancer. Compare pricing, features, and privacy.",
         "images": [
@@ -4014,7 +4014,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/vs/vanceai",
       },
-      "description": "Compare Magic Memory and VanceAI for AI photo restoration. Magic Memory offers one-click restoration from €9.99. VanceAI is a professional suite with batch processing. See which tool fits your workflow.",
+      "description": "Magic Memory vs VanceAI: one-click photo restoration from €9.99 compared with a professional image suite with batch processing. See which fits your workflow.",
       "openGraph": {
         "description": "One-click AI photo restoration vs professional image suite. Compare pricing, ease of use, and features.",
         "images": [

@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/for/genealogists",
   title: "AI Photo Restoration for Genealogists — Restore Ancestor Photos",
   description:
-    "Restore old ancestor photos for genealogy research. Magic Memory uses GFPGAN AI to sharpen faces in degraded historical photos. One-time credits, no subscription. Put clear faces to the names in your family tree.",
+    "Restore old ancestor photos for genealogy. Magic Memory uses GFPGAN AI to sharpen faces in degraded historical photos. One-time credits, no subscription.",
   social: {
     title: "AI Photo Restoration for Genealogists — Restore Ancestor Photos",
     description:
