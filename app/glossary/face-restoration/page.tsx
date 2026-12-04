@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/glossary/face-restoration",
   title: "What Is Face Restoration? AI-Powered Face Enhancement Explained",
   description:
-    "Face restoration is the process of recovering facial detail in degraded photos using AI. Learn how models like GFPGAN detect, restore, and enhance faces in old and blurry photographs.",
+    "Face restoration recovers facial detail in degraded photos using AI. Learn how models like GFPGAN detect and restore faces in old and blurry photographs.",
   social: {
     title: "What Is Face Restoration? AI-Powered Face Enhancement Explained",
     description:

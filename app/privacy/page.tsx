@@ -7,7 +7,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how Magic Memory handles your data. We process photos in memory using GFPGAN AI, never store your images on our servers, and use only essential cookies. Your privacy is our priority.",
+    "How Magic Memory handles your data: photos are processed in memory with GFPGAN AI and never stored on our servers, and we use only essential cookies.",
   alternates: {
     canonical: getCanonicalUrl("/privacy"),
   },
