@@ -8,9 +8,9 @@ import { PlanCell, PlanGrid } from "@/components/pricing/plan-grid";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  CREDIT_PACKAGES,
-  isPackageType,
-  type PackageType,
+  CREDIT_PACKS,
+  isCreditPackName,
+  type CreditPackName,
 } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { checkoutReplySchema } from "@/lib/validations/replies";
@@ -57,7 +57,7 @@ function FeatureList({
   );
 }
 
-async function startCheckout(packageType: PackageType) {
+async function startCheckout(packageType: CreditPackName) {
   try {
     const response = await fetch("/api/stripe/create-checkout", {
       method: "POST",
@@ -79,10 +79,10 @@ async function startCheckout(packageType: PackageType) {
 }
 
 export function PricingCards({ isSignedIn }: PricingCardsProps) {
-  const [loading, setLoading] = useState<PackageType | null>(null);
+  const [loading, setLoading] = useState<CreditPackName | null>(null);
   const { isLoaded } = useUser();
 
-  const handlePurchase = async (packageType: PackageType) => {
+  const handlePurchase = async (packageType: CreditPackName) => {
     if (!isSignedIn) return;
 
     setLoading(packageType);
@@ -90,14 +90,14 @@ export function PricingCards({ isSignedIn }: PricingCardsProps) {
     setLoading(null);
   };
 
-  const packages = Object.keys(CREDIT_PACKAGES)
-    .filter(isPackageType)
-    .map((key) => [key, CREDIT_PACKAGES[key]] as const);
+  const packs = Object.keys(CREDIT_PACKS)
+    .filter(isCreditPackName)
+    .map((key) => [key, CREDIT_PACKS[key]] as const);
 
   return (
     <div>
       <PlanGrid>
-        {packages.map(([key, pkg], i) => (
+        {packs.map(([key, pkg], i) => (
           <PlanCell key={key} index={i} popular={pkg.popular}>
             <div className="flex h-6 items-center justify-between gap-3">
               <h3

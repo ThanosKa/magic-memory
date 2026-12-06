@@ -1,9 +1,9 @@
 import { z } from "zod";
 import type Stripe from "stripe";
 import {
-  CREDIT_PACKAGES,
-  isPackageType,
-  type PackageType,
+  CREDIT_PACKS,
+  isCreditPackName,
+  type CreditPackName,
 } from "@/lib/constants";
 
 const stripeMetadataSchema = z.object({
@@ -57,8 +57,8 @@ export type PurchaseVerdict =
         stripePaymentId: string;
         credits: number;
         amountPaid: number;
-        packageType: PackageType;
-        packageName: string;
+        packageType: CreditPackName;
+        packName: string;
       };
       creditsMismatch?: { metadataCredits: number; packCredits: number };
     }
@@ -68,17 +68,17 @@ export type PurchaseVerdict =
       logContext: Record<string, unknown>;
     };
 
-type PackageTable = Record<
+type CreditPackTable = Record<
   string,
   { name: string; credits: number; price: number; priceId: string } | undefined
 >;
 
 export function verifyCheckoutSession({
   session,
-  packages = CREDIT_PACKAGES,
+  packs = CREDIT_PACKS,
 }: {
   session: Stripe.Checkout.Session;
-  packages?: PackageTable;
+  packs?: CreditPackTable;
 }): PurchaseVerdict {
   const parseResult = stripeMetadataSchema.safeParse(session.metadata || {});
 
@@ -117,9 +117,9 @@ export function verifyCheckoutSession({
     };
   }
 
-  const pkg = packages[packageType];
+  const pkg = packs[packageType];
 
-  if (!pkg || !isPackageType(packageType)) {
+  if (!pkg || !isCreditPackName(packageType)) {
     return {
       ok: false,
       reason: "unknown_package",
@@ -137,13 +137,13 @@ export function verifyCheckoutSession({
 
   const amountSubtotal = session.amount_subtotal ?? session.amount_total;
 
-  const subtotalMatchesPackage = amountSubtotal === pkg.price;
-  const totalWithDiscountMatchesPackage =
+  const subtotalMatchesPack = amountSubtotal === pkg.price;
+  const totalWithDiscountMatchesPack =
     amountSubtotal && amountDiscount
       ? amountTotal + amountDiscount === pkg.price
       : false;
 
-  if (!subtotalMatchesPackage && !totalWithDiscountMatchesPackage) {
+  if (!subtotalMatchesPack && !totalWithDiscountMatchesPack) {
     return {
       ok: false,
       reason: "amount_mismatch",
@@ -175,7 +175,7 @@ export function verifyCheckoutSession({
       credits: metadataCredits,
       amountPaid: amountTotal,
       packageType,
-      packageName: pkg.name,
+      packName: pkg.name,
     },
     ...(metadataCredits !== pkg.credits && {
       creditsMismatch: { metadataCredits, packCredits: pkg.credits },

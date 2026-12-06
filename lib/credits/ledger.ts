@@ -41,7 +41,7 @@ export type RestorationToCharge = {
 
 const creditRowSchema = z.object({ paid_credits: z.number() });
 
-const deductRowSchema = z.object({
+const chargeRowSchema = z.object({
   success: z.boolean(),
   restoration_id: z.string().nullable(),
   remaining_paid_credits: z.number(),
@@ -128,7 +128,7 @@ export function createCreditLedger(
           return dbError(error);
         }
 
-        const row = deductRowSchema.safeParse(firstRow(data));
+        const row = chargeRowSchema.safeParse(firstRow(data));
         if (!row.success)
           return dbError(
             "deduct_credit_and_record_restoration returned no row",

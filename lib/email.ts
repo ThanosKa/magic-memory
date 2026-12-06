@@ -44,20 +44,20 @@ export async function sendWelcomeEmail({
 export async function sendPurchaseEmail({
   to,
   name,
-  packageName,
+  packName,
   credits,
 }: {
   to: string;
   name: string | null;
-  packageName: string;
+  packName: string;
   credits: number;
 }) {
   try {
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to,
-      subject: `Your ${packageName} pack is ready — ${credits} credits added`,
-      html: buildPurchaseHtml({ name, packageName, credits }),
+      subject: `Your ${packName} pack is ready — ${credits} credits added`,
+      html: buildPurchaseHtml({ name, packName, credits }),
     });
 
     if (error) {
@@ -65,7 +65,7 @@ export async function sendPurchaseEmail({
       return false;
     }
 
-    logger.info({ to, packageName, credits }, "Purchase email sent");
+    logger.info({ to, packName, credits }, "Purchase email sent");
     return true;
   } catch (err) {
     logger.error(
@@ -211,11 +211,11 @@ function buildWelcomeHtml(name: string | null): string {
 
 function buildPurchaseHtml({
   name,
-  packageName,
+  packName,
   credits,
 }: {
   name: string | null;
-  packageName: string;
+  packName: string;
   credits: number;
 }): string {
   const firstName = firstNameOf(name);
@@ -229,7 +229,7 @@ function buildPurchaseHtml({
       <tr>
         <td style="padding:10px 22px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-            ${receiptRow({ name: "Pack", value: escapeHtml(packageName), isLast: false })}
+            ${receiptRow({ name: "Pack", value: escapeHtml(packName), isLast: false })}
             ${receiptRow({ name: "Credits added", value: `${credits} restorations`, isLast: true })}
           </table>
         </td>

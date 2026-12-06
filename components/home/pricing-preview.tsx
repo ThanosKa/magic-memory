@@ -4,10 +4,10 @@ import { StackedSection } from "@/components/layout/stacked-section";
 import { SectionColumns } from "@/components/layout/section-columns";
 import { SectionLabel } from "@/components/layout/section-label";
 import { PlanCell, PlanGrid } from "@/components/pricing/plan-grid";
-import { CREDIT_PACKAGES, perPhotoPrice } from "@/lib/constants";
+import { CREDIT_PACKS, perPhotoPrice } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const PLANS = Object.values(CREDIT_PACKAGES).map((pkg) => ({
+const PLANS = Object.values(CREDIT_PACKS).map((pkg) => ({
   name: pkg.name,
   price: pkg.priceDisplay,
   amount: `${pkg.credits} photos`,

@@ -4,7 +4,7 @@ import { asClerkUserId, createUsers } from "@/lib/users";
 import { logger } from "@/lib/logger";
 import { parseRequestBody } from "@/lib/validations/utils";
 import { createCheckoutRequestSchema } from "@/lib/validations/api";
-import { CREDIT_PACKAGES } from "@/lib/constants";
+import { CREDIT_PACKS } from "@/lib/constants";
 import { checkoutMetadata } from "@/lib/billing/verify-checkout-session";
 import { createStripeClient } from "@/lib/billing/stripe";
 
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { packageType } = parseResult.data;
-    const pkg = CREDIT_PACKAGES[packageType];
+    const pkg = CREDIT_PACKS[packageType];
 
     if (!pkg?.priceId) {
       logger.error({ packageType }, "Missing Stripe price id for package");

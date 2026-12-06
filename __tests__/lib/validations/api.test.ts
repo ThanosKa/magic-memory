@@ -25,7 +25,7 @@ describe("API validation schemas", () => {
       expect(result.success).toBe(false);
     });
 
-    it("rejects a name that is not an own key of CREDIT_PACKAGES", () => {
+    it("rejects a name that is not an own key of CREDIT_PACKS", () => {
       const result = createCheckoutRequestSchema.safeParse({
         packageType: "toString",
       });
