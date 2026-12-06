@@ -428,3 +428,30 @@ describe("POST /api/restore on real SQL", () => {
     expect(await restorations()).toHaveLength(0);
   });
 });
+
+describe("known cost: two requests racing at a Balance of 1", () => {
+  it("both pass the Balance check, Replicate runs twice, and only one is Charged", async () => {
+    replicate.create.mockResolvedValue({ id: "pred-1" });
+    replicate.get.mockImplementation(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      return { status: "succeeded", output: RESTORED_URL };
+    });
+    await insertUser(1);
+
+    const results = await Promise.all([send(), send()]);
+
+    expect(results.toSorted((a, b) => a.status - b.status)).toEqual([
+      {
+        status: 200,
+        body: {
+          success: true,
+          data: { restoredImageUrl: RESTORED_URL, remainingPaidCredits: 0 },
+        },
+      },
+      { status: 500, body: { success: false, error: RECORD_FAILED } },
+    ]);
+    expect(replicate.create).toHaveBeenCalledTimes(2);
+    expect(await balance()).toBe(0);
+    expect(await restorations()).toHaveLength(1);
+  });
+});
