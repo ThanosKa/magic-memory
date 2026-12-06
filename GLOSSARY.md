@@ -11,7 +11,7 @@ The words this repo uses for money, identity and pages. Use them in code, commit
 - **Daily free credit**: a retired offer. Do not promise it in code or copy.
 - **Charge**: taking one Credit for a Restoration that already succeeded. Avoid: deduction.
 - **Grant**: adding a Credit pack's Credits after a Verified purchase. Avoid: top-up.
-- **Reversal**: undoing a Charge after a technical failure. It is not a Refund. Avoid: rollback (in prose).
+- **Reversal**: a retired term. A Charge is final once taken.
 - **Refund**: returning money for a Purchase. Magic Memory offers none.
 - **Purchase**: a completed Stripe checkout for one Credit pack, recorded once per payment.
 - **Verified purchase**: a Purchase whose package, price, amount and currency match the Credit pack.

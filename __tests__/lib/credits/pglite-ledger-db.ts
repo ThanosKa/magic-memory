@@ -12,7 +12,6 @@ const SUPABASE_STUBS = readFileSync(
 
 const SCALAR_FUNCTIONS: ReadonlySet<LedgerFunction> = new Set([
   "grant_purchase_credits",
-  "rollback_restoration",
 ]);
 
 export type PgliteLedger = {

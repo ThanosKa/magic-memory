@@ -4,8 +4,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase/server";
 export type LedgerFunction =
   | "check_user_credits"
   | "deduct_credit_and_record_restoration"
-  | "grant_purchase_credits"
-  | "rollback_restoration";
+  | "grant_purchase_credits";
 
 export type UserLookup = { id: string } | { missing: true } | { error: string };
 

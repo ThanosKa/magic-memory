@@ -77,13 +77,13 @@ describe("supabaseLedgerDb", () => {
       { data: null, error: { message: "RPC error" } },
     );
 
-    const answer = await supabaseLedgerDb().call("rollback_restoration", {
-      p_restoration_id: "restoration-uuid",
+    const answer = await supabaseLedgerDb().call("check_user_credits", {
+      p_user_id: "user-uuid",
     });
 
     expect(answer).toEqual({ data: null, error: "RPC error" });
-    expect(client.rpc).toHaveBeenCalledWith("rollback_restoration", {
-      p_restoration_id: "restoration-uuid",
+    expect(client.rpc).toHaveBeenCalledWith("check_user_credits", {
+      p_user_id: "user-uuid",
     });
   });
 });

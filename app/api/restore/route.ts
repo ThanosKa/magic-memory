@@ -59,7 +59,6 @@ function describeCause(cause: unknown): string | undefined {
 export async function POST(request: NextRequest) {
   noStore();
 
-  let restorationId: string | null = null;
   let userId: string | null = null;
 
   try {
@@ -224,10 +223,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    restorationId = charge.restorationId;
-
     logger.info(
-      { userId, restorationId },
+      { userId, restorationId: charge.restorationId },
       "Restoration completed successfully",
     );
 
@@ -247,11 +244,6 @@ export async function POST(request: NextRequest) {
       { userId, error: errorMessage, cause: errorCause },
       "Restoration error",
     );
-
-    if (restorationId) {
-      await ledger.reverseRestoration(restorationId);
-      logger.info({ userId, restorationId }, "Rolled back failed restoration");
-    }
 
     return NextResponse.json(
       { success: false, error: errorMessage },

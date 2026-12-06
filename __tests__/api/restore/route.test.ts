@@ -10,7 +10,6 @@ const ledger = vi.hoisted(() => ({
   balance: vi.fn<CreditLedger["balance"]>(),
   chargeRestoration: vi.fn<CreditLedger["chargeRestoration"]>(),
   grantPurchase: vi.fn<CreditLedger["grantPurchase"]>(),
-  reverseRestoration: vi.fn<CreditLedger["reverseRestoration"]>(),
 }));
 
 vi.mock("@clerk/nextjs/server");
@@ -301,7 +300,6 @@ describe("POST /api/restore", () => {
       >);
       ledger.balance.mockReset();
       ledger.chargeRestoration.mockReset();
-      ledger.reverseRestoration.mockReset();
       vi.spyOn(logger, "warn").mockImplementation(() => {});
       vi.spyOn(logger, "error").mockImplementation(() => {});
     });
@@ -411,7 +409,6 @@ describe("POST /api/restore", () => {
         originalUrl: "ephemeral:grandma.jpg",
         restoredUrl: "https://replicate.delivery/out.png",
       });
-      expect(ledger.reverseRestoration).not.toHaveBeenCalled();
     });
 
     it.each([
@@ -432,7 +429,7 @@ describe("POST /api/restore", () => {
         logged: "Internal error",
       },
     ])(
-      "answers 500 when the Charge gives $failure.reason, and reverses nothing",
+      "answers 500 when the Charge gives $failure.reason",
       async ({ failure, logged }) => {
         ledger.balance.mockResolvedValue({ ok: true, paidCredits: 1 });
         ledger.chargeRestoration.mockResolvedValue(failure);
@@ -452,7 +449,6 @@ describe("POST /api/restore", () => {
           { userId: "user_123", error: logged },
           "Failed to deduct credit",
         );
-        expect(ledger.reverseRestoration).not.toHaveBeenCalled();
       },
     );
   });
