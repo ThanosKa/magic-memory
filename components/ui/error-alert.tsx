@@ -5,6 +5,7 @@ import type React from "react";
 import { AlertCircle, CreditCard, Upload, ShieldAlert, X } from "lucide-react";
 import { Button, ButtonArrow } from "@/components/ui/button";
 import Link from "next/link";
+import { DROPZONE_TEXT } from "@/lib/restore/upload-rules";
 import { cn } from "@/lib/utils";
 
 export type ErrorType =
@@ -41,8 +42,7 @@ const errorConfig: Record<
   file_too_large: {
     icon: Upload,
     title: "File Too Large",
-    defaultMessage:
-      "The file you selected is too large. Please upload an image under 10MB.",
+    defaultMessage: DROPZONE_TEXT.tooLarge,
   },
   auth_error: {
     icon: ShieldAlert,

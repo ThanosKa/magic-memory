@@ -7,6 +7,7 @@ import { PRINT_FRAME_CLASS, Sprockets } from "@/components/layout/film";
 import { Button, ButtonArrow } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-states";
 import { Progress } from "@/components/ui/progress";
+import { DROPZONE_TEXT } from "@/lib/restore/upload-rules";
 import { cn } from "@/lib/utils";
 
 export function photoWidthStyle(aspectRatio: number): React.CSSProperties {
@@ -66,7 +67,7 @@ export function UploadFrame({
                 to upload
               </p>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/60">
-                JPG, PNG, WebP up to 20MB
+                {DROPZONE_TEXT.hint}
               </p>
             </>
           )}

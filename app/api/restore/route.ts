@@ -6,6 +6,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { getRedisClient } from "@/lib/redis";
 import { logger } from "@/lib/logger";
 import { createRestoration, describeError } from "@/lib/restore/restoration";
+import { checkUpload, PNG_HEADER_BYTES } from "@/lib/restore/upload-rules";
 import { asClerkUserId } from "@/lib/users";
 import type { RestoreReply } from "@/lib/validations/replies";
 
@@ -25,30 +26,9 @@ function getRateLimiter() {
   });
 }
 
-const MAX_IMAGE_DIMENSION = 4000;
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
-
 const restoreFormDataSchema = z.object({
   originalFilename: z.string().trim().min(1).max(200).default("photo"),
 });
-
-async function validateImageDimensions(
-  buffer: Buffer,
-): Promise<{ valid: boolean; error?: string }> {
-  if (buffer[0] === 0x89 && buffer[1] === 0x50) {
-    const width = buffer.readUInt32BE(16);
-    const height = buffer.readUInt32BE(20);
-    if (width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
-      return {
-        valid: false,
-        error: `Image dimensions ${width}x${height} exceed maximum ${MAX_IMAGE_DIMENSION}x${MAX_IMAGE_DIMENSION}`,
-      };
-    }
-    return { valid: true };
-  }
-
-  return { valid: true };
-}
 
 export async function POST(request: NextRequest) {
   noStore();
@@ -126,40 +106,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const validTypes = ["image/jpeg", "image/png", "image/webp"];
-    if (!validTypes.includes(file.type)) {
-      logger.warn({ userId, fileType: file.type }, "Invalid file type");
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Invalid file type. Supported: JPG, PNG, WebP",
-        },
-        { status: 400 },
-      );
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      logger.warn({ userId, fileSize: file.size }, "File too large");
-      return NextResponse.json(
-        { success: false, error: "File too large. Maximum size: 10MB" },
-        { status: 400 },
-      );
-    }
-
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    const dimensionCheck = await validateImageDimensions(buffer);
-    if (!dimensionCheck.valid) {
+    const upload = checkUpload({
+      type: file.type,
+      size: file.size,
+      head: new Uint8Array(await file.slice(0, PNG_HEADER_BYTES).arrayBuffer()),
+    });
+    if (!upload.ok) {
       logger.warn(
-        { userId, error: dimensionCheck.error },
-        "Image dimensions exceeded",
+        {
+          userId,
+          rejection: upload.rejection.kind,
+          fileType: file.type,
+          fileSize: file.size,
+        },
+        "Upload rejected",
       );
       return NextResponse.json(
-        { success: false, error: dimensionCheck.error },
+        { success: false, error: upload.message },
         { status: 400 },
       );
     }
+
+    const buffer = Buffer.from(await file.arrayBuffer());
 
     logger.info(
       { userId, fileSize: file.size, fileType: file.type },
