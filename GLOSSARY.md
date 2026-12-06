@@ -5,7 +5,7 @@ The words this repo uses for money, identity and pages. Use them in code, commit
 ## Credits and money
 
 - **Credit**: the prepaid unit spent on one successful Restoration. Never expires.
-- **Balance**: how many Credits a User has now (`users.paid_credits`). Never below zero.
+- **Balance**: how many Credits a User has now (`users.paid_credits`). Never below zero. When it cannot be read it is unknown, which is never shown or treated as zero.
 - **Credit pack**: one of the fixed bundles of Credits sold at a fixed euro price. Avoid: package, plan, tier.
 - **Signup credit**: the single Credit a new User receives once, at Provisioning. Avoid: free credit.
 - **Daily free credit**: a retired offer. Do not promise it in code or copy.

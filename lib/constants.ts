@@ -1,4 +1,4 @@
-export const CREDIT_PACKAGES = {
+export const CREDIT_PACKS = {
   starter: {
     name: "Starter",
     credits: 20,
@@ -48,10 +48,10 @@ export const CREDIT_PACKAGES = {
   },
 } as const;
 
-export type PackageType = keyof typeof CREDIT_PACKAGES;
+export type CreditPackName = keyof typeof CREDIT_PACKS;
 
-export function isPackageType(value: string): value is PackageType {
-  return Object.hasOwn(CREDIT_PACKAGES, value);
+export function isCreditPackName(value: string): value is CreditPackName {
+  return Object.hasOwn(CREDIT_PACKS, value);
 }
 
 export function perPhotoPrice(pkg: { price: number; credits: number }): string {

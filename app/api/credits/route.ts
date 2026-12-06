@@ -68,14 +68,14 @@ export async function GET() {
           );
         }
 
-        const ensured = await users.provisionUser({
+        const provisioned = await users.provisionUser({
           profile,
           sendWelcomeEmail,
         });
 
-        if (!ensured.ok) {
+        if (!provisioned.ok) {
           logger.error(
-            { userId, error: ensured.message },
+            { userId, error: provisioned.message },
             "Failed to create user",
           );
           return NextResponse.json<CreditsReply>(
@@ -87,13 +87,13 @@ export async function GET() {
           );
         }
 
-        if (ensured.outcome === "relinked") {
+        if (provisioned.outcome === "relinked") {
           logger.warn(
             { userId, email },
             "Existing user row re-linked to new Clerk id",
           );
         }
-        user = ensured.user;
+        user = provisioned.user;
         logger.info({ userId, email }, "User auto-created from Clerk");
       } catch (clerkError) {
         const errorMessage =

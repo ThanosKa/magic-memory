@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 import { NextRequest } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { POST } from "@/app/api/stripe/webhook/route";
-import { CREDIT_PACKAGES } from "@/lib/constants";
+import { CREDIT_PACKS } from "@/lib/constants";
 import { sendPurchaseEmail } from "@/lib/email";
 import { logger } from "@/lib/logger";
 
@@ -84,10 +84,10 @@ describe("POST /api/stripe/webhook", () => {
   });
 
   describe("checkout.session.completed", () => {
-    const originalPriceId = CREDIT_PACKAGES.starter.priceId;
+    const originalPriceId = CREDIT_PACKS.starter.priceId;
 
     function setStarterPriceId(value: string) {
-      Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
+      Object.defineProperty(CREDIT_PACKS.starter, "priceId", {
         value,
         writable: true,
         configurable: true,
@@ -182,7 +182,7 @@ describe("POST /api/stripe/webhook", () => {
           packageType: "starter",
           stripePaymentId: "pi_new_123",
           metadataCredits: 25,
-          packCredits: CREDIT_PACKAGES.starter.credits,
+          packCredits: CREDIT_PACKS.starter.credits,
         },
         "Purchased credits differ from Credit pack",
       );

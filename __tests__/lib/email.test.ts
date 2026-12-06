@@ -47,14 +47,14 @@ describe("welcome email first-restoration copy", () => {
 describe("purchase email", () => {
   it("greets generically without a name", () => {
     expect(
-      buildPurchaseHtml({ name: null, packageName: "Starter", credits: 20 }),
+      buildPurchaseHtml({ name: null, packName: "Starter", credits: 20 }),
     ).toContain("Hi there,");
   });
 
   it("escapes a name that contains HTML", () => {
     const html = buildPurchaseHtml({
       name: "<script>",
-      packageName: "Starter",
+      packName: "Starter",
       credits: 20,
     });
     expect(html).toContain("&lt;script&gt;");
@@ -64,7 +64,7 @@ describe("purchase email", () => {
   it("names the pack and the restorations", () => {
     const html = buildPurchaseHtml({
       name: "Maria",
-      packageName: "Starter",
+      packName: "Starter",
       credits: 20,
     });
     expect(html).toContain("Starter");

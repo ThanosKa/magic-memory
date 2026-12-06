@@ -1,10 +1,10 @@
 import { z } from "zod";
-import { isPackageType } from "@/lib/constants";
+import { isCreditPackName } from "@/lib/constants";
 
-const invalidPackageType = { message: "Invalid package type" };
+const invalidCreditPackName = { message: "Invalid package type" };
 
 export const createCheckoutRequestSchema = z.object({
   packageType: z
-    .string({ errorMap: () => invalidPackageType })
-    .refine(isPackageType, invalidPackageType),
+    .string({ errorMap: () => invalidCreditPackName })
+    .refine(isCreditPackName, invalidCreditPackName),
 });

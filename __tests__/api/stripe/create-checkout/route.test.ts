@@ -12,7 +12,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { logger } from "@/lib/logger";
 import { POST } from "@/app/api/stripe/create-checkout/route";
-import { CREDIT_PACKAGES } from "@/lib/constants";
+import { CREDIT_PACKS } from "@/lib/constants";
 import {
   createPgliteLedger,
   type PgliteLedger,
@@ -58,14 +58,14 @@ function signIn(userId: string | null = "user_123") {
 }
 
 function withPriceId(packageType: "starter" | "growth", priceId: string) {
-  const original = CREDIT_PACKAGES[packageType].priceId;
-  Object.defineProperty(CREDIT_PACKAGES[packageType], "priceId", {
+  const original = CREDIT_PACKS[packageType].priceId;
+  Object.defineProperty(CREDIT_PACKS[packageType], "priceId", {
     value: priceId,
     writable: true,
     configurable: true,
   });
   return () =>
-    Object.defineProperty(CREDIT_PACKAGES[packageType], "priceId", {
+    Object.defineProperty(CREDIT_PACKS[packageType], "priceId", {
       value: original,
       writable: true,
       configurable: true,

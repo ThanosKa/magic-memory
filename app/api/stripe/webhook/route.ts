@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
         await sendPurchaseEmail({
           to: customerEmail,
           name: customerName,
-          packageName: verdict.grant.packageName,
+          packName: verdict.grant.packName,
           credits: creditsToAdd,
         });
       }

@@ -21,7 +21,7 @@ import { PageContainer } from "@/components/layout/page-container";
 import { SectionColumns } from "@/components/layout/section-columns";
 import { StackedSection } from "@/components/layout/stacked-section";
 import { SectionLabel } from "@/components/layout/section-label";
-import { CREDIT_PACKAGES, perPhotoPrice } from "@/lib/constants";
+import { CREDIT_PACKS, perPhotoPrice } from "@/lib/constants";
 
 const Header = dynamic(
   () => import("@/components/header").then((m) => m.Header),
@@ -45,9 +45,9 @@ const PricingCards = dynamic(
   },
 );
 
-const { starter, growth, premium } = CREDIT_PACKAGES;
+const { starter, growth, premium } = CREDIT_PACKS;
 
-const PRICING_OFFERS = Object.values(CREDIT_PACKAGES).map((pkg) => ({
+const PRICING_OFFERS = Object.values(CREDIT_PACKS).map((pkg) => ({
   name: `${pkg.name} Plan`,
   description: `${pkg.credits} restoration credits that never expire`,
   price: pkg.price / 100,
