@@ -55,12 +55,12 @@ const faqs: FAQItem[] = [
   {
     question: "Can you use Magic Memory or Remini on iPhone?",
     answer:
-      "Magic Memory works in Safari on iPhone — no app download required. Sign in with Google and upload photos directly from your camera roll. Remini requires the iOS or Android app. MyHeritage has a mobile app but the photo enhancer also works in the browser if you have a paid plan.",
+      "Magic Memory works in Safari on iPhone with no app download: sign in and upload photos from your camera roll. Remini is best known as an iPhone and Android app and also has a web version at app.remini.ai. MyHeritage has a mobile app but the photo enhancer also works in the browser if you have a paid plan.",
   },
   {
     question: "Do Remini or Magic Memory have a free tier?",
     answer:
-      "Magic Memory has no free tier: each restoration uses one credit from a one-time pack (from €9.99 for 20), and a failed restoration costs no credit. Remini offers limited free trials (typically ~3 enhances before paywall).",
+      "Magic Memory has no free tier: each restoration uses one credit from a one-time pack (from €9.99 for 20), and a failed restoration costs no credit. Remini is a free download whose US App Store listing says it contains advertising; its paid plans run from $4.99 to $9.99 a week (as of 2026-12-06), and since late November 2026 some App Store reviewers report a subscription screen when they open the app.",
   },
   {
     question: "Is Magic Memory a Remini alternative?",
@@ -80,7 +80,8 @@ export default function VsReminiPage() {
     {
       category: "Pricing model",
       magicMemory: "One-time credits (€9.99–€29.99), credits never expire",
-      remini: "In-app subscription with weekly, monthly and yearly options",
+      remini:
+        "In-app subscription: Pro $9.99 a week, Lite $4.99 to $7.99 a week, or $9.99 a month (US App Store, as of 2026-12-06)",
     },
     {
       category: "Platform",
@@ -95,7 +96,8 @@ export default function VsReminiPage() {
     {
       category: "Free tier",
       magicMemory: "None (a failed restoration costs no credit)",
-      remini: "Limited free trial",
+      remini:
+        "Free download with ads; recent App Store reviews report a subscription screen on opening (as of 2026-12-06)",
     },
     {
       category: "Restoration quality",
@@ -140,7 +142,9 @@ export default function VsReminiPage() {
                 users: <strong>price for 10–20 photos</strong>,{" "}
                 <strong>free-tier limits</strong>, <strong>platform</strong>,
                 and <strong>where your photos end up</strong>.{" "}
-                <em>Pricing verified 2026-05-19.</em>
+                <em>
+                  Remini pricing verified 2026-12-06, MyHeritage 2026-11-16.
+                </em>
               </p>
 
               <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6 mb-10 overflow-x-auto">
@@ -166,13 +170,13 @@ export default function VsReminiPage() {
                         Cheapest paid
                       </td>
                       <td className="py-2">€9.99 one-time</td>
-                      <td className="py-2">In-app subscription</td>
+                      <td className="py-2">$4.99 a week (Remini Lite)</td>
                       <td className="py-2">Photo subscription</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="py-2 font-medium text-paper">Free tier</td>
                       <td className="py-2">None</td>
-                      <td className="py-2">Check in the app</td>
+                      <td className="py-2">Free download with ads</td>
                       <td className="py-2">Limited; number not stated</td>
                     </tr>
                     <tr className="border-b border-border">

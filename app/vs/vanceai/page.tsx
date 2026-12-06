@@ -43,7 +43,7 @@ const faqs: FAQItem[] = [
   {
     question: "Which is cheaper for occasional use: Magic Memory or VanceAI?",
     answer:
-      "Magic Memory is cheaper for occasional users. The smallest credit pack is €9.99 for 20 credits that never expire. VanceAI's monthly plans start at $15/month billed yearly for 260 credits a month (vanceai.com/pricing, 2026-11-16), and it gives 10 credits to try.",
+      "Magic Memory is cheaper for occasional users. The smallest credit pack is €9.99 for 20 credits that never expire. VanceAI's annual plans start at $15 a month billed annually, $180 a year, for 260 credits a month (vanceai.com/pricing, as of 2026-12-06), and it gives 10 credits to try.",
   },
   {
     question: "Does VanceAI offer batch processing?",
@@ -58,7 +58,7 @@ const faqs: FAQItem[] = [
   {
     question: "Does Magic Memory or VanceAI store my photos?",
     answer:
-      "Magic Memory does not store any photos — images are processed in memory and discarded. VanceAI stores processed images temporarily on their servers. If photo privacy is a concern, Magic Memory has a stricter no-storage policy.",
+      "Magic Memory does not save the original on its own storage. It keeps a record with the filename and the link to the result. The photo goes to Replicate to run the model, and Replicate hosts the result under its own terms. For VanceAI, see its privacy policy.",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function VsVanceAIPage() {
       category: "Pricing model",
       magicMemory: "One-time credits (€9.99–€29.99), credits never expire",
       competitor:
-        "Monthly credits from $15/month billed yearly, or pay-as-you-go packs",
+        "Annual plans from $15 a month ($180 a year), or pay-as-you-go credits valid for one year (as of 2026-12-06)",
     },
     {
       category: "Ease of use",
@@ -89,7 +89,7 @@ export default function VsVanceAIPage() {
     {
       category: "Free tier",
       magicMemory: "None (a failed restoration costs no credit)",
-      competitor: "3 free images per month",
+      competitor: "10 credits to try",
     },
     {
       category: "Batch processing",
