@@ -1,44 +1,58 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { Webhook } from "svix";
 import { z } from "zod";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
 import { logger } from "@/lib/logger";
-import { provisionUser } from "@/lib/users";
+import {
+  createUsers,
+  isClerkUserId,
+  profileFromClerk,
+  type ClerkUserId,
+} from "@/lib/users";
+
+const clerkUserIdSchema = z
+  .string()
+  .refine((id): id is ClerkUserId => isClerkUserId(id));
+
+const clerkUserSchema = z
+  .object({
+    id: clerkUserIdSchema,
+    email_addresses: z.array(
+      z.object({
+        id: z.string().optional(),
+        email_address: z.string().email(),
+        verification: z.object({ status: z.string() }).nullish(),
+      }),
+    ),
+    primary_email_address_id: z.string().nullish(),
+    first_name: z.string().nullable(),
+    last_name: z.string().nullable(),
+    image_url: z.string().url().nullable(),
+  })
+  .transform((data) => ({
+    id: data.id,
+    profile: profileFromClerk({
+      clerkUserId: data.id,
+      clerkUser: {
+        emailAddresses: data.email_addresses.map((address) => ({
+          id: address.id,
+          emailAddress: address.email_address,
+          verification: address.verification,
+        })),
+        primaryEmailAddressId: data.primary_email_address_id,
+        firstName: data.first_name,
+        lastName: data.last_name,
+        imageUrl: data.image_url,
+      },
+    }),
+  }));
 
 const clerkWebhookSchema = z.discriminatedUnion("type", [
-  z.object({
-    type: z.literal("user.created"),
-    data: z.object({
-      id: z.string(),
-      email_addresses: z.array(
-        z.object({
-          id: z.string().optional(),
-          email_address: z.string().email(),
-          verification: z.object({ status: z.string() }).nullish(),
-        }),
-      ),
-      primary_email_address_id: z.string().nullish(),
-      first_name: z.string().nullable(),
-      last_name: z.string().nullable(),
-      image_url: z.string().url().nullable(),
-    }),
-  }),
-  z.object({
-    type: z.literal("user.updated"),
-    data: z.object({
-      id: z.string(),
-      email_addresses: z.array(z.object({ email_address: z.string().email() })),
-      first_name: z.string().nullable(),
-      last_name: z.string().nullable(),
-      image_url: z.string().url().nullable(),
-    }),
-  }),
+  z.object({ type: z.literal("user.created"), data: clerkUserSchema }),
+  z.object({ type: z.literal("user.updated"), data: clerkUserSchema }),
   z.object({
     type: z.literal("user.deleted"),
-    data: z.object({
-      id: z.string(),
-    }),
+    data: z.object({ id: clerkUserIdSchema }),
   }),
 ]);
 
@@ -94,35 +108,15 @@ export async function POST(request: NextRequest) {
       "Clerk webhook received",
     );
 
-    const supabase = getSupabaseAdminClient();
+    const users = createUsers();
 
     switch (event.type) {
       case "user.created": {
-        const {
-          id,
-          email_addresses,
-          primary_email_address_id,
-          first_name,
-          last_name,
-          image_url,
-        } = event.data;
-        const primary = email_addresses.find(
-          (address) =>
-            address.id !== undefined && address.id === primary_email_address_id,
-        );
-        const email = (primary ?? email_addresses[0])?.email_address || "";
-        const emailVerified = primary?.verification?.status === "verified";
-        const name = [first_name, last_name].filter(Boolean).join(" ") || null;
+        const { id, profile } = event.data;
+        const { email } = profile;
 
-        const result = await provisionUser({
-          profile: {
-            clerkUserId: id,
-            email,
-            name,
-            imageUrl: image_url,
-            emailVerified,
-          },
-          supabase,
+        const result = await users.provisionUser({
+          profile,
           sendWelcomeEmail,
         });
 
@@ -158,23 +152,13 @@ export async function POST(request: NextRequest) {
       }
 
       case "user.updated": {
-        const { id, email_addresses, first_name, last_name, image_url } =
-          event.data;
-        const email = email_addresses[0]?.email_address || "";
-        const name = [first_name, last_name].filter(Boolean).join(" ") || null;
+        const { id, profile } = event.data;
 
-        const { error } = await supabase
-          .from("users")
-          .update({
-            email,
-            name,
-            profile_image: image_url,
-          })
-          .eq("clerk_user_id", id);
+        const updated = await users.updateProfile(profile);
 
-        if (error) {
+        if (updated.status === "error") {
           logger.error(
-            { error: error.message, userId: id },
+            { error: updated.message, userId: id },
             "Failed to update user in database",
           );
           return NextResponse.json(
@@ -190,14 +174,11 @@ export async function POST(request: NextRequest) {
       case "user.deleted": {
         const { id } = event.data;
 
-        const { error } = await supabase
-          .from("users")
-          .delete()
-          .eq("clerk_user_id", id);
+        const deleted = await users.deleteUser(id);
 
-        if (error) {
+        if (deleted.status === "error") {
           logger.error(
-            { error: error.message, userId: id },
+            { error: deleted.message, userId: id },
             "Failed to delete user from database",
           );
           return NextResponse.json(

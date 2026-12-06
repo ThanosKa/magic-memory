@@ -1,13 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { createCreditLedger } from "@/lib/credits/ledger";
+import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import {
   asClerkUserId,
   asUserId,
-  createCreditLedger,
-} from "@/lib/credits/ledger";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
-import { provisionUser, SIGNUP_CREDITS } from "@/lib/users";
+  createUsers,
+  SIGNUP_CREDITS,
+  type UserProfile,
+} from "@/lib/users";
 
 const apiUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -115,32 +117,73 @@ describe("credit ledger through the Data API", () => {
 });
 
 describe("Provisioning through the Data API", () => {
-  it("creates one row with the Signup credit and sends one welcome email when two calls race", async () => {
-    const clerkUserId = `user_db_${randomUUID()}`;
-    const profile = {
+  const users = createUsers();
+
+  function newProfile(overrides: Partial<UserProfile> = {}): UserProfile {
+    const clerkUserId = asClerkUserId(`user_db_${randomUUID()}`);
+    return {
       clerkUserId,
       email: `${clerkUserId}@example.test`,
       name: "Race",
+      imageUrl: null,
+      emailVerified: false,
+      ...overrides,
     };
+  }
+
+  it("creates one row with the Signup credit and sends one welcome email when two calls race", async () => {
+    const profile = newProfile();
     const sendWelcomeEmail = vi.fn(() => Promise.resolve());
 
     const results = await Promise.all([
-      provisionUser({
-        profile,
-        supabase: getSupabaseAdminClient(),
-        sendWelcomeEmail,
-      }),
-      provisionUser({
-        profile,
-        supabase: getSupabaseAdminClient(),
-        sendWelcomeEmail,
-      }),
+      users.provisionUser({ profile, sendWelcomeEmail }),
+      users.provisionUser({ profile, sendWelcomeEmail }),
     ]);
 
     expect(results.filter((r) => r.ok && r.outcome === "created")).toHaveLength(
       1,
     );
     expect(sendWelcomeEmail).toHaveBeenCalledTimes(1);
-    expect(await balanceOf(clerkUserId)).toBe(SIGNUP_CREDITS);
+    expect(await balanceOf(profile.clerkUserId)).toBe(SIGNUP_CREDITS);
+  });
+
+  it("re-links a row with the same verified email and keeps its Balance", async () => {
+    const old = await newUser(9);
+    const profile = newProfile({
+      email: `${old.clerkUserId}@example.test`,
+      emailVerified: true,
+    });
+
+    const result = await users.provisionUser({
+      profile,
+      sendWelcomeEmail: () => Promise.resolve(),
+    });
+
+    expect(result).toMatchObject({ ok: true, outcome: "relinked" });
+    expect(await balanceOf(profile.clerkUserId)).toBe(9);
+    expect(await users.findUser(old.clerkUserId)).toEqual({
+      status: "missing",
+    });
+  });
+
+  it("updates the profile and deletes the row", async () => {
+    const user = await newUser(4);
+    const profile = newProfile({
+      clerkUserId: user.clerkUserId,
+      email: `new-${user.clerkUserId}@example.test`,
+    });
+
+    expect(await users.updateProfile(profile)).toEqual({ status: "done" });
+    expect(await users.findUser(user.clerkUserId)).toEqual({
+      status: "found",
+      user: { id: user.id, email: profile.email, paidCredits: 4 },
+    });
+
+    expect(await users.deleteUser(user.clerkUserId)).toEqual({
+      status: "done",
+    });
+    expect(await users.findUser(user.clerkUserId)).toEqual({
+      status: "missing",
+    });
   });
 });

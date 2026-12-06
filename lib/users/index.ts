@@ -1,24 +1,43 @@
 import { logger } from "@/lib/logger";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/lib/supabase/database";
+import type { ClerkUserId } from "./ids";
+import {
+  supabaseUsersDb,
+  type FindUserResult,
+  type User,
+  type UsersDb,
+  type WriteResult,
+} from "./users-db";
+
+export {
+  asClerkUserId,
+  asUserId,
+  isClerkUserId,
+  isUserId,
+  type ClerkUserId,
+  type UserId,
+} from "./ids";
+export type { FindUserResult, User, UsersDb, WriteResult } from "./users-db";
 
 export const SIGNUP_CREDITS = 1;
 
-const UNIQUE_VIOLATION = "23505";
-
-export type NewUserProfile = {
-  clerkUserId: string;
-  email: string;
-  name: string | null;
+export type ClerkUser = {
+  emailAddresses: readonly {
+    id?: string;
+    emailAddress: string;
+    verification?: { status: string } | null;
+  }[];
+  primaryEmailAddressId?: string | null;
+  firstName: string | null;
+  lastName: string | null;
   imageUrl?: string | null;
-  emailVerified?: boolean;
 };
 
-export type UserRow = {
-  id: string;
-  clerk_user_id: string;
+export type UserProfile = {
+  clerkUserId: ClerkUserId;
   email: string;
-  paid_credits: number | null;
+  name: string | null;
+  imageUrl: string | null;
+  emailVerified: boolean;
 };
 
 export type WelcomeEmailSender = (args: {
@@ -29,115 +48,150 @@ export type WelcomeEmailSender = (args: {
 export type ProvisionOutcome = "created" | "already_existed" | "relinked";
 
 export type ProvisionResult =
-  | { ok: true; user: UserRow; outcome: ProvisionOutcome }
+  | { ok: true; user: User; outcome: ProvisionOutcome }
   | { ok: false; message: string };
 
-export type FindUserResult =
-  | { status: "found"; user: UserRow }
-  | { status: "missing" }
-  | { status: "error"; message: string };
+export type Users = {
+  findUser(clerkUserId: ClerkUserId): Promise<FindUserResult>;
+  provisionUser(args: {
+    profile: UserProfile;
+    sendWelcomeEmail: WelcomeEmailSender;
+  }): Promise<ProvisionResult>;
+  updateProfile(profile: UserProfile): Promise<WriteResult>;
+  deleteUser(clerkUserId: ClerkUserId): Promise<WriteResult>;
+};
 
-export async function findUser({
+export function profileFromClerk({
   clerkUserId,
-  supabase,
+  clerkUser,
 }: {
-  clerkUserId: string;
-  supabase: SupabaseClient<Database>;
-}): Promise<FindUserResult> {
-  const { data, error } = await supabase
-    .from("users")
-    .select("*")
-    .eq("clerk_user_id", clerkUserId)
-    .maybeSingle();
+  clerkUserId: ClerkUserId;
+  clerkUser: ClerkUser;
+}): UserProfile {
+  const { emailAddresses, primaryEmailAddressId, firstName, lastName } =
+    clerkUser;
+  const primary =
+    primaryEmailAddressId == null
+      ? undefined
+      : emailAddresses.find((address) => address.id === primaryEmailAddressId);
 
-  if (error) return { status: "error", message: error.message };
-  if (!data) return { status: "missing" };
-  return { status: "found", user: data };
+  return {
+    clerkUserId,
+    email: (primary ?? emailAddresses[0])?.emailAddress ?? "",
+    name: [firstName, lastName].filter(Boolean).join(" ") || null,
+    imageUrl: clerkUser.imageUrl ?? null,
+    emailVerified: primary?.verification?.status === "verified",
+  };
 }
 
-export async function provisionUser({
+const NOT_VERIFIED_FOR_RELINK =
+  "Email belongs to another user and is not verified for re-linking";
+const VANISHED_AFTER_CONFLICT = "User row not found after insert conflict";
+
+function failed(message: string): ProvisionResult {
+  return { ok: false, message };
+}
+
+function existing(found: FindUserResult): ProvisionResult | null {
+  switch (found.status) {
+    case "found":
+      return { ok: true, user: found.user, outcome: "already_existed" };
+    case "error":
+      return failed(found.message);
+    case "missing":
+      return null;
+    default: {
+      const _exhaustive: never = found;
+      return _exhaustive;
+    }
+  }
+}
+
+async function sendWelcome({
   profile,
-  supabase,
   sendWelcomeEmail,
 }: {
-  profile: NewUserProfile;
-  supabase: SupabaseClient<Database>;
+  profile: UserProfile;
   sendWelcomeEmail: WelcomeEmailSender;
+}) {
+  try {
+    await sendWelcomeEmail({ to: profile.email, name: profile.name });
+  } catch (err) {
+    logger.error(
+      {
+        error: err instanceof Error ? err.message : String(err),
+        to: profile.email,
+      },
+      "Welcome email sender threw",
+    );
+  }
+}
+
+async function relinkByEmail({
+  db,
+  profile,
+}: {
+  db: UsersDb;
+  profile: UserProfile;
 }): Promise<ProvisionResult> {
   const { clerkUserId, email, name, imageUrl, emailVerified } = profile;
+  if (!emailVerified || email === "") return failed(NOT_VERIFIED_FOR_RELINK);
 
-  const { data: created, error } = await supabase
-    .from("users")
-    .upsert(
-      {
-        clerk_user_id: clerkUserId,
+  const relinked = await db.relink({
+    email,
+    clerkUserId,
+    ...(name !== null && { name }),
+    ...(imageUrl !== null && { imageUrl }),
+  });
+  return relinked.status === "relinked"
+    ? { ok: true, user: relinked.user, outcome: "relinked" }
+    : failed(relinked.message);
+}
+
+export function createUsers(openDb: () => UsersDb = supabaseUsersDb): Users {
+  return {
+    findUser(clerkUserId) {
+      return openDb().findUser(clerkUserId);
+    },
+
+    async provisionUser({ profile, sendWelcomeEmail }) {
+      const db = openDb();
+      const { clerkUserId, email, name, imageUrl } = profile;
+
+      const inserted = await db.insertIfAbsent({
+        clerkUserId,
         email,
         name,
-        paid_credits: SIGNUP_CREDITS,
-        ...(imageUrl !== undefined && { profile_image: imageUrl }),
-      },
-      { onConflict: "clerk_user_id", ignoreDuplicates: true },
-    )
-    .select()
-    .maybeSingle();
+        imageUrl,
+        paidCredits: SIGNUP_CREDITS,
+      });
 
-  if (!error && created) {
-    try {
-      await sendWelcomeEmail({ to: email, name });
-    } catch (err) {
-      logger.error(
-        { error: err instanceof Error ? err.message : String(err), to: email },
-        "Welcome email sender threw",
-      );
-    }
-    return { ok: true, user: created, outcome: "created" };
-  }
+      switch (inserted.status) {
+        case "created":
+          await sendWelcome({ profile, sendWelcomeEmail });
+          return { ok: true, user: inserted.user, outcome: "created" };
+        case "clerk_id_taken":
+          return (
+            existing(await db.findUser(clerkUserId)) ??
+            failed(VANISHED_AFTER_CONFLICT)
+          );
+        case "email_taken":
+          return relinkByEmail({ db, profile });
+        case "error":
+          return failed(inserted.message);
+        default: {
+          const _exhaustive: never = inserted;
+          return _exhaustive;
+        }
+      }
+    },
 
-  if (!error) {
-    const { data: existing, error: readError } = await supabase
-      .from("users")
-      .select("*")
-      .eq("clerk_user_id", clerkUserId)
-      .maybeSingle();
+    updateProfile(profile) {
+      return openDb().updateProfile(profile);
+    },
 
-    if (readError || !existing) {
-      return {
-        ok: false,
-        message:
-          readError?.message ?? "User row not found after insert conflict",
-      };
-    }
-    return { ok: true, user: existing, outcome: "already_existed" };
-  }
-
-  const isEmailConflict =
-    error?.code === UNIQUE_VIOLATION &&
-    error.message.includes("users_email_key");
-  if (!isEmailConflict) {
-    return { ok: false, message: error?.message ?? "Unknown error" };
-  }
-
-  if (emailVerified !== true || email === "") {
-    return {
-      ok: false,
-      message:
-        "Email belongs to another user and is not verified for re-linking",
-    };
-  }
-
-  const { data: relinked, error: relinkError } = await supabase
-    .from("users")
-    .update({
-      clerk_user_id: clerkUserId,
-      ...(name !== null && { name }),
-      ...(imageUrl != null && { profile_image: imageUrl }),
-    })
-    .eq("email", email)
-    .select()
-    .single();
-
-  if (relinkError || !relinked) {
-    return { ok: false, message: relinkError?.message ?? "Relink failed" };
-  }
-  return { ok: true, user: relinked, outcome: "relinked" };
+    deleteUser(clerkUserId) {
+      return openDb().deleteUser(clerkUserId);
+    },
+  };
 }

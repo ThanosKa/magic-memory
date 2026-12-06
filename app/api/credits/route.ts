@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
-import { findUser, provisionUser } from "@/lib/users";
+import { asClerkUserId, createUsers, profileFromClerk } from "@/lib/users";
 import { logger } from "@/lib/logger";
 import {
   creditsDataSchema,
@@ -24,9 +23,10 @@ export async function GET() {
 
     logger.debug({ userId }, "Fetching user credits");
 
-    const supabase = getSupabaseAdminClient();
+    const clerkUserId = asClerkUserId(userId);
+    const users = createUsers();
 
-    const found = await findUser({ clerkUserId: userId, supabase });
+    const found = await users.findUser(clerkUserId);
     let user = found.status === "found" ? found.user : null;
 
     if (found.status === "error") {
@@ -48,12 +48,11 @@ export async function GET() {
 
       try {
         const client = await clerkClient();
-        const clerkUser = await client.users.getUser(userId);
-        const primary = clerkUser.emailAddresses.find(
-          (address) => address.id === clerkUser.primaryEmailAddressId,
-        );
-        const email = (primary ?? clerkUser.emailAddresses[0])?.emailAddress;
-        const emailVerified = primary?.verification?.status === "verified";
+        const profile = profileFromClerk({
+          clerkUserId,
+          clerkUser: await client.users.getUser(userId),
+        });
+        const { email } = profile;
 
         if (!email) {
           logger.error(
@@ -69,13 +68,8 @@ export async function GET() {
           );
         }
 
-        const name =
-          [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
-          null;
-
-        const ensured = await provisionUser({
-          profile: { clerkUserId: userId, email, name, emailVerified },
-          supabase,
+        const ensured = await users.provisionUser({
+          profile,
           sendWelcomeEmail,
         });
 
@@ -118,7 +112,7 @@ export async function GET() {
       }
     }
 
-    const paidCredits = user.paid_credits ?? 0;
+    const { paidCredits } = user;
     const hasFreeDaily = false;
     const totalCredits = paidCredits;
 

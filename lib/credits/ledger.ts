@@ -1,33 +1,9 @@
 import { z } from "zod";
 import { logger } from "@/lib/logger";
+import type { ClerkUserId, UserId } from "@/lib/users";
 import { supabaseLedgerDb, type LedgerDb } from "./ledger-db";
 
 const INTERNAL_ERROR = "Internal error";
-
-export type ClerkUserId = string & { readonly __brand: "ClerkUserId" };
-export type UserId = string & { readonly __brand: "UserId" };
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-export function isClerkUserId(id: string): id is ClerkUserId {
-  return id.startsWith("user_") && id.length > "user_".length;
-}
-
-export function isUserId(id: string): id is UserId {
-  return UUID_PATTERN.test(id);
-}
-
-export function asClerkUserId(id: string): ClerkUserId {
-  if (!isClerkUserId(id))
-    throw new Error("Clerk user id is not a Clerk user id");
-  return id;
-}
-
-export function asUserId(id: string): UserId {
-  if (!isUserId(id)) throw new Error("User id is not a UUID");
-  return id;
-}
 
 export type LedgerFailure =
   | { ok: false; reason: "user_not_found" }
@@ -100,9 +76,9 @@ export function createCreditLedger(
       const db = openDb();
 
       try {
-        const found = await db.findUserId(user);
-        if (!("id" in found)) {
-          const lookupError = "error" in found ? found.error : null;
+        const found = await db.findUser(user);
+        if (found.status !== "found") {
+          const lookupError = found.status === "error" ? found.message : null;
           logger.error(
             { error: lookupError, userId: user },
             "User not found for credit check",
@@ -111,7 +87,7 @@ export function createCreditLedger(
         }
 
         const { data, error } = await db.call("check_user_credits", {
-          p_user_id: found.id,
+          p_user_id: found.user.id,
         });
         if (error) {
           logger.error({ error, userId: user }, "Error checking user credits");
@@ -134,14 +110,14 @@ export function createCreditLedger(
       const db = openDb();
 
       try {
-        const found = await db.findUserId(user);
-        if ("missing" in found) return USER_NOT_FOUND;
-        if ("error" in found) return dbError(found.error);
+        const found = await db.findUser(user);
+        if (found.status === "missing") return USER_NOT_FOUND;
+        if (found.status === "error") return dbError(found.message);
 
         const { data, error } = await db.call(
           "deduct_credit_and_record_restoration",
           {
-            p_user_id: found.id,
+            p_user_id: found.user.id,
             p_original_url: originalUrl,
             p_restored_url: restoredUrl,
             p_use_free_credit: false,

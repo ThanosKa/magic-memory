@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
+import { asClerkUserId, createUsers } from "@/lib/users";
 import { logger } from "@/lib/logger";
 import { parseRequestBody } from "@/lib/validations/utils";
 import { createCheckoutRequestSchema } from "@/lib/validations/api";
@@ -61,19 +61,24 @@ export async function POST(request: NextRequest) {
       "Creating checkout session",
     );
 
-    const supabase = getSupabaseAdminClient();
+    const found = await createUsers().findUser(asClerkUserId(userId));
 
-    const { data: user, error } = await supabase
-      .from("users")
-      .select("id, email")
-      .eq("clerk_user_id", userId)
-      .single();
-
-    if (error || !user) {
-      logger.warn(
-        { userId, error: error?.message },
-        "User not found for checkout",
+    if (found.status === "error") {
+      logger.error(
+        { userId, error: found.message },
+        "Failed to read user for checkout",
       );
+      return NextResponse.json(
+        {
+          success: false,
+          error: "We couldn't load your account. Please try again.",
+        },
+        { status: 503 },
+      );
+    }
+
+    if (found.status === "missing") {
+      logger.warn({ userId }, "User not found for checkout");
       return NextResponse.json(
         {
           success: false,
@@ -84,6 +89,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const { user } = found;
     const stripe = getStripeClient();
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],

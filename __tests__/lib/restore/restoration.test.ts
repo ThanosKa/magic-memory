@@ -8,7 +8,8 @@ import {
   it,
   vi,
 } from "vitest";
-import { asClerkUserId, createCreditLedger } from "@/lib/credits/ledger";
+import { createCreditLedger } from "@/lib/credits/ledger";
+import { asClerkUserId } from "@/lib/users";
 import { logger } from "@/lib/logger";
 import { createRestoration } from "@/lib/restore/restoration";
 import type { ReplicateClient } from "@/lib/restore/restorer";
