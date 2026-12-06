@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the deploy's migrate steps (backup.sh, check-migrations.sh, migrate.sh) with the local
-# stack standing in for production and a plain Postgres container as the scratch database.
+# stack standing in for production (reset, then 001-007 applied by hand and the seed, as production
+# was before the first migrate run) and a plain Postgres container as the scratch database.
 # It changes the local stack: run pnpm db:reset afterwards.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -16,10 +17,19 @@ cleanup() {
 }
 trap cleanup EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
+all_files=(scripts/[0-9][0-9][0-9]_*.sql)
+by_hand=(scripts/00[1-7]_*.sql)
+later=$((${#all_files[@]} - ${#by_hand[@]}))
 fresh_scratch() {
   psql "$scratch_admin" -X -q -c "drop database if exists $1" -c "create database $1"
   printf '%s' "${scratch_admin%/postgres}/$1"
 }
+
+supabase db reset --local >/dev/null
+for file in "${by_hand[@]}"; do
+  psql "$DB_URL" -X -q -v ON_ERROR_STOP=1 -f "$file" >/dev/null
+done
+psql "$DB_URL" -X -q -v ON_ERROR_STOP=1 -f scripts/db/seed-local.sql
 
 docker run -d --name "$scratch_name" -e POSTGRES_PASSWORD=scratch -p 127.0.0.1:55440:5432 postgres:17 >/dev/null
 until docker exec "$scratch_name" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; do sleep 1; done
@@ -36,11 +46,10 @@ gpg --batch --quiet --pinentry-mode loopback --passphrase "$MIGRATION_BACKUP_PAS
 [ "$(psql "$restored" -X -At -c "select count(*) from users")" = 4 ] || fail "restored backup lacks the seed Users"
 
 echo "== first deploy: production has 001-007 but no schema_migrations"
-psql "$DB_URL" -X -q -c "drop table public.schema_migrations"
 out="$(scripts/db/check-migrations.sh "$DB_URL" "$(fresh_scratch first)")"; echo "$out"
-[ "$(grep -c '^baseline ' <<<"$out")" = 7 ] && grep -q "migrations applied: 0" <<<"$out" || fail "scratch: expected baseline only"
+[ "$(grep -c '^baseline ' <<<"$out")" = 7 ] && grep -q "migrations applied: $later" <<<"$out" || fail "scratch: expected 7 baselines and $later applies"
 out="$(scripts/db/migrate.sh "$DB_URL")"; echo "$out"
-[ "$(grep -c '^baseline ' <<<"$out")" = 7 ] && grep -q "migrations applied: 0" <<<"$out" || fail "apply: expected baseline only"
+[ "$(grep -c '^baseline ' <<<"$out")" = 7 ] && grep -q "migrations applied: $later" <<<"$out" || fail "apply: expected 7 baselines and $later applies"
 out="$(scripts/db/migrate.sh "$DB_URL")"; echo "$out"
 grep -q -E '^(baseline|apply) ' <<<"$out" && fail "second apply changed something"
 
