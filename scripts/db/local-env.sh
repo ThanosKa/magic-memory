@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced by the local database scripts. Reads the local stack's URLs from `supabase status`
 # and stops unless they point at this machine, so no command here can reach a hosted database.
 local_status="$(supabase status -o env 2>/dev/null)" || {

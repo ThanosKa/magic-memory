@@ -13,24 +13,23 @@ baseline_last="007"
 sql() { psql "$url" -X -q -At -v ON_ERROR_STOP=1 "$@"; }
 
 if [ "$(sql -c "select to_regclass('public.schema_migrations') is null")" = "t" ]; then
-  had_users="$(sql -c "select to_regclass('public.users') is not null")"
-  baseline_values=""
-  if [ "$had_users" = "t" ]; then
-    for file in "$scripts_dir"/[0-9][0-9][0-9]_*.sql; do
-      name="$(basename "$file")"
-      [[ "${name:0:3}" > "$baseline_last" ]] && continue
-      baseline_values+="${baseline_values:+,}('$name', true)"
-      echo "baseline $name"
-    done
-  fi
-  sql --single-transaction \
+  create_table=(
     -c "create table public.schema_migrations (
           filename text primary key,
           applied_at timestamptz not null default now(),
-          baselined boolean not null default false)" \
-    -c "alter table public.schema_migrations enable row level security" \
-    -c "revoke all on public.schema_migrations from public, anon, authenticated" \
-    ${baseline_values:+-c "insert into public.schema_migrations (filename, baselined) values $baseline_values"}
+          baselined boolean not null default false)"
+    -c "alter table public.schema_migrations enable row level security"
+    -c "revoke all on public.schema_migrations from public, anon, authenticated"
+  )
+  if [ "$(sql -c "select to_regclass('public.users') is not null")" = "t" ]; then
+    for file in "$scripts_dir"/[0-9][0-9][0-9]_*.sql; do
+      name="$(basename "$file")"
+      (( 10#${name:0:3} > 10#$baseline_last )) && continue
+      create_table+=(-c "insert into public.schema_migrations (filename, baselined) values ('$name', true)")
+      echo "baseline $name"
+    done
+  fi
+  sql --single-transaction "${create_table[@]}"
 fi
 
 applied=0

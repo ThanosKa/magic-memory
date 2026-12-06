@@ -2,7 +2,10 @@ name: Deploy
 
 # Puts main on the Cloudflare Worker on every push to main. CI does not run again here:
 # the full checks ran on the PR into main.
-# "Run workflow" in the Actions tab deploys main by hand and skips the database check.
+# "Run workflow" in the Actions tab goes through the same jobs.
+# plan finds scripts/*.sql changed since the last successful deploy (no secrets, no database).
+# When it finds some, migrate waits for an Approve on the production Environment, then backs up
+# the database, checks the migrations on a scratch copy and applies them; deploy runs after it.
 on:
   push:
     branches: [main]
@@ -17,8 +20,92 @@ permissions:
   actions: read
 
 jobs:
+  plan:
+    name: Find waiting migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      migrations: ${{ steps.diff.outputs.migrations }}
+    steps:
+      - name: Checkout the pushed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      # Compares with the last successful deploy, so files from a run that failed before deploy are listed again.
+      - name: List scripts/*.sql changed since the last successful deploy
+        id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh run list -R "$GITHUB_REPOSITORY" --workflow deploy.yml --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [ -z "$last" ] || ! git cat-file -e "$last^{commit}" 2>/dev/null; then last=HEAD~1; fi
+          changed=$(git diff --name-only "$last" HEAD -- ':(glob)scripts/[0-9][0-9][0-9]_*.sql' | tr '\n' ' ' | sed 's/ *$//')
+          echo "migrations=$changed" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Migrations"
+            echo "Last successful deploy: \`$last\`"
+            if [ -z "$changed" ]; then
+              echo "No scripts/*.sql changed: migrate is skipped and deploy runs."
+            else
+              echo "Changed since then: \`$changed\`"
+              echo "migrate waits for an Approve on the production Environment, then backs up the database, checks on a scratch copy and runs scripts/db/migrate.sh, which applies every file public.schema_migrations has not recorded. Its first run creates that table and records 001-007 as applied without running them."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  migrate:
+    name: Apply migrations
+    needs: plan
+    if: ${{ needs.plan.outputs.migrations != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Checkout the pushed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Install the Postgres client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-19
+          echo /usr/lib/postgresql/19/bin >> "$GITHUB_PATH"
+
+      # The repo is public: only the gpg-encrypted dump is ever written or uploaded.
+      - name: Back up the database
+        env:
+          MIGRATION_BACKUP_PASSPHRASE: ${{ secrets.MIGRATION_BACKUP_PASSPHRASE }}
+        run: scripts/db/backup.sh "$DATABASE_URL" "db-backup-${{ github.sha }}.sql.gpg"
+
+      - name: Upload the encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ github.sha }}
+          path: db-backup-${{ github.sha }}.sql.gpg
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Check the migrations on a scratch database
+        run: |
+          major=$(psql "$DATABASE_URL" -X -At -c "select current_setting('server_version_num')::int / 10000")
+          docker run -d --name scratch -e POSTGRES_PASSWORD=scratch -p 5433:5432 "postgres:$major"
+          until docker exec scratch pg_isready -h 127.0.0.1 -U postgres >/dev/null; do sleep 1; done
+          scripts/db/check-migrations.sh "$DATABASE_URL" "postgresql://postgres:scratch@127.0.0.1:5433/postgres"
+
+      - name: Apply the migrations
+        run: scripts/db/migrate.sh "$DATABASE_URL" | tee -a "$GITHUB_STEP_SUMMARY"
+
   deploy:
     name: Deploy to Cloudflare Workers
+    needs: [plan, migrate]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.migrate.result == 'success' || needs.migrate.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -42,22 +129,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 0
-
-      # Migrations are applied by hand and must land before the code that needs them.
-      # Compares with the last successful deploy, so it keeps stopping until a manual run.
-      - name: Stop if a database migration is waiting
-        if: ${{ github.event_name == 'push' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          last=$(gh run list -R "$GITHUB_REPOSITORY" --workflow deploy.yml --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
-          if [ -z "$last" ] || ! git cat-file -e "$last^{commit}" 2>/dev/null; then last=HEAD~1; fi
-          changed=$(git diff --name-only "$last" HEAD -- 'scripts/*.sql')
-          if [ -n "$changed" ]; then
-            echo "::error::Database files changed: $changed. Apply the migration, then press Run workflow to deploy."
-            exit 1
-          fi
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4

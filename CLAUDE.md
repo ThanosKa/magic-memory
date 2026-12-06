@@ -10,7 +10,7 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 - Balance: the header and the uploader share the SWR key `/api/credits`, so `mutate("/api/credits")` after anything that changes it.
 - `proxy.ts` is Next 16's middleware and guards only the `/restore` and `/profile` pages; each API route calls `auth()` itself.
 - Data access: `getSupabaseAdminClient()` (service role) and SQL functions, no ORM. The admin client bypasses row-level security, so the `users.clerk_user_id` filter in each route is the only access check. The client has no transactions: writes that land together are SQL functions called with `.rpc()`.
-- `scripts/`: the numbered SQL migrations (applied by hand) and `seo-audit.ts`.
+- `scripts/`: the numbered SQL migrations (applied by the deploy, `scripts/db/migrate.sh`), the local database scripts in `scripts/db/`, and `seo-audit.ts`.
 - Env vars: listed in `.env.example`, read from `process.env`. On the Worker a server-only name reaches `process.env` only when `cloudflare.config.ts` declares it (`bindings.secret()`).
 - Look and feel: the home page (`app/page.tsx`, `components/home/`) is the reference design. Colours are token classes from `app/globals.css`; light mode is a palette swap on `<html data-theme="light">`, so a new token goes in both blocks. `__tests__/theme/` guards colours and reduced motion.
 - Terms: `GLOSSARY.md`.
@@ -31,7 +31,7 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 ## Deploy
 
 - Production is the Cloudflare Worker `magic-memory`. Every push to `main` deploys it (`.github/workflows/deploy.yml`) without running CI again; there is no hand deploy.
-- Migrations are manual: the developer runs one on production before the code that needs it reaches `main`. The deploy stops when a `scripts/*.sql` file changed; the developer then uses Run workflow in the Actions tab (README, Deployment).
+- Migrations run in the deploy: when a `scripts/*.sql` file changed since the last successful deploy, the `migrate` job waits for the developer's Approve on the `production` Environment, backs up the database (encrypted artifact, 7 days), checks the migrations on a scratch copy, applies them, and only then the code deploys. Write them expand/contract (`.claude/docs/database.md`).
 - Logs: `npx wrangler tail magic-memory --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "Magic Memory (Cloudflare Worker)".
 - Errors: `worker/index.ts` wraps vinext's handler with `@sentry/cloudflare`, and `instrumentation.ts` / `instrumentation-client.ts` report server and browser errors to Better Stack (README, Error tracking).
 
