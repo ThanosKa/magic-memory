@@ -2,7 +2,9 @@
 # Applies every scripts/NNN_*.sql that public.schema_migrations has not recorded, in numeric order.
 # Each file runs in one transaction together with the row that records it.
 # First run on a database whose 001-007 were applied by hand (public.users exists, no table yet):
-# records 001-007 as applied without running them.
+# records 001-007 as applied without running them, after checking that the functions of 004 and 006
+# exist (005 and 007 only change grants, which the deploy's scratch copy does not carry);
+# otherwise it stops and records nothing.
 # Usage: scripts/db/migrate.sh <database-url>
 set -euo pipefail
 
@@ -22,6 +24,13 @@ if [ "$(sql -c "select to_regclass('public.schema_migrations') is null")" = "t" 
     -c "revoke all on public.schema_migrations from public, anon, authenticated"
   )
   if [ "$(sql -c "select to_regclass('public.users') is not null")" = "t" ]; then
+    baseline_ready="$(sql -c "select to_regprocedure('public.check_user_credits(uuid)') is not null
+      and to_regprocedure('public.deduct_credit_and_record_restoration(uuid,text,text,boolean)') is not null
+      and to_regprocedure('public.grant_purchase_credits(uuid,text,integer,integer,text)') is not null")"
+    if [ "$baseline_ready" != "t" ]; then
+      echo "Refusing to baseline: public.users exists but the functions of 004 and 006 do not. Apply the missing files by hand first." >&2
+      exit 1
+    fi
     for file in "$scripts_dir"/[0-9][0-9][0-9]_*.sql; do
       name="$(basename "$file")"
       (( 10#${name:0:3} > 10#$baseline_last )) && continue
