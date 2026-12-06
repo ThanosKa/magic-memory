@@ -7,7 +7,7 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 - Restore: `components/restore/restore-uploader.tsx` → `POST /api/restore` (auth, rate limit, multipart parsing and checks; image held in memory) → `lib/restore/restoration.ts` (Balance check, Replicate polled, then the Charge through SQL function `deduct_credit_and_record_restoration`) → Replicate output URL back to the browser.
 - Purchase: `components/pricing/pricing-cards.tsx` → `POST /api/stripe/create-checkout` → Stripe Checkout → `POST /api/stripe/webhook` adds credits and records the purchase.
 - New user: Clerk → `POST /api/clerk/webhook` creates the `users` row; `GET /api/credits` creates it as a fallback.
-- Balance: the header and the uploader share the SWR key `/api/credits`, so `mutate("/api/credits")` after anything that changes it.
+- Balance: the header and the uploader read it through `useBalance()` (`hooks/use-balance.ts`), the only code that names `/api/credits`. Its state is `loading`, `known` or `failed`, so an unknown Balance never shows as 0; call its `reload()` after anything that changes the Balance.
 - `proxy.ts` is Next 16's middleware and guards only the `/restore` and `/profile` pages; each API route calls `auth()` itself.
 - Data access: `getSupabaseAdminClient()` (service role) and SQL functions, no ORM. The admin client bypasses row-level security, so the `users.clerk_user_id` filter in each route is the only access check. The client has no transactions: writes that land together are SQL functions called with `.rpc()`.
 - `scripts/`: the numbered SQL migrations (applied by the deploy, `scripts/db/migrate.sh`), the local database scripts in `scripts/db/`, and `seo-audit.ts`.
@@ -38,6 +38,6 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 ## Code
 
 - Images live only in memory: the privacy page promises photos are never stored. The database holds metadata and the Replicate URL.
-- API responses are `{ success: true, data }` or `{ success: false, error }`, except `create-checkout`, which returns `{ success: true, url }` because `pricing-cards.tsx` reads `data.url`. Inputs go through Zod, or `parseRequestBody` in `lib/validations/utils.ts`. `/api/vitals` is the one anonymous route.
+- API responses are `{ success: true, data }` or `{ success: false, error }`; `/api/restore` adds a `code` to the failures the Restoration module answers. `lib/validations/replies.ts` defines the `/api/credits` and `/api/restore` replies once, for the route that builds them and the browser that parses them. The exception is `create-checkout`, which returns `{ success: true, url }` because `pricing-cards.tsx` reads `data.url`. Inputs go through Zod, or `parseRequestBody` in `lib/validations/utils.ts`. `/api/vitals` is the one anonymous route.
 - `logger` (`lib/logger.ts`) takes the context first; a raw `Error` under the `error` key serialises to `{}`, so pass `error.message`.
 - One-time setup runs in `useMountEffect` (`hooks/use-mount-effect.ts`).

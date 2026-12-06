@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useDropzone, type FileRejection } from "react-dropzone";
-import useSWR, { mutate } from "swr";
 import { Download, ImageIcon, RefreshCw } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { SectionLabel } from "@/components/layout/section-label";
@@ -15,13 +14,10 @@ import {
 } from "./restore-frames";
 import { Button } from "@/components/ui/button";
 import { ErrorAlert, type ErrorType } from "@/components/ui/error-alert";
+import { useBalance } from "@/hooks/use-balance";
 import { useMountEffect } from "@/hooks/use-mount-effect";
 import { cn } from "@/lib/utils";
-import {
-  fetchCredits,
-  restoreReplySchema,
-  type CreditsReply,
-} from "@/lib/validations/replies";
+import { restoreReplySchema } from "@/lib/validations/replies";
 
 type RestorationStage = "idle" | "restoring" | "complete";
 type ImageDimensions = { width: number; height: number };
@@ -130,18 +126,18 @@ async function requestRestore({
     });
 
     const restoreBody: unknown = await restoreResponse.json();
-    const restoreData = restoreReplySchema.parse(restoreBody);
+    const reply = restoreReplySchema.safeParse(restoreBody);
+    if (!reply.success) return { kind: "failed" };
 
-    if (!restoreData.success) {
-      if (restoreData.error?.includes("No credits")) {
-        return { kind: "out_of_credits", message: restoreData.error };
+    if (!reply.data.success) {
+      if (reply.data.code === "no_credits") {
+        return { kind: "out_of_credits", message: reply.data.error };
       }
       if (restoreResponse.status === 401) return { kind: "auth_error" };
       return { kind: "failed_with_toast" };
     }
 
-    if (!restoreData.data) return { kind: "failed" };
-    return { kind: "restored", imageUrl: restoreData.data.restoredImageUrl };
+    return { kind: "restored", imageUrl: reply.data.data.restoredImageUrl };
   } catch {
     return { kind: "failed" };
   }
@@ -209,23 +205,12 @@ export function RestoreUploader() {
     useState<ImageDimensions | null>(null);
   const [isPreparing, setIsPreparing] = useState(false);
 
-  const {
-    data: creditsData,
-    error: creditsFetchError,
-    mutate: reloadCredits,
-  } = useSWR<CreditsReply, Error>("/api/credits", fetchCredits);
-  const totalCredits = creditsData?.data?.totalCredits;
-  const freeResetTime = creditsData?.data?.freeResetTime;
-  const balanceKnown =
-    creditsData?.success === true && typeof totalCredits === "number";
-  const balanceFailed =
-    !balanceKnown && (Boolean(creditsFetchError) || creditsData !== undefined);
-  const hasCredits = balanceKnown && totalCredits > 0;
-  const isOutOfCredits = balanceKnown && totalCredits <= 0;
-  const creditsError =
-    creditsData?.success === false && typeof creditsData.error === "string"
-      ? creditsData.error
-      : null;
+  const { balance, reload: reloadBalance } = useBalance();
+  const balanceKnown = balance.status === "known";
+  const balanceFailed = balance.status === "failed";
+  const hasCredits = balance.status === "known" && balance.credits > 0;
+  const isOutOfCredits = balance.status === "known" && balance.credits <= 0;
+  const creditsError = balance.status === "failed" ? balance.message : null;
 
   const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(
     null,
@@ -339,7 +324,7 @@ export function RestoreUploader() {
       setRestoredImage(outcome.imageUrl);
       setStage("complete");
       completeProgress();
-      void mutate("/api/credits");
+      reloadBalance();
       return;
     }
 
@@ -370,7 +355,7 @@ export function RestoreUploader() {
     setProgress(0);
     setOriginalFilename("photo");
     setImageDimensions(null);
-    void mutate("/api/credits");
+    reloadBalance();
   };
 
   const handleClear = () => {
@@ -424,7 +409,6 @@ export function RestoreUploader() {
             <ErrorAlert
               type={error.type}
               message={error.message}
-              freeResetTime={freeResetTime}
               onDismiss={() => setError(null)}
               onRetry={
                 error.type === "generic"
@@ -481,7 +465,7 @@ export function RestoreUploader() {
             <ErrorAlert
               type="generic"
               message={CREDITS_LOAD_ERROR}
-              onRetry={() => void reloadCredits()}
+              onRetry={reloadBalance}
             />
           )}
 

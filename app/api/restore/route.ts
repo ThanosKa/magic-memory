@@ -7,6 +7,7 @@ import { getRedisClient } from "@/lib/redis";
 import { logger } from "@/lib/logger";
 import { createRestoration, describeError } from "@/lib/restore/restoration";
 import { asClerkUserId } from "@/lib/credits/ledger";
+import type { RestoreReply } from "@/lib/validations/replies";
 
 const restore = createRestoration();
 
@@ -176,7 +177,7 @@ export async function POST(request: NextRequest) {
 
     switch (result.status) {
       case "restored":
-        return NextResponse.json({
+        return NextResponse.json<RestoreReply>({
           success: true,
           data: {
             restoredImageUrl: result.restoredImageUrl,
@@ -184,29 +185,35 @@ export async function POST(request: NextRequest) {
           },
         });
       case "no_credits":
-        return NextResponse.json(
+        return NextResponse.json<RestoreReply>(
           {
             success: false,
             error: "No credits available. Purchase more credits to continue.",
+            code: result.status,
           },
           { status: 403 },
         );
       case "balance_unknown":
-        return NextResponse.json(
+        return NextResponse.json<RestoreReply>(
           {
             success: false,
             error: "We couldn't check your credits. Please try again.",
+            code: result.status,
           },
           { status: 503 },
         );
       case "restore_failed":
-        return NextResponse.json(
-          { success: false, error: result.message },
+        return NextResponse.json<RestoreReply>(
+          { success: false, error: result.message, code: result.status },
           { status: 500 },
         );
       case "charge_failed":
-        return NextResponse.json(
-          { success: false, error: "Failed to record restoration" },
+        return NextResponse.json<RestoreReply>(
+          {
+            success: false,
+            error: "Failed to record restoration",
+            code: result.status,
+          },
           { status: 500 },
         );
       default: {

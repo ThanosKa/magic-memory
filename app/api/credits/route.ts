@@ -4,14 +4,10 @@ import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
 import { findUser, provisionUser } from "@/lib/users";
 import { logger } from "@/lib/logger";
-import { z } from "zod";
-
-const creditResponseSchema = z.object({
-  paidCredits: z.number().int().min(0),
-  hasFreeDaily: z.boolean(),
-  totalCredits: z.number().int().min(0),
-  freeResetTime: z.string().optional(),
-});
+import {
+  creditsDataSchema,
+  type CreditsReply,
+} from "@/lib/validations/replies";
 
 export async function GET() {
   try {
@@ -20,7 +16,7 @@ export async function GET() {
 
     if (!userId) {
       logger.warn({ userId: "anonymous" }, "Unauthorized credits request");
-      return NextResponse.json(
+      return NextResponse.json<CreditsReply>(
         { success: false, error: "Unauthorized" },
         { status: 401 },
       );
@@ -38,7 +34,7 @@ export async function GET() {
         { userId, error: found.message },
         "Failed to read user from database",
       );
-      return NextResponse.json(
+      return NextResponse.json<CreditsReply>(
         { success: false, error: "Failed to load credits. Please try again." },
         { status: 500 },
       );
@@ -64,7 +60,7 @@ export async function GET() {
             { userId },
             "User not found in database and no email from Clerk",
           );
-          return NextResponse.json(
+          return NextResponse.json<CreditsReply>(
             {
               success: false,
               error: "User not found. Please contact support.",
@@ -88,7 +84,7 @@ export async function GET() {
             { userId, error: ensured.message },
             "Failed to create user",
           );
-          return NextResponse.json(
+          return NextResponse.json<CreditsReply>(
             {
               success: false,
               error: "Failed to create user. Please contact support.",
@@ -112,7 +108,7 @@ export async function GET() {
           { userId, error: errorMessage },
           "Failed to fetch user from Clerk",
         );
-        return NextResponse.json(
+        return NextResponse.json<CreditsReply>(
           {
             success: false,
             error: "Failed to fetch user details. Please contact support.",
@@ -137,13 +133,13 @@ export async function GET() {
       totalCredits,
     };
 
-    const validatedResponse = creditResponseSchema.safeParse(responseData);
+    const validatedResponse = creditsDataSchema.safeParse(responseData);
     if (!validatedResponse.success) {
       logger.error(
         { userId, error: validatedResponse.error.message },
         "Internal data validation error",
       );
-      return NextResponse.json(
+      return NextResponse.json<CreditsReply>(
         { success: false, error: "Internal data validation error" },
         { status: 500 },
       );
@@ -154,7 +150,7 @@ export async function GET() {
       "Credits fetched successfully",
     );
 
-    return NextResponse.json({
+    return NextResponse.json<CreditsReply>({
       success: true,
       data: validatedResponse.data,
     });
@@ -165,7 +161,7 @@ export async function GET() {
       { error: errorMessage },
       "Internal server error in GET /api/credits",
     );
-    return NextResponse.json(
+    return NextResponse.json<CreditsReply>(
       { success: false, error: "Internal server error" },
       { status: 500 },
     );
