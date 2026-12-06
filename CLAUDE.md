@@ -31,7 +31,7 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 ## Deploy
 
 - Production is the Cloudflare Worker `magic-memory`. Every push to `main` deploys it (`.github/workflows/deploy.yml`) without running CI again; there is no hand deploy.
-- Migrations run in the deploy: when a `scripts/*.sql` file changed since the last successful deploy, the `migrate` job waits for the developer's Approve on the `production` Environment, backs up the database (encrypted artifact, 7 days), checks the migrations on a scratch copy, applies them, and only then the code deploys. Write them expand/contract (`.claude/docs/database.md`).
+- Migrations run in the deploy: when a `scripts/*.sql` file changed since the last successful deploy, the `migrate` job runs without an approval in the `production` Environment (`main` only), backs up the database (encrypted artifact, 7 days), checks the migrations on a scratch copy, applies them, and only then the code deploys. Write them expand/contract (`.claude/docs/database.md`).
 - Logs: `npx wrangler tail magic-memory --format pretty` streams live requests (start it before the request). The last 3 days are in Better Stack Logs, source "Magic Memory (Cloudflare Worker)".
 - Errors: `worker/index.ts` wraps vinext's handler with `@sentry/cloudflare`, and `instrumentation.ts` / `instrumentation-client.ts` report server and browser errors to Better Stack (README, Error tracking).
 

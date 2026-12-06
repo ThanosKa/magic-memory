@@ -4,7 +4,7 @@ name: Deploy
 # the full checks ran on the PR into main.
 # "Run workflow" in the Actions tab goes through the same jobs.
 # plan finds scripts/*.sql changed since the last successful deploy (no secrets, no database).
-# When it finds some, migrate waits for an Approve on the production Environment, then backs up
+# When it finds some, migrate runs without an approval (production Environment, main only), then backs up
 # the database, checks the migrations on a scratch copy and applies them; deploy runs after it.
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
               echo "No scripts/*.sql changed: migrate is skipped and deploy runs."
             else
               echo "Changed since then: \`$changed\`"
-              echo "migrate waits for an Approve on the production Environment, then backs up the database, checks on a scratch copy and runs scripts/db/migrate.sh, which applies every file public.schema_migrations has not recorded. Its first run creates that table and records 001-007 as applied without running them."
+              echo "migrate runs without an approval, then backs up the database, checks on a scratch copy and runs scripts/db/migrate.sh, which applies every file public.schema_migrations has not recorded. Its first run creates that table and records 001-007 as applied without running them."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 

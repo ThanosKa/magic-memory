@@ -13,7 +13,7 @@ Supabase Postgres, with no ORM. Migrations are the numbered files in `scripts/`,
 
 1. Add the next numbered file in `scripts/` (`NNN_short_description.sql`).
 2. Grant access in the same file: Supabase stopped granting Data API access to new public tables on 2026-10-30, and `scripts/005_data_api_grants.sql` only covers tables that existed when it ran. A new table needs `grant all on <table> to service_role`.
-3. Merging into `main` applies it: the deploy's `migrate` job waits for the developer's Approve, backs up, checks it on a scratch database and runs `scripts/db/migrate.sh` before the code deploys. Never edit a file that has already run: `public.schema_migrations` records it by name and will not run it again. A fresh database runs every file in numeric order (`pnpm db:reset`).
+3. Merging into `main` applies it: the deploy's `migrate` job runs without an approval, backs up, checks it on a scratch database and runs `scripts/db/migrate.sh` before the code deploys. Never edit a file that has already run: `public.schema_migrations` records it by name and will not run it again. A fresh database runs every file in numeric order (`pnpm db:reset`).
    Write it expand/contract: the previous deploy keeps serving while it applies, so add first (new column, new function) and remove the old shape only in a later migration, once no deployed code reads it.
 
 ## SQL functions
