@@ -154,14 +154,7 @@ cp .env.example .env.local
 
 ### Database Setup
 
-Run the SQL migrations in order:
-
-```bash
-psql "$SUPABASE_DB_URL" -f scripts/001_create_users_table.sql \
-  -f scripts/002_create_restorations_table.sql \
-  -f scripts/003_create_purchases_table.sql \
-  -f scripts/004_create_atomic_credit_functions.sql
-```
+`pnpm db:reset` starts a local Supabase stack (Docker or OrbStack, ports 55421-55429), empties its database, applies every `scripts/NNN_*.sql` in order with `scripts/db/migrate.sh`, and loads `scripts/db/seed-local.sql`. To run the app against it, copy the local block of `.env.example` into `.env.development.local` (Next loads it ahead of `.env.local`). `supabase stop` stops the stack.
 
 ### Run Locally
 
@@ -177,6 +170,7 @@ pnpm dev
 - `pnpm typecheck` — TypeScript without emit.
 - `pnpm test` — Vitest suite, runs once (`pnpm test:watch` for watch mode).
 - `pnpm test:coverage` — Vitest with coverage.
+- `pnpm test:db` — `__tests__/db/` against the local stack (start it with `pnpm db:reset`): the credit ledger, Provisioning and the Data API grants on real Postgres. `scripts/db/prove-migrate.sh` checks the migration runner on scratch databases.
 - `pnpm check` — lint, format check, typecheck and tests in one go, stopping at the first failure. The `.githooks/pre-push` hook runs it before every push (`pnpm install` turns the hook on; `git push --no-verify` skips it).
 
 ### SEO Check

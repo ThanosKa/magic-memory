@@ -16,10 +16,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:db": "scripts/db/test-local.sh",
     "typecheck": "tsc --noEmit",
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
-    "start:vinext": "vite preview"
+    "start:vinext": "vite preview",
+    "db:reset": "scripts/db/reset-local.sh"
   },
   "dependencies": {
     "@clerk/nextjs": "latest",

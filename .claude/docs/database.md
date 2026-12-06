@@ -1,6 +1,12 @@
 # Database
 
-Supabase Postgres, with no ORM and no migration tool. Ask the developer before running anything against Supabase.
+Supabase Postgres, with no ORM. Migrations are the numbered files in `scripts/`, applied in order by `scripts/db/migrate.sh`, which records each one in `public.schema_migrations`. Ask the developer before running anything against the hosted Supabase.
+
+## Local database
+
+- `pnpm db:reset` starts the local Supabase stack (`supabase/config.toml`, ports 55421-55429), empties it, applies `scripts/` with `migrate.sh` and loads `scripts/db/seed-local.sql`. Use it freely; it never reaches the hosted database.
+- The scripts under `scripts/db/` take the URL from `supabase status` and stop unless its host is `127.0.0.1` or `localhost`. Never pass the `DATABASE_URL` from `.env.local` to them: it is production.
+- `pnpm test:db` runs `__tests__/db/` against the stack through the Data API, which PGlite cannot cover: concurrent Charges, the Provisioning race and the role grants. CI does not run it.
 
 ## Changing the schema
 
