@@ -4,7 +4,7 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 
 ## Where things are
 
-- Restore: `components/restore/restore-uploader.tsx` → `POST /api/restore` (multipart, image held in memory) → Replicate (polled) → SQL function `deduct_credit_and_record_restoration` → Replicate output URL back to the browser.
+- Restore: `components/restore/restore-uploader.tsx` → `POST /api/restore` (auth, rate limit, multipart parsing and checks; image held in memory) → `lib/restore/restoration.ts` (Balance check, Replicate polled, then the Charge through SQL function `deduct_credit_and_record_restoration`) → Replicate output URL back to the browser.
 - Purchase: `components/pricing/pricing-cards.tsx` → `POST /api/stripe/create-checkout` → Stripe Checkout → `POST /api/stripe/webhook` adds credits and records the purchase.
 - New user: Clerk → `POST /api/clerk/webhook` creates the `users` row; `GET /api/credits` creates it as a fallback.
 - Balance: the header and the uploader share the SWR key `/api/credits`, so `mutate("/api/credits")` after anything that changes it.

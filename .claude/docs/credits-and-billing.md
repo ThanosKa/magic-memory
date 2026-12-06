@@ -1,21 +1,23 @@
 # Credits and billing
 
-Money rules. Every section applies to any diff that touches `app/api/restore/`, `app/api/stripe/`, `app/api/credits/`, `lib/credits/` or `lib/constants.ts`; those changes ship with tests in `__tests__/`.
+Money rules. Every section applies to any diff that touches `app/api/restore/`, `app/api/stripe/`, `app/api/credits/`, `lib/credits/`, `lib/restore/` or `lib/constants.ts`; those changes ship with tests in `__tests__/`.
 
-`lib/credits/ledger.ts` (`createCreditLedger()`) is the only path from application code to the credit SQL functions, with one failure shape and branded `ClerkUserId` / `UserId` types. The Stripe webhook and `POST /api/restore` use it. Routes never import `lib/credits/ledger-db.ts`.
+`lib/credits/ledger.ts` (`createCreditLedger()`) is the only path from application code to the credit SQL functions, with one failure shape and branded `ClerkUserId` / `UserId` types. The Stripe webhook and the Restoration module behind `POST /api/restore` (`lib/restore/restoration.ts`) use it. Routes never import `lib/credits/ledger-db.ts`.
 
 ## The credit model
 
 - One balance: `users.paid_credits` (`CHECK >= 0`). One successful restoration costs one credit. Credits never expire.
 - All sales are final: `app/terms/page.tsx` promises no refunds under any circumstances. A Charge is never undone: it runs last, after Replicate succeeded, so a failed run costs nothing.
 - A new user gets one one-time credit, defined once as `SIGNUP_CREDITS` in `lib/users/index.ts`, used by `app/api/clerk/webhook/route.ts` and `provisionUser` in the same file.
-- The daily free credit was removed on purpose (commits `dca4871`, `fcd4c84`, `1555030`). `/api/restore` gates on `paid_credits` alone, and `/api/credits` reports `hasFreeDaily: false`, because adding it showed users a phantom credit that returned 403 when spent. `__tests__/api/restore/route.test.ts` holds the regression test.
+- The daily free credit was removed on purpose (commits `dca4871`, `fcd4c84`, `1555030`). `/api/restore` gates on `paid_credits` alone, and `/api/credits` reports `hasFreeDaily: false`, because adding it showed users a phantom credit that returned 403 when spent. `__tests__/api/restore/route-pglite.test.ts` holds the regression test, against the real `check_user_credits`.
 - These free-credit leftovers are inert, so leave them unwired: `chargeRestoration` always sends `p_use_free_credit: false` to SQL, the helpers in `lib/redis.ts`, the free columns from `check_user_credits`, `restorations.used_free_credit`, `APP_CONFIG.freeRestorationPerDay`.
 - Public copy must not promise the daily credit back; `__tests__/copy/free-credit-claims.test.ts` fails if it does.
 
 ## `POST /api/restore`
 
-- Keep the order: auth, rate limit, input validation, credit check (`ledger.balance`), Replicate, then charge. A failed run costs nothing because the charge comes after Replicate succeeds. A `balance` failure of `db_error` answers 503 "We couldn't check your credits. Please try again." (the text must not contain "No credits", which the uploader sends to the out-of-credits screen); `user_not_found` and an empty Balance answer 403 "No credits available..."; a failed Charge answers 500 "Failed to record restoration".
+- The route does auth, rate limit and input validation, then calls `createRestoration()` from `lib/restore/restoration.ts`, which owns the money order: Balance check (`ledger.balance`), Replicate, then the Charge. A failed run costs nothing because the Charge comes after Replicate succeeds. The module answers a `RestorationResult` and the route maps each `status` to HTTP with an exhaustive `switch`: `balance_unknown` (a `db_error` Balance read) answers 503 "We couldn't check your credits. Please try again." (the text must not contain "No credits", which the uploader sends to the out-of-credits screen); `no_credits` (no User row or an empty Balance) answers 403 "No credits available..."; `restore_failed` answers 500 with the Restorer's message; `charge_failed` answers 500 "Failed to record restoration".
+- Two requests at a Balance of 1 both pass the Balance check and both run Replicate; the row lock lets one Charge through and the other answers 500. `__tests__/api/restore/route-pglite.test.ts` pins this known cost.
+- The tests run the real ledger SQL in PGlite: `__tests__/lib/restore/restoration.test.ts` for the module, `__tests__/api/restore/route-pglite.test.ts` for the route. Only Clerk, Replicate and the rate limiter are mocked.
 - Charge only through the `deduct_credit_and_record_restoration` SQL function, via the ledger's `chargeRestoration`, with the caller's Clerk id as a `ClerkUserId`. It locks the user row, rejects an empty balance and inserts the `restorations` row in one transaction.
 - Keep `noStore()` at the top of the handler: without it Next caches the Replicate polling requests.
 - `restorations.original_image_url` holds the placeholder `ephemeral:<filename>`, because the original is never stored.
