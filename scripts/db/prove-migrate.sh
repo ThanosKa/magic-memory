@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs migrate.sh against three scratch databases on the local stack and checks each outcome:
 # empty (applies every file), 001-007 applied by hand without the table, as production was
-# (records 001-007 as baseline and applies only the later files), and a second run (changes nothing).
+# (records 001-007 as baseline and applies only the later files), a second run (changes nothing),
+# and 001-003 only (refuses to baseline and records nothing).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 source scripts/db/local-env.sh
@@ -38,7 +39,14 @@ echo "$out"
 [ "$(grep -c '^baseline ' <<<"$out")" = 7 ] || fail "applied by hand: expected 7 baselines"
 [ "$(grep -c '^apply ' <<<"$out")" = "$later" ] || fail "applied by hand: expected $later applies"
 
-for db in migrate_proof_empty migrate_proof_by_hand; do
+fresh migrate_proof_partial
+for file in scripts/00[1-3]_*.sql; do
+  psql "$(scratch_url migrate_proof_partial)" -X -q -v ON_ERROR_STOP=1 -f "$file" >/dev/null
+done
+if scripts/db/migrate.sh "$(scratch_url migrate_proof_partial)" 2>&1; then fail "partial: baselined a database without 004-007"; fi
+[ "$(count migrate_proof_partial "select to_regclass('public.schema_migrations') is null")" = t ] || fail "partial: created schema_migrations"
+
+for db in migrate_proof_empty migrate_proof_by_hand migrate_proof_partial; do
   psql "$admin" -X -q -c "drop database $db"
 done
-echo "migrate.sh: all three cases pass"
+echo "migrate.sh: all four cases pass"

@@ -10,7 +10,7 @@ The numbered files in `scripts/` stay the only migrations. One runner, `scripts/
 
 The deploy's `plan` job lists `scripts/*.sql` changed since the last successful deploy, with no secrets and no database access. When it finds some, the `migrate` job runs in the `production` Environment and waits for the developer's Approve, then backs up the `public` schema (`pg_dump` encrypted with `gpg --symmetric`, a 7-day artifact), applies the migrations to a scratch Postgres holding a copy of the production schema, applies them to production, and only then lets `deploy` run.
 
-The first run finds production with 001-007 applied by hand and no table, creates the table and records 001-007 without running them.
+The first run finds production with 001-007 applied by hand and no table, checks that the functions of 004 and 006 exist, creates the table and records 001-007 without running them. When those functions are missing it stops and records nothing, so a file never applied by hand is not marked as done.
 
 Migrations are written expand/contract, because the previous deploy keeps serving while they apply.
 
