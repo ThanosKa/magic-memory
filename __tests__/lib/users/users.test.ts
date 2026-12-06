@@ -14,6 +14,7 @@ import {
   profileFromClerk,
   SIGNUP_CREDITS,
   type UserProfile,
+  type UsersDb,
 } from "@/lib/users";
 import {
   createPgliteLedger,
@@ -244,6 +245,30 @@ describe("provisionUser", () => {
       user: { email: "stored@example.com", paidCredits: 50 },
     });
     expect(await rows()).toEqual(before);
+    expect(sendWelcomeEmail).not.toHaveBeenCalled();
+  });
+
+  it("answers already_existed when the email conflict is this Clerk id's own row, as when two Provisionings race", async () => {
+    const racing: UsersDb = {
+      ...pg.users,
+      async insertIfAbsent(row) {
+        await pg.users.insertIfAbsent(row);
+        return { status: "email_taken" };
+      },
+    };
+
+    const result = await createUsers(() => racing).provisionUser({
+      profile: profile({ emailVerified: false }),
+      sendWelcomeEmail,
+    });
+
+    expect(result).toMatchObject({ ok: true, outcome: "already_existed" });
+    expect(await rows()).toEqual([
+      expect.objectContaining({
+        clerk_user_id: NEW_ID,
+        paid_credits: SIGNUP_CREDITS,
+      }),
+    ]);
     expect(sendWelcomeEmail).not.toHaveBeenCalled();
   });
 

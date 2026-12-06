@@ -176,7 +176,10 @@ export function createUsers(openDb: () => UsersDb = supabaseUsersDb): Users {
             failed(VANISHED_AFTER_CONFLICT)
           );
         case "email_taken":
-          return relinkByEmail({ db, profile });
+          return (
+            existing(await db.findUser(clerkUserId)) ??
+            relinkByEmail({ db, profile })
+          );
         case "error":
           return failed(inserted.message);
         default: {

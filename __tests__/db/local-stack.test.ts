@@ -140,9 +140,10 @@ describe("Provisioning through the Data API", () => {
       users.provisionUser({ profile, sendWelcomeEmail }),
     ]);
 
-    expect(results.filter((r) => r.ok && r.outcome === "created")).toHaveLength(
-      1,
-    );
+    expect(results.map((r) => (r.ok ? r.outcome : r.message)).sort()).toEqual([
+      "already_existed",
+      "created",
+    ]);
     expect(sendWelcomeEmail).toHaveBeenCalledTimes(1);
     expect(await balanceOf(profile.clerkUserId)).toBe(SIGNUP_CREDITS);
   });
