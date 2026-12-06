@@ -136,6 +136,10 @@ describe("a Restoration on real SQL", () => {
     });
     expect(client.predictions.create).not.toHaveBeenCalled();
     expect(await restorations()).toHaveLength(0);
+    expect(logger.warn).toHaveBeenCalledWith(
+      { userId: USER, creditCheck: { ok: true, paidCredits: 0 } },
+      "No paid credits available",
+    );
   });
 
   it("answers no_credits to a User with no row without running the Restorer", async () => {
@@ -204,6 +208,7 @@ describe("a Restoration on real SQL", () => {
   it.each([
     { cause: "socket hang up", logged: "socket hang up" },
     { cause: "", logged: undefined },
+    { cause: null, logged: undefined },
     { cause: { code: 502 }, logged: '{"code":502}' },
   ])("logs a cause of $cause as $logged", async ({ cause, logged }) => {
     client.predictions.create.mockRejectedValue(
