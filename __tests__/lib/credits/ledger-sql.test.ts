@@ -123,30 +123,4 @@ describe("credit ledger on real SQL", () => {
       paidCredits: 0,
     });
   });
-
-  it("a Reversal returns one credit and removes the Restoration", async () => {
-    await setBalance(2);
-    const charged = await ledger.chargeRestoration(CLERK_ID, URLS);
-    if (!charged.ok) throw new Error("charge should succeed");
-
-    expect(await ledger.reverseRestoration(charged.restorationId)).toBe(true);
-
-    expect(await ledger.balance(CLERK_ID)).toEqual({
-      ok: true,
-      paidCredits: 2,
-    });
-    expect((await counts()).restorations).toBe(0);
-  });
-
-  it("a Reversal of an unknown Restoration changes nothing", async () => {
-    await setBalance(2);
-
-    expect(
-      await ledger.reverseRestoration("00000000-0000-0000-0000-000000000000"),
-    ).toBe(false);
-    expect(await ledger.balance(CLERK_ID)).toEqual({
-      ok: true,
-      paidCredits: 2,
-    });
-  });
 });

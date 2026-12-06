@@ -49,7 +49,6 @@ export type CreditLedger = {
     user: UserId,
     purchase: PurchaseToGrant,
   ): Promise<{ ok: true; granted: boolean } | LedgerFailure>;
-  reverseRestoration(restorationId: string): Promise<boolean>;
 };
 
 export type PurchaseToGrant = {
@@ -198,32 +197,6 @@ export function createCreditLedger(
       });
       if (error) return dbError(error);
       return { ok: true, granted: data === true };
-    },
-
-    async reverseRestoration(restorationId) {
-      const db = openDb();
-
-      try {
-        const { data, error } = await db.call("rollback_restoration", {
-          p_restoration_id: restorationId,
-        });
-        if (error) {
-          logger.error(
-            { error, restorationId },
-            "Error rolling back restoration",
-          );
-          return false;
-        }
-
-        logger.info({ restorationId }, "Restoration rolled back successfully");
-        return data === true;
-      } catch (error) {
-        logger.error(
-          { error: messageOf(error), restorationId },
-          "Exception rolling back restoration",
-        );
-        return false;
-      }
     },
   };
 }
