@@ -1,4 +1,4 @@
-export const CREDIT_PACKAGES = {
+export const CREDIT_PACKS = {
   starter: {
     name: "Starter",
     credits: 20,
@@ -48,22 +48,12 @@ export const CREDIT_PACKAGES = {
   },
 } as const;
 
-export type PackageType = keyof typeof CREDIT_PACKAGES;
+export type CreditPackName = keyof typeof CREDIT_PACKS;
 
-export function isPackageType(value: string): value is PackageType {
-  return Object.hasOwn(CREDIT_PACKAGES, value);
+export function isCreditPackName(value: string): value is CreditPackName {
+  return Object.hasOwn(CREDIT_PACKS, value);
 }
 
 export function perPhotoPrice(pkg: { price: number; credits: number }): string {
   return `€${(pkg.price / pkg.credits / 100).toFixed(2)}`;
 }
-
-export const APP_CONFIG = {
-  name: "Magic Memory",
-  description: "Magic Memory restores your old photos with AI",
-  freeRestorationPerDay: 1,
-  maxFileSize: 10 * 1024 * 1024,
-  maxImageDimension: 4000,
-  supportedFormats: ["image/jpeg", "image/png", "image/webp"],
-  processingTimeSeconds: { min: 5, max: 60 },
-} as const;

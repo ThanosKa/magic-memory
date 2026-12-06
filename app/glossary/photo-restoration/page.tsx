@@ -9,7 +9,7 @@ import { ArticleHeading } from "@/components/layout/article-heading";
 import { PageContainer } from "@/components/layout/page-container";
 import { FinalCta } from "@/components/layout/final-cta";
 import { Button, ButtonArrow } from "@/components/ui/button";
-import { CREDIT_PACKAGES, perPhotoPrice } from "@/lib/constants";
+import { CREDIT_PACKS, perPhotoPrice } from "@/lib/constants";
 
 const Header = dynamic(
   () => import("@/components/header").then((m) => m.Header),
@@ -33,8 +33,8 @@ export const metadata: Metadata = pageMetadata({
   },
 });
 
-const LOWEST_PER_PHOTO = perPhotoPrice(CREDIT_PACKAGES.premium);
-const HIGHEST_PER_PHOTO = perPhotoPrice(CREDIT_PACKAGES.starter);
+const LOWEST_PER_PHOTO = perPhotoPrice(CREDIT_PACKS.premium);
+const HIGHEST_PER_PHOTO = perPhotoPrice(CREDIT_PACKS.starter);
 
 const faqs: FAQItem[] = [
   {

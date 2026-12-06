@@ -1,13 +1,31 @@
-import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
+// @vitest-environment node
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { NextRequest } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
+import { logger } from "@/lib/logger";
 import { POST } from "@/app/api/stripe/create-checkout/route";
-import { CREDIT_PACKAGES } from "@/lib/constants";
+import { CREDIT_PACKS } from "@/lib/constants";
+import {
+  createPgliteLedger,
+  type PgliteLedger,
+} from "@/__tests__/lib/credits/pglite-ledger-db";
+
+let pg: PgliteLedger;
 
 vi.mock("@clerk/nextjs/server");
-vi.mock("@/lib/supabase/server");
 vi.mock("@/lib/logger");
+vi.mock("@/lib/users/users-db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/users/users-db")>()),
+  supabaseUsersDb: () => pg.users,
+}));
 
 const { mockStripeCheckoutCreate } = vi.hoisted(() => {
   return { mockStripeCheckoutCreate: vi.fn() };
@@ -33,11 +51,50 @@ function createMockRequest(body: Record<string, unknown>): NextRequest {
   } as unknown as NextRequest;
 }
 
+function signIn(userId: string | null = "user_123") {
+  vi.mocked(auth).mockResolvedValue({ userId } as Awaited<
+    ReturnType<typeof auth>
+  >);
+}
+
+function withPriceId(packageType: "starter" | "growth", priceId: string) {
+  const original = CREDIT_PACKS[packageType].priceId;
+  Object.defineProperty(CREDIT_PACKS[packageType], "priceId", {
+    value: priceId,
+    writable: true,
+    configurable: true,
+  });
+  return () =>
+    Object.defineProperty(CREDIT_PACKS[packageType], "priceId", {
+      value: original,
+      writable: true,
+      configurable: true,
+    });
+}
+
+async function checkout(packageType: string) {
+  const response = await POST(createMockRequest({ packageType }));
+  return { status: response.status, body: (await response.json()) as unknown };
+}
+
+async function insertUser() {
+  const [row] = await pg.query<{ id: string }>(
+    "INSERT INTO users (clerk_user_id, email) VALUES ('user_123', 'ada@example.com') RETURNING id",
+  );
+  if (!row) throw new Error("test user insert returned no row");
+  return row.id;
+}
+
 describe("POST /api/stripe/create-checkout", () => {
   const originalStripeSecret = process.env.STRIPE_SECRET_KEY;
 
-  beforeEach(() => {
+  beforeAll(async () => {
+    pg = await createPgliteLedger();
+  }, 60_000);
+
+  beforeEach(async () => {
     vi.clearAllMocks();
+    await pg.query("TRUNCATE users CASCADE");
     mockStripeCheckoutCreate.mockReset();
     mockStripeCheckoutCreate.mockResolvedValue({
       id: "cs_test_123",
@@ -46,8 +103,9 @@ describe("POST /api/stripe/create-checkout", () => {
     process.env.STRIPE_SECRET_KEY = "sk_test_dummy";
   });
 
-  afterAll(() => {
+  afterAll(async () => {
     process.env.STRIPE_SECRET_KEY = originalStripeSecret;
+    await pg.close();
   });
 
   it("returns 401 when not authenticated", async () => {
@@ -77,145 +135,87 @@ describe("POST /api/stripe/create-checkout", () => {
     expect(data).toHaveProperty("success", false);
   });
 
-  it("returns error when user not found in database", async () => {
-    vi.mocked(auth).mockResolvedValue({ userId: "user_123" } as Awaited<
-      ReturnType<typeof auth>
-    >);
+  it("returns 404 with today's text when the User has no row", async () => {
+    signIn();
+    const restore = withPriceId("starter", "price_starter");
 
-    const mockSupabase = {
-      from: vi.fn().mockReturnValue({
-        select: vi.fn().mockReturnValue({
-          eq: vi.fn().mockReturnValue({
-            single: vi.fn().mockResolvedValue({
-              data: null,
-              error: { message: "Not found" },
-            }),
-          }),
-        }),
-      }),
-    };
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
-    );
-
-    const originalPriceId = CREDIT_PACKAGES.starter.priceId;
-    Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
-      value: "price_starter",
-      writable: true,
-      configurable: true,
-    });
-
-    const request = createMockRequest({ packageType: "starter" });
-    const response = await POST(request);
-    const data: unknown = await response.json();
-
-    expect(response.status).toBe(404);
-    expect(data).toHaveProperty("success", false);
-    expect(data).toHaveProperty(
-      "error",
-      expect.stringContaining("couldn't find your account"),
-    );
-
-    Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
-      value: originalPriceId,
-      writable: true,
-      configurable: true,
-    });
+    try {
+      expect(await checkout("starter")).toEqual({
+        status: 404,
+        body: {
+          success: false,
+          error:
+            "We couldn't find your account. Please refresh the page and try again, or contact support.",
+        },
+      });
+    } finally {
+      restore();
+    }
+    expect(mockStripeCheckoutCreate).not.toHaveBeenCalled();
   });
 
-  it("returns checkout URL on success", async () => {
-    vi.mocked(auth).mockResolvedValue({ userId: "user_123" } as Awaited<
-      ReturnType<typeof auth>
-    >);
+  it("returns 503, not 404, and logs the error when the User read fails", async () => {
+    const logError = vi.spyOn(logger, "error");
+    signIn();
+    const restore = withPriceId("starter", "price_starter");
+    await insertUser();
+    await pg.query("ALTER TABLE users RENAME TO users_away");
 
-    const mockUser = {
-      id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
-      email: "kazakis.th@gmail.com",
-    };
-
-    const mockSupabase = {
-      from: vi.fn().mockReturnValue({
-        select: vi.fn().mockReturnValue({
-          eq: vi.fn().mockReturnValue({
-            single: vi.fn().mockResolvedValue({ data: mockUser, error: null }),
-          }),
-        }),
-      }),
-    };
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
+    try {
+      expect(await checkout("starter")).toEqual({
+        status: 503,
+        body: {
+          success: false,
+          error: "We couldn't load your account. Please try again.",
+        },
+      });
+    } finally {
+      await pg.query("ALTER TABLE users_away RENAME TO users");
+      restore();
+    }
+    expect(mockStripeCheckoutCreate).not.toHaveBeenCalled();
+    expect(logError).toHaveBeenCalledWith(
+      { userId: "user_123", error: expect.any(String) },
+      "Failed to read user for checkout",
     );
-
-    const originalPriceId = CREDIT_PACKAGES.starter.priceId;
-    Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
-      value: "price_starter",
-      writable: true,
-      configurable: true,
-    });
-
-    const request = createMockRequest({ packageType: "starter" });
-    const response = await POST(request);
-    const data: unknown = await response.json();
-
-    expect(response.status).toBe(200);
-    expect(data).toHaveProperty("success", true);
-    expect(data).toHaveProperty("url", "https://checkout.stripe.com/test");
-
-    Object.defineProperty(CREDIT_PACKAGES.starter, "priceId", {
-      value: originalPriceId,
-      writable: true,
-      configurable: true,
-    });
   });
 
-  it("includes correct metadata in checkout session", async () => {
-    vi.mocked(auth).mockResolvedValue({ userId: "user_123" } as Awaited<
-      ReturnType<typeof auth>
-    >);
+  it("returns the checkout URL", async () => {
+    signIn();
+    const restore = withPriceId("starter", "price_starter");
+    await insertUser();
 
-    const mockUser = {
-      id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
-      email: "kazakis.th@gmail.com",
-    };
+    try {
+      expect(await checkout("starter")).toEqual({
+        status: 200,
+        body: { success: true, url: "https://checkout.stripe.com/test" },
+      });
+    } finally {
+      restore();
+    }
+  });
 
-    const mockSupabase = {
-      from: vi.fn().mockReturnValue({
-        select: vi.fn().mockReturnValue({
-          eq: vi.fn().mockReturnValue({
-            single: vi.fn().mockResolvedValue({ data: mockUser, error: null }),
-          }),
-        }),
-      }),
-    };
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      mockSupabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
-    );
+  it("puts the User id, Clerk id and email of the row on the session", async () => {
+    signIn();
+    const restore = withPriceId("growth", "price_growth");
+    const userId = await insertUser();
 
-    const originalPriceId = CREDIT_PACKAGES.growth.priceId;
-    Object.defineProperty(CREDIT_PACKAGES.growth, "priceId", {
-      value: "price_growth",
-      writable: true,
-      configurable: true,
-    });
-
-    const request = createMockRequest({ packageType: "growth" });
-    await POST(request);
+    try {
+      await checkout("growth");
+    } finally {
+      restore();
+    }
 
     expect(mockStripeCheckoutCreate).toHaveBeenCalledWith(
       expect.objectContaining({
+        customer_email: "ada@example.com",
         metadata: expect.objectContaining({
-          userId: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
+          userId,
           clerkUserId: "user_123",
           packageType: "growth",
           credits: "60",
         }),
       }),
     );
-
-    Object.defineProperty(CREDIT_PACKAGES.growth, "priceId", {
-      value: originalPriceId,
-      writable: true,
-      configurable: true,
-    });
   });
 });

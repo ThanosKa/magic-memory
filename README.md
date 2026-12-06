@@ -154,14 +154,7 @@ cp .env.example .env.local
 
 ### Database Setup
 
-Run the SQL migrations in order:
-
-```bash
-psql "$SUPABASE_DB_URL" -f scripts/001_create_users_table.sql \
-  -f scripts/002_create_restorations_table.sql \
-  -f scripts/003_create_purchases_table.sql \
-  -f scripts/004_create_atomic_credit_functions.sql
-```
+`pnpm db:reset` starts a local Supabase stack (Docker or OrbStack, ports 55421-55429), empties its database, applies every `scripts/NNN_*.sql` in order with `scripts/db/migrate.sh`, and loads `scripts/db/seed-local.sql`. To run the app against it, copy the local block of `.env.example` into `.env.development.local` (Next loads it ahead of `.env.local`). `supabase stop` stops the stack.
 
 ### Run Locally
 
@@ -177,6 +170,7 @@ pnpm dev
 - `pnpm typecheck` — TypeScript without emit.
 - `pnpm test` — Vitest suite, runs once (`pnpm test:watch` for watch mode).
 - `pnpm test:coverage` — Vitest with coverage.
+- `pnpm test:db` — `__tests__/db/` against the local stack (start it with `pnpm db:reset`): the credit ledger, Provisioning and the Data API grants on real Postgres. `scripts/db/prove-migrate.sh` checks the migration runner on scratch databases.
 - `pnpm check` — lint, format check, typecheck and tests in one go, stopping at the first failure. The `.githooks/pre-push` hook runs it before every push (`pnpm install` turns the hook on; `git push --no-verify` skips it).
 
 ### SEO Check
@@ -238,7 +232,7 @@ magic-memory.dev runs on Cloudflare Workers through [vinext](https://github.com/
 
 The port changed a few versions on purpose: `vinext init` moved React and React DOM to 19.3.1 and `@vitejs/plugin-react` to 6, and Vitest had to follow to 4.1 to share Vite 8. `patches/vinext@1.4.4.patch` gives `fill` images a `srcset`.
 
-Merging to `main` updates the Worker: `.github/workflows/deploy.yml` builds and deploys on every push to `main`, without running CI again. It needs the repo secret `CLOUDFLARE_API_TOKEN` and the repo variables `CLOUDFLARE_ACCOUNT_ID` and `NEXT_PUBLIC_*`; Worker secrets stay on the Worker. If a merge changes `scripts/*.sql`, the deploy stops: apply the migration, then press Run workflow in the Actions tab.
+Merging to `main` updates the Worker: `.github/workflows/deploy.yml` builds and deploys on every push to `main`, without running CI again. It needs the repo secret `CLOUDFLARE_API_TOKEN` and the repo variables `CLOUDFLARE_ACCOUNT_ID` and `NEXT_PUBLIC_*`; Worker secrets stay on the Worker. If a merge changes `scripts/*.sql`, the `migrate` job runs first and waits for an Approve on the `production` Environment (Actions tab, Review deployments). It then backs up the `public` schema with `pg_dump`, encrypted with `gpg` (artifact `db-backup-<sha>`, kept 7 days; decrypt with `gpg --decrypt` and `MIGRATION_BACKUP_PASSPHRASE` from `.env.local`), applies the migrations to a scratch Postgres, applies them to production with `scripts/db/migrate.sh`, and only then deploys. It needs the `production` Environment secrets `DATABASE_URL` and `MIGRATION_BACKUP_PASSPHRASE`.
 
 ### Preview the Worker build locally
 
@@ -249,7 +243,7 @@ pnpm build:vinext
 pnpm start:vinext
 ```
 
-`pnpm build` and `pnpm start` still run the plain Next.js build. Production does not use it; it stays only while the Vercel project is the way back.
+`pnpm build` and `pnpm start` still run the plain Next.js build. Production does not use it; CI runs it on pull requests into `main` (see CI).
 
 ### Error tracking
 

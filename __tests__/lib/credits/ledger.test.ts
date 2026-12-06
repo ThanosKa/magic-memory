@@ -1,17 +1,14 @@
 import { describe, it, expect, expectTypeOf, vi, beforeEach } from "vitest";
 import { logger } from "@/lib/logger";
+import { createCreditLedger } from "@/lib/credits/ledger";
+import type { LedgerDb, LedgerFunction } from "@/lib/credits/ledger-db";
 import {
   asClerkUserId,
   asUserId,
-  createCreditLedger,
   type ClerkUserId,
+  type FindUserResult,
   type UserId,
-} from "@/lib/credits/ledger";
-import type {
-  LedgerDb,
-  LedgerFunction,
-  UserLookup,
-} from "@/lib/credits/ledger-db";
+} from "@/lib/users";
 
 vi.mock("@/lib/logger", () => ({
   logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() },
@@ -25,17 +22,26 @@ function fakeLedgerDb({
   answers = {},
 }: {
   users?: Record<string, string>;
-  lookup?: UserLookup | Error;
+  lookup?: FindUserResult | Error;
   answers?: Partial<Record<LedgerFunction, Answer>>;
 } = {}) {
   const calls: Array<{ fn: LedgerFunction; args: Record<string, unknown> }> =
     [];
   const db: LedgerDb = {
-    async findUserId(clerkUserId) {
+    async findUser(clerkUserId) {
       if (lookup instanceof Error) throw lookup;
       if (lookup) return lookup;
       const id = users[clerkUserId];
-      return id ? { id } : { missing: true };
+      return id
+        ? {
+            status: "found",
+            user: {
+              id: asUserId(id),
+              email: `${clerkUserId}@example.test`,
+              paidCredits: 0,
+            },
+          }
+        : { status: "missing" };
     },
     async call(fn, args) {
       calls.push({ fn, args });
@@ -99,7 +105,9 @@ describe("createCreditLedger", () => {
     });
 
     it("gives db_error when the user lookup fails", async () => {
-      const { db } = fakeLedgerDb({ lookup: { error: "connection reset" } });
+      const { db } = fakeLedgerDb({
+        lookup: { status: "error", message: "connection reset" },
+      });
 
       const result = await createCreditLedger(() => db).balance(CLERK_ID);
 
@@ -273,7 +281,9 @@ describe("createCreditLedger", () => {
     });
 
     it("gives db_error without a log when the user lookup fails", async () => {
-      const { db } = fakeLedgerDb({ lookup: { error: "connection reset" } });
+      const { db } = fakeLedgerDb({
+        lookup: { status: "error", message: "connection reset" },
+      });
 
       const result = await createCreditLedger(() => db).chargeRestoration(
         CLERK_ID,
@@ -430,74 +440,6 @@ describe("createCreditLedger", () => {
       await expect(
         createCreditLedger(() => db).grantPurchase(USER_ID, purchase),
       ).rejects.toThrow("socket closed");
-    });
-  });
-
-  describe("reverseRestoration", () => {
-    it("reverses the restoration and logs it", async () => {
-      const { db, calls } = fakeLedgerDb({
-        answers: { rollback_restoration: { data: true, error: null } },
-      });
-
-      const result = await createCreditLedger(() => db).reverseRestoration(
-        "restoration-uuid",
-      );
-
-      expect(result).toBe(true);
-      expect(calls).toEqual([
-        {
-          fn: "rollback_restoration",
-          args: { p_restoration_id: "restoration-uuid" },
-        },
-      ]);
-      expect(logger.info).toHaveBeenCalledWith(
-        { restorationId: "restoration-uuid" },
-        "Restoration rolled back successfully",
-      );
-    });
-
-    it("answers false when SQL finds no such restoration", async () => {
-      const { db } = fakeLedgerDb({
-        answers: { rollback_restoration: { data: false, error: null } },
-      });
-
-      await expect(
-        createCreditLedger(() => db).reverseRestoration("restoration-uuid"),
-      ).resolves.toBe(false);
-    });
-
-    it("answers false when rollback_restoration fails", async () => {
-      const { db } = fakeLedgerDb({
-        answers: {
-          rollback_restoration: { data: null, error: "Rollback failed" },
-        },
-      });
-
-      const result = await createCreditLedger(() => db).reverseRestoration(
-        "restoration-uuid",
-      );
-
-      expect(result).toBe(false);
-      expect(logger.error).toHaveBeenCalledWith(
-        { error: "Rollback failed", restorationId: "restoration-uuid" },
-        "Error rolling back restoration",
-      );
-    });
-
-    it("catches an exception and answers false", async () => {
-      const { db } = fakeLedgerDb({
-        answers: { rollback_restoration: new Error("socket closed") },
-      });
-
-      const result = await createCreditLedger(() => db).reverseRestoration(
-        "restoration-uuid",
-      );
-
-      expect(result).toBe(false);
-      expect(logger.error).toHaveBeenCalledWith(
-        { error: "socket closed", restorationId: "restoration-uuid" },
-        "Exception rolling back restoration",
-      );
     });
   });
 });

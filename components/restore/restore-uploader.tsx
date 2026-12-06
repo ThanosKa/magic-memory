@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useDropzone, type FileRejection } from "react-dropzone";
-import useSWR, { mutate } from "swr";
 import { Download, ImageIcon, RefreshCw } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { SectionLabel } from "@/components/layout/section-label";
@@ -15,13 +14,16 @@ import {
 } from "./restore-frames";
 import { Button } from "@/components/ui/button";
 import { ErrorAlert, type ErrorType } from "@/components/ui/error-alert";
+import { useBalance } from "@/hooks/use-balance";
 import { useMountEffect } from "@/hooks/use-mount-effect";
-import { cn } from "@/lib/utils";
 import {
-  fetchCredits,
-  restoreReplySchema,
-  type CreditsReply,
-} from "@/lib/validations/replies";
+  COMPRESSION_TARGET,
+  DROPZONE_ACCEPT,
+  DROPZONE_MAX_BYTES,
+  DROPZONE_TEXT,
+} from "@/lib/restore/upload-rules";
+import { cn } from "@/lib/utils";
+import { restoreReplySchema } from "@/lib/validations/replies";
 
 type RestorationStage = "idle" | "restoring" | "complete";
 type ImageDimensions = { width: number; height: number };
@@ -30,9 +32,6 @@ const FRIENDLY_RESTORE_ERROR =
   "We couldn't restore your photo this time. Please try again shortly.";
 
 const CREDITS_LOAD_ERROR = "We couldn't load your credits.";
-
-const MAX_UPLOAD_SIZE = 3.5 * 1024 * 1024;
-const RESIZE_MAX_DIMENSION = 1536;
 
 async function loadImage(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -50,10 +49,11 @@ async function compressImage(
   const origWidth = img.width;
   const origHeight = img.height;
 
+  const maxDim = COMPRESSION_TARGET.maxDimension;
   const needsResize =
-    origWidth > RESIZE_MAX_DIMENSION ||
-    origHeight > RESIZE_MAX_DIMENSION ||
-    file.size > MAX_UPLOAD_SIZE;
+    origWidth > maxDim ||
+    origHeight > maxDim ||
+    file.size > COMPRESSION_TARGET.maxBytes;
 
   if (!needsResize) {
     URL.revokeObjectURL(img.src);
@@ -62,7 +62,6 @@ async function compressImage(
 
   let targetWidth = origWidth;
   let targetHeight = origHeight;
-  const maxDim = RESIZE_MAX_DIMENSION;
 
   if (targetWidth > maxDim || targetHeight > maxDim) {
     if (targetWidth >= targetHeight) {
@@ -130,18 +129,18 @@ async function requestRestore({
     });
 
     const restoreBody: unknown = await restoreResponse.json();
-    const restoreData = restoreReplySchema.parse(restoreBody);
+    const reply = restoreReplySchema.safeParse(restoreBody);
+    if (!reply.success) return { kind: "failed" };
 
-    if (!restoreData.success) {
-      if (restoreData.error?.includes("No credits")) {
-        return { kind: "out_of_credits", message: restoreData.error };
+    if (!reply.data.success) {
+      if (reply.data.code === "no_credits") {
+        return { kind: "out_of_credits", message: reply.data.error };
       }
       if (restoreResponse.status === 401) return { kind: "auth_error" };
       return { kind: "failed_with_toast" };
     }
 
-    if (!restoreData.data) return { kind: "failed" };
-    return { kind: "restored", imageUrl: restoreData.data.restoredImageUrl };
+    return { kind: "restored", imageUrl: reply.data.data.restoredImageUrl };
   } catch {
     return { kind: "failed" };
   }
@@ -209,23 +208,12 @@ export function RestoreUploader() {
     useState<ImageDimensions | null>(null);
   const [isPreparing, setIsPreparing] = useState(false);
 
-  const {
-    data: creditsData,
-    error: creditsFetchError,
-    mutate: reloadCredits,
-  } = useSWR<CreditsReply, Error>("/api/credits", fetchCredits);
-  const totalCredits = creditsData?.data?.totalCredits;
-  const freeResetTime = creditsData?.data?.freeResetTime;
-  const balanceKnown =
-    creditsData?.success === true && typeof totalCredits === "number";
-  const balanceFailed =
-    !balanceKnown && (Boolean(creditsFetchError) || creditsData !== undefined);
-  const hasCredits = balanceKnown && totalCredits > 0;
-  const isOutOfCredits = balanceKnown && totalCredits <= 0;
-  const creditsError =
-    creditsData?.success === false && typeof creditsData.error === "string"
-      ? creditsData.error
-      : null;
+  const { balance, reload: reloadBalance } = useBalance();
+  const balanceKnown = balance.status === "known";
+  const balanceFailed = balance.status === "failed";
+  const hasCredits = balance.status === "known" && balance.credits > 0;
+  const isOutOfCredits = balance.status === "known" && balance.credits <= 0;
+  const creditsError = balance.status === "failed" ? balance.message : null;
 
   const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(
     null,
@@ -269,10 +257,7 @@ export function RestoreUploader() {
       if (rejection?.errors[0]?.code === "file-too-large") {
         setError({ type: "file_too_large" });
       } else if (rejection?.errors[0]?.code === "file-invalid-type") {
-        setError({
-          type: "generic",
-          message: "Please upload a valid image file (JPG, PNG, or WebP).",
-        });
+        setError({ type: "generic", message: DROPZONE_TEXT.invalidType });
       }
       return;
     }
@@ -309,13 +294,9 @@ export function RestoreUploader() {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop: (acceptedFiles, rejectedFiles) =>
       void onDrop({ acceptedFiles, rejectedFiles }),
-    accept: {
-      "image/jpeg": [".jpg", ".jpeg"],
-      "image/png": [".png"],
-      "image/webp": [".webp"],
-    },
+    accept: DROPZONE_ACCEPT,
     maxFiles: 1,
-    maxSize: 20 * 1024 * 1024,
+    maxSize: DROPZONE_MAX_BYTES,
     disabled: stage !== "idle",
   });
 
@@ -339,7 +320,7 @@ export function RestoreUploader() {
       setRestoredImage(outcome.imageUrl);
       setStage("complete");
       completeProgress();
-      void mutate("/api/credits");
+      reloadBalance();
       return;
     }
 
@@ -370,7 +351,7 @@ export function RestoreUploader() {
     setProgress(0);
     setOriginalFilename("photo");
     setImageDimensions(null);
-    void mutate("/api/credits");
+    reloadBalance();
   };
 
   const handleClear = () => {
@@ -424,7 +405,6 @@ export function RestoreUploader() {
             <ErrorAlert
               type={error.type}
               message={error.message}
-              freeResetTime={freeResetTime}
               onDismiss={() => setError(null)}
               onRetry={
                 error.type === "generic"
@@ -481,7 +461,7 @@ export function RestoreUploader() {
             <ErrorAlert
               type="generic"
               message={CREDITS_LOAD_ERROR}
-              onRetry={() => void reloadCredits()}
+              onRetry={reloadBalance}
             />
           )}
 

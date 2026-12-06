@@ -25,6 +25,13 @@ describe("API validation schemas", () => {
       expect(result.success).toBe(false);
     });
 
+    it("rejects a name that is not an own key of CREDIT_PACKS", () => {
+      const result = createCheckoutRequestSchema.safeParse({
+        packageType: "toString",
+      });
+      expect(result.success).toBe(false);
+    });
+
     it("rejects missing packageType", () => {
       const result = createCheckoutRequestSchema.safeParse({});
       expect(result.success).toBe(false);

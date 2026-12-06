@@ -5,10 +5,12 @@ import { z } from "zod";
 import { Ratelimit } from "@upstash/ratelimit";
 import { getRedisClient } from "@/lib/redis";
 import { logger } from "@/lib/logger";
-import { restorePhoto } from "@/lib/restore/restorer";
-import { asClerkUserId, createCreditLedger } from "@/lib/credits/ledger";
+import { createRestoration, describeError } from "@/lib/restore/restoration";
+import { checkUpload, PNG_HEADER_BYTES } from "@/lib/restore/upload-rules";
+import { asClerkUserId } from "@/lib/users";
+import type { RestoreReply } from "@/lib/validations/replies";
 
-const ledger = createCreditLedger();
+const restore = createRestoration();
 
 function getRateLimiter() {
   const redis = getRedisClient();
@@ -24,42 +26,13 @@ function getRateLimiter() {
   });
 }
 
-const MAX_IMAGE_DIMENSION = 4000;
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
-
 const restoreFormDataSchema = z.object({
   originalFilename: z.string().trim().min(1).max(200).default("photo"),
 });
 
-async function validateImageDimensions(
-  buffer: Buffer,
-): Promise<{ valid: boolean; error?: string }> {
-  if (buffer[0] === 0x89 && buffer[1] === 0x50) {
-    const width = buffer.readUInt32BE(16);
-    const height = buffer.readUInt32BE(20);
-    if (width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
-      return {
-        valid: false,
-        error: `Image dimensions ${width}x${height} exceed maximum ${MAX_IMAGE_DIMENSION}x${MAX_IMAGE_DIMENSION}`,
-      };
-    }
-    return { valid: true };
-  }
-
-  return { valid: true };
-}
-
-function describeCause(cause: unknown): string | undefined {
-  if (cause === undefined || cause === null) return undefined;
-  if (typeof cause === "string") return cause || undefined;
-  if (cause instanceof Error) return cause.message;
-  return JSON.stringify(cause);
-}
-
 export async function POST(request: NextRequest) {
   noStore();
 
-  let restorationId: string | null = null;
   let userId: string | null = null;
 
   try {
@@ -133,128 +106,95 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const validTypes = ["image/jpeg", "image/png", "image/webp"];
-    if (!validTypes.includes(file.type)) {
-      logger.warn({ userId, fileType: file.type }, "Invalid file type");
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Invalid file type. Supported: JPG, PNG, WebP",
-        },
-        { status: 400 },
-      );
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      logger.warn({ userId, fileSize: file.size }, "File too large");
-      return NextResponse.json(
-        { success: false, error: "File too large. Maximum size: 10MB" },
-        { status: 400 },
-      );
-    }
-
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    const dimensionCheck = await validateImageDimensions(buffer);
-    if (!dimensionCheck.valid) {
+    const upload = checkUpload({
+      type: file.type,
+      size: file.size,
+      head: new Uint8Array(await file.slice(0, PNG_HEADER_BYTES).arrayBuffer()),
+    });
+    if (!upload.ok) {
       logger.warn(
-        { userId, error: dimensionCheck.error },
-        "Image dimensions exceeded",
+        {
+          userId,
+          rejection: upload.rejection.kind,
+          fileType: file.type,
+          fileSize: file.size,
+        },
+        "Upload rejected",
       );
       return NextResponse.json(
-        { success: false, error: dimensionCheck.error },
+        { success: false, error: upload.message },
         { status: 400 },
       );
     }
+
+    const buffer = Buffer.from(await file.arrayBuffer());
 
     logger.info(
       { userId, fileSize: file.size, fileType: file.type },
       "Restoration request received",
     );
 
-    const clerkUserId = asClerkUserId(userId);
-    const creditCheck = await ledger.balance(clerkUserId);
-
-    if (!creditCheck.ok && creditCheck.reason === "db_error") {
-      logger.error(
-        { userId, error: creditCheck.message },
-        "Failed to check credits",
-      );
-      return NextResponse.json(
-        {
-          success: false,
-          error: "We couldn't check your credits. Please try again.",
-        },
-        { status: 503 },
-      );
-    }
-
-    if (!creditCheck.ok || creditCheck.paidCredits <= 0) {
-      logger.warn({ userId, creditCheck }, "No paid credits available");
-      return NextResponse.json(
-        {
-          success: false,
-          error: "No credits available. Purchase more credits to continue.",
-        },
-        { status: 403 },
-      );
-    }
-
-    logger.info({ userId }, "Starting AI restoration");
-
-    const restoredImageUrl = await restorePhoto({
-      photo: { bytes: buffer, mimeType: file.type },
-    });
-
-    logger.info({ userId }, "AI restoration complete");
-
-    const charge = await ledger.chargeRestoration(clerkUserId, {
-      originalUrl: `ephemeral:${originalFilename}`,
-      restoredUrl: restoredImageUrl,
-    });
-
-    if (!charge.ok) {
-      const chargeError =
-        charge.reason === "db_error" ? charge.message : charge.reason;
-      logger.error({ userId, error: chargeError }, "Failed to deduct credit");
-      return NextResponse.json(
-        { success: false, error: "Failed to record restoration" },
-        { status: 500 },
-      );
-    }
-
-    restorationId = charge.restorationId;
-
-    logger.info(
-      { userId, restorationId },
-      "Restoration completed successfully",
-    );
-
-    return NextResponse.json({
-      success: true,
-      data: {
-        restoredImageUrl,
-        remainingPaidCredits: charge.remainingCredits,
+    const result = await restore({
+      user: asClerkUserId(userId),
+      photo: {
+        bytes: buffer,
+        mimeType: file.type,
+        filename: originalFilename,
       },
     });
-  } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to restore image";
-    const errorCause =
-      error instanceof Error ? describeCause(error.cause) : undefined;
-    logger.error(
-      { userId, error: errorMessage, cause: errorCause },
-      "Restoration error",
-    );
 
-    if (restorationId) {
-      await ledger.reverseRestoration(restorationId);
-      logger.info({ userId, restorationId }, "Rolled back failed restoration");
+    switch (result.status) {
+      case "restored":
+        return NextResponse.json<RestoreReply>({
+          success: true,
+          data: {
+            restoredImageUrl: result.restoredImageUrl,
+            remainingPaidCredits: result.remainingCredits,
+          },
+        });
+      case "no_credits":
+        return NextResponse.json<RestoreReply>(
+          {
+            success: false,
+            error: "No credits available. Purchase more credits to continue.",
+            code: result.status,
+          },
+          { status: 403 },
+        );
+      case "balance_unknown":
+        return NextResponse.json<RestoreReply>(
+          {
+            success: false,
+            error: "We couldn't check your credits. Please try again.",
+            code: result.status,
+          },
+          { status: 503 },
+        );
+      case "restore_failed":
+        return NextResponse.json<RestoreReply>(
+          { success: false, error: result.message, code: result.status },
+          { status: 500 },
+        );
+      case "charge_failed":
+        return NextResponse.json<RestoreReply>(
+          {
+            success: false,
+            error: "Failed to record restoration",
+            code: result.status,
+          },
+          { status: 500 },
+        );
+      default: {
+        const _exhaustive: never = result;
+        return _exhaustive;
+      }
     }
+  } catch (error) {
+    const { message, cause } = describeError(error);
+    logger.error({ userId, error: message, cause }, "Restoration error");
 
     return NextResponse.json(
-      { success: false, error: errorMessage },
+      { success: false, error: message },
       { status: 500 },
     );
   }

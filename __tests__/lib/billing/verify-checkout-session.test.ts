@@ -6,7 +6,7 @@ import {
   verifyCheckoutSession,
 } from "@/lib/billing/verify-checkout-session";
 
-const PACKAGES = {
+const PACKS = {
   starter: {
     name: "Starter",
     credits: 20,
@@ -46,7 +46,7 @@ describe("verifyCheckoutSession", () => {
           priceId: "price_starter",
         },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toEqual({
@@ -57,7 +57,7 @@ describe("verifyCheckoutSession", () => {
         credits: 25,
         amountPaid: 1000,
         packageType: "starter",
-        packageName: "Starter",
+        packName: "Starter",
       },
       creditsMismatch: { metadataCredits: 25, packCredits: 20 },
     });
@@ -66,7 +66,7 @@ describe("verifyCheckoutSession", () => {
   it("reports no credits mismatch when metadata matches the Credit pack", () => {
     const verdict = verifyCheckoutSession({
       session: session(),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict.ok).toBe(true);
@@ -79,7 +79,7 @@ describe("verifyCheckoutSession", () => {
         amount_total: 800,
         total_details: { amount_discount: 200 },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toMatchObject({ ok: true, grant: { amountPaid: 800 } });
@@ -93,7 +93,7 @@ describe("verifyCheckoutSession", () => {
         amount_total: 0,
         total_details: { amount_discount: 1000 },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toMatchObject({
@@ -109,7 +109,7 @@ describe("verifyCheckoutSession", () => {
         amount_subtotal: null,
         total_details: { amount_discount: 200 },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toMatchObject({ ok: false, reason: "amount_mismatch" });
@@ -118,7 +118,7 @@ describe("verifyCheckoutSession", () => {
   it("rejects invalid metadata", () => {
     const verdict = verifyCheckoutSession({
       session: session({ metadata: { userId: "u", credits: "abc" } }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toMatchObject({
@@ -134,7 +134,7 @@ describe("verifyCheckoutSession", () => {
   it("rejects a missing payment id", () => {
     const verdict = verifyCheckoutSession({
       session: session({ payment_intent: null, amount_total: 1000 }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toEqual({
@@ -154,7 +154,7 @@ describe("verifyCheckoutSession", () => {
           priceId: "p",
         },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toEqual({
@@ -174,7 +174,7 @@ describe("verifyCheckoutSession", () => {
           priceId: "price_other",
         },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
     const unset = verifyCheckoutSession({
       session: session({
@@ -185,7 +185,7 @@ describe("verifyCheckoutSession", () => {
           priceId: "x",
         },
       }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(wrong).toEqual({
@@ -199,7 +199,7 @@ describe("verifyCheckoutSession", () => {
   it("rejects an amount mismatch with the amounts in the log context", () => {
     const verdict = verifyCheckoutSession({
       session: session({ amount_total: 900, amount_subtotal: 900 }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toEqual({
@@ -218,7 +218,7 @@ describe("verifyCheckoutSession", () => {
   it("rejects a currency other than eur", () => {
     const verdict = verifyCheckoutSession({
       session: session({ currency: "usd" }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict).toEqual({
@@ -232,7 +232,7 @@ describe("verifyCheckoutSession", () => {
     expect(
       verifyCheckoutSession({
         session: session({ currency: "EUR" }),
-        packages: PACKAGES,
+        packs: PACKS,
       }).ok,
     ).toBe(true);
   });
@@ -279,7 +279,7 @@ describe("checkoutMetadata", () => {
 
     const verdict = verifyCheckoutSession({
       session: session({ metadata }),
-      packages: PACKAGES,
+      packs: PACKS,
     });
 
     expect(verdict.ok).toBe(true);

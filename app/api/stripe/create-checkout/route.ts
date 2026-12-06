@@ -1,25 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
+import { asClerkUserId, createUsers } from "@/lib/users";
 import { logger } from "@/lib/logger";
 import { parseRequestBody } from "@/lib/validations/utils";
 import { createCheckoutRequestSchema } from "@/lib/validations/api";
-import { CREDIT_PACKAGES } from "@/lib/constants";
+import { CREDIT_PACKS } from "@/lib/constants";
 import { checkoutMetadata } from "@/lib/billing/verify-checkout-session";
-import Stripe from "stripe";
-
-function getStripeClient() {
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-
-  if (!secretKey) {
-    throw new Error("STRIPE_SECRET_KEY is not configured");
-  }
-
-  return new Stripe(secretKey, {
-    // @ts-expect-error stripe-node types accept only the latest API version, see https://github.com/stripe/stripe-node#using-old-api-versions-with-typescript
-    apiVersion: "2025-11-17.clover",
-  });
-}
+import { createStripeClient } from "@/lib/billing/stripe";
 
 export async function POST(request: NextRequest) {
   try {
@@ -46,7 +33,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { packageType } = parseResult.data;
-    const pkg = CREDIT_PACKAGES[packageType];
+    const pkg = CREDIT_PACKS[packageType];
 
     if (!pkg?.priceId) {
       logger.error({ packageType }, "Missing Stripe price id for package");
@@ -61,19 +48,24 @@ export async function POST(request: NextRequest) {
       "Creating checkout session",
     );
 
-    const supabase = getSupabaseAdminClient();
+    const found = await createUsers().findUser(asClerkUserId(userId));
 
-    const { data: user, error } = await supabase
-      .from("users")
-      .select("id, email")
-      .eq("clerk_user_id", userId)
-      .single();
-
-    if (error || !user) {
-      logger.warn(
-        { userId, error: error?.message },
-        "User not found for checkout",
+    if (found.status === "error") {
+      logger.error(
+        { userId, error: found.message },
+        "Failed to read user for checkout",
       );
+      return NextResponse.json(
+        {
+          success: false,
+          error: "We couldn't load your account. Please try again.",
+        },
+        { status: 503 },
+      );
+    }
+
+    if (found.status === "missing") {
+      logger.warn({ userId }, "User not found for checkout");
       return NextResponse.json(
         {
           success: false,
@@ -84,7 +76,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const stripe = getStripeClient();
+    const { user } = found;
+    const stripe = createStripeClient();
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items: [

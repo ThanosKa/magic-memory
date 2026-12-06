@@ -5,13 +5,13 @@ The words this repo uses for money, identity and pages. Use them in code, commit
 ## Credits and money
 
 - **Credit**: the prepaid unit spent on one successful Restoration. Never expires.
-- **Balance**: how many Credits a User has now (`users.paid_credits`). Never below zero.
+- **Balance**: how many Credits a User has now (`users.paid_credits`). Never below zero. When it cannot be read it is unknown, which is never shown or treated as zero.
 - **Credit pack**: one of the fixed bundles of Credits sold at a fixed euro price. Avoid: package, plan, tier.
 - **Signup credit**: the single Credit a new User receives once, at Provisioning. Avoid: free credit.
 - **Daily free credit**: a retired offer. Do not promise it in code or copy.
 - **Charge**: taking one Credit for a Restoration that already succeeded. Avoid: deduction.
 - **Grant**: adding a Credit pack's Credits after a Verified purchase. Avoid: top-up.
-- **Reversal**: undoing a Charge after a technical failure. It is not a Refund. Avoid: rollback (in prose).
+- **Reversal**: a retired term. A Charge is final once taken.
 - **Refund**: returning money for a Purchase. Magic Memory offers none.
 - **Purchase**: a completed Stripe checkout for one Credit pack, recorded once per payment.
 - **Verified purchase**: a Purchase whose package, price, amount and currency match the Credit pack.
