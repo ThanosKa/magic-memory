@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 import { Menu, Coins } from "lucide-react";
-import useSWR from "swr";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/brand-mark";
 import { PageContainer } from "@/components/layout/page-container";
@@ -13,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CreditsSkeleton } from "@/components/ui/loading-states";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { fetchCredits } from "@/lib/validations/replies";
+import { useBalance, type BalanceState } from "@/hooks/use-balance";
 
 const headerClass =
   "sticky top-0 z-50 w-full border-b border-paper/10 bg-ink/85 backdrop-blur supports-[backdrop-filter]:bg-ink/70";
@@ -53,6 +52,25 @@ function Brand() {
   );
 }
 
+function CreditsLabel({ balance }: { balance: BalanceState }) {
+  switch (balance.status) {
+    case "known":
+      return <span>{balance.credits} credits</span>;
+    case "loading":
+    case "failed":
+      return (
+        <span>
+          <span aria-hidden="true">—</span>
+          <span className="sr-only">Unknown</span> credits
+        </span>
+      );
+    default: {
+      const _exhaustive: never = balance;
+      return _exhaustive;
+    }
+  }
+}
+
 type NavLink = {
   href: string;
   label: string;
@@ -63,11 +81,8 @@ function HeaderWithClerk() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isSignedIn, isLoaded } = useUser();
 
-  const { data: creditsData, isLoading: isCreditsLoading } = useSWR(
-    isSignedIn ? "/api/credits" : null,
-    fetchCredits,
-  );
-  const totalCredits = creditsData?.data?.totalCredits ?? 0;
+  const { balance } = useBalance({ enabled: isSignedIn === true });
+  const isCreditsLoading = balance.status === "loading";
 
   const navLinks: NavLink[] = [
     { href: "/", label: "Home" },
@@ -140,7 +155,7 @@ function HeaderWithClerk() {
                   className={cn(creditsPillClass, "hidden sm:flex")}
                 >
                   <Coins className="size-4 text-ember" aria-hidden="true" />
-                  <span>{totalCredits} credits</span>
+                  <CreditsLabel balance={balance} />
                 </Link>
               ))}
 
@@ -181,7 +196,7 @@ function HeaderWithClerk() {
                           className="size-4 text-ember"
                           aria-hidden="true"
                         />
-                        <span>{totalCredits} credits</span>
+                        <CreditsLabel balance={balance} />
                       </Link>
                     ))}
                   <nav className="flex flex-col">

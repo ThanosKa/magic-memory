@@ -243,7 +243,7 @@ describe("POST /api/restore on real SQL", () => {
 
     expect(await send()).toEqual({
       status: 403,
-      body: { success: false, error: NO_CREDITS },
+      body: { success: false, error: NO_CREDITS, code: "no_credits" },
     });
     expect(replicate.create).not.toHaveBeenCalled();
     expect(await balance()).toBe(0);
@@ -260,7 +260,7 @@ describe("POST /api/restore on real SQL", () => {
 
     expect(await send()).toEqual({
       status: 403,
-      body: { success: false, error: NO_CREDITS },
+      body: { success: false, error: NO_CREDITS, code: "no_credits" },
     });
     expect(replicate.create).not.toHaveBeenCalled();
     expect(await balance()).toBe(0);
@@ -270,7 +270,7 @@ describe("POST /api/restore on real SQL", () => {
   it("answers 403 to a User with no row, before the Restorer runs", async () => {
     expect(await send()).toEqual({
       status: 403,
-      body: { success: false, error: NO_CREDITS },
+      body: { success: false, error: NO_CREDITS, code: "no_credits" },
     });
     expect(replicate.create).not.toHaveBeenCalled();
     expect(await restorations()).toHaveLength(0);
@@ -285,6 +285,7 @@ describe("POST /api/restore on real SQL", () => {
         body: {
           success: false,
           error: "We couldn't check your credits. Please try again.",
+          code: "balance_unknown",
         },
       });
     } finally {
@@ -320,7 +321,7 @@ describe("POST /api/restore on real SQL", () => {
 
       expect(await send()).toEqual({
         status: 500,
-        body: { success: false, error },
+        body: { success: false, error, code: "restore_failed" },
       });
       expect(await balance()).toBe(3);
       expect(await restorations()).toHaveLength(0);
@@ -333,7 +334,7 @@ describe("POST /api/restore on real SQL", () => {
 
     expect(await send()).toEqual({
       status: 500,
-      body: { success: false, error: "fetch failed" },
+      body: { success: false, error: "fetch failed", code: "restore_failed" },
     });
     expect(await balance()).toBe(3);
     expect(await restorations()).toHaveLength(0);
@@ -353,7 +354,11 @@ describe("POST /api/restore on real SQL", () => {
 
     expect(await result).toEqual({
       status: 500,
-      body: { success: false, error: "Restoration timed out after 60 seconds" },
+      body: {
+        success: false,
+        error: "Restoration timed out after 60 seconds",
+        code: "restore_failed",
+      },
     });
     expect(replicate.get).toHaveBeenCalledTimes(60);
     expect(await balance()).toBe(3);
@@ -424,7 +429,7 @@ describe("POST /api/restore on real SQL", () => {
 
     expect(await send()).toEqual({
       status: 500,
-      body: { success: false, error: RECORD_FAILED },
+      body: { success: false, error: RECORD_FAILED, code: "charge_failed" },
     });
     expect(await balance()).toBe(0);
     expect(await restorations()).toHaveLength(0);
@@ -440,7 +445,7 @@ describe("POST /api/restore on real SQL", () => {
 
     expect(await send()).toEqual({
       status: 500,
-      body: { success: false, error: RECORD_FAILED },
+      body: { success: false, error: RECORD_FAILED, code: "charge_failed" },
     });
     expect(await restorations()).toHaveLength(0);
   });
@@ -465,7 +470,10 @@ describe("known cost: two requests racing at a Balance of 1", () => {
           data: { restoredImageUrl: RESTORED_URL, remainingPaidCredits: 0 },
         },
       },
-      { status: 500, body: { success: false, error: RECORD_FAILED } },
+      {
+        status: 500,
+        body: { success: false, error: RECORD_FAILED, code: "charge_failed" },
+      },
     ]);
     expect(replicate.create).toHaveBeenCalledTimes(2);
     expect(await balance()).toBe(0);

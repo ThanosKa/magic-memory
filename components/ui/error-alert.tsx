@@ -16,7 +16,6 @@ export type ErrorType =
 type ErrorAlertProps = {
   type: ErrorType;
   message?: string;
-  freeResetTime?: string;
   onDismiss?: () => void;
   onRetry?: () => void;
 };

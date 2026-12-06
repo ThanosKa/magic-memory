@@ -31,15 +31,29 @@ vi.mock("next/image", () => ({
 }));
 
 const CREDITS_ERROR = "We couldn't load your credits.";
+const FRIENDLY_RESTORE_ERROR =
+  "We couldn't restore your photo this time. Please try again shortly.";
 
-function jsonResponse(body: unknown): Response {
-  return { json: () => Promise.resolve(body) } as Response;
+function jsonResponse(body: unknown, status = 200): Response {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: () => Promise.resolve(body),
+  } as Response;
+}
+
+function balanceReply(totalCredits: number) {
+  return jsonResponse({
+    success: true,
+    data: { paidCredits: totalCredits, hasFreeDaily: false, totalCredits },
+  });
 }
 
 let container: HTMLDivElement;
 let root: Root;
 let creditsHandler: () => Promise<Response>;
 let creditsCalls: number;
+let restoreHandler: () => Promise<Response>;
 
 async function flush() {
   await act(async () => {
@@ -84,6 +98,7 @@ beforeEach(() => {
   toastError.mockClear();
   creditsCalls = 0;
   creditsHandler = () => new Promise<Response>(() => {});
+  restoreHandler = () => new Promise<Response>(() => {});
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) => {
@@ -91,6 +106,7 @@ beforeEach(() => {
         creditsCalls += 1;
         return creditsHandler();
       }
+      if (url === "/api/restore") return restoreHandler();
       return Promise.reject(new Error(`unexpected fetch ${url}`));
     }),
   );
@@ -136,6 +152,26 @@ describe("RestoreUploader credits states", () => {
       () => Promise.resolve(jsonResponse({ success: false, error: "db down" })),
     ],
     ["a network failure", () => Promise.reject(new Error("offline"))],
+    [
+      "a malformed body",
+      () =>
+        Promise.resolve(
+          jsonResponse({ success: true, data: { totalCredits: "0" } }),
+        ),
+    ],
+    [
+      "a non-success HTTP status",
+      () =>
+        Promise.resolve(
+          jsonResponse(
+            {
+              success: true,
+              data: { paidCredits: 0, hasFreeDaily: false, totalCredits: 0 },
+            },
+            500,
+          ),
+        ),
+    ],
   ])("shows the load failure and a retry on %s", async (_name, handler) => {
     creditsHandler = handler;
     await mountWithPhoto();
@@ -153,10 +189,7 @@ describe("RestoreUploader credits states", () => {
     await mountWithPhoto();
     const before = creditsCalls;
 
-    creditsHandler = () =>
-      Promise.resolve(
-        jsonResponse({ success: true, data: { totalCredits: 2 } }),
-      );
+    creditsHandler = () => Promise.resolve(balanceReply(2));
     await act(async () => {
       buttonLabelled("Try Again")!.click();
     });
@@ -176,10 +209,7 @@ describe("RestoreUploader credits states", () => {
   });
 
   it("shows the out-of-credits state for a known Balance of 0", async () => {
-    creditsHandler = () =>
-      Promise.resolve(
-        jsonResponse({ success: true, data: { totalCredits: 0 } }),
-      );
+    creditsHandler = () => Promise.resolve(balanceReply(0));
     await mountWithPhoto();
 
     expect(text()).toContain("Out of credits");
@@ -189,14 +219,52 @@ describe("RestoreUploader credits states", () => {
   });
 
   it("allows restoring with a known Balance of 1 or more", async () => {
-    creditsHandler = () =>
-      Promise.resolve(
-        jsonResponse({ success: true, data: { totalCredits: 1 } }),
-      );
+    creditsHandler = () => Promise.resolve(balanceReply(1));
     await mountWithPhoto();
 
     expect(text()).not.toContain("Out of credits");
     expect(text()).not.toContain(CREDITS_ERROR);
     expect(buttonLabelled("Restore Photo")).toBeDefined();
+  });
+});
+
+describe("RestoreUploader restore failures", () => {
+  async function restoreWith(reply: Response) {
+    creditsHandler = () => Promise.resolve(balanceReply(1));
+    restoreHandler = () => Promise.resolve(reply);
+    await mountWithPhoto();
+    await act(async () => {
+      buttonLabelled("Restore Photo")!.click();
+    });
+    await flush();
+  }
+
+  it("shows the out-of-credits screen for code no_credits whatever the text says", async () => {
+    await restoreWith(
+      jsonResponse(
+        { success: false, error: "Your wallet is empty", code: "no_credits" },
+        403,
+      ),
+    );
+
+    expect(text()).toContain("Out of Credits");
+    expect(text()).toContain("Your wallet is empty");
+    expect(text()).not.toContain(FRIENDLY_RESTORE_ERROR);
+  });
+
+  it("shows the generic failure for another code even when its text says No credits", async () => {
+    await restoreWith(
+      jsonResponse(
+        {
+          success: false,
+          error: "No credits could be checked",
+          code: "balance_unknown",
+        },
+        503,
+      ),
+    );
+
+    expect(text()).not.toContain("Out of Credits");
+    expect(text()).toContain(FRIENDLY_RESTORE_ERROR);
   });
 });
