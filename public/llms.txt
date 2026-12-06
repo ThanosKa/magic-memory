@@ -11,11 +11,11 @@ Magic Memory is positioned as the privacy-conscious, non-subscription alternativ
 - Premium: €29.99 one-time for 120 credits (€0.25/photo) — cheapest per-photo rate
 - Credits never expire. No subscription, no auto-renewal.
 
-## Competitor pricing snapshot (2026-11-16)
+## Competitor pricing snapshot (2026-11-16; Remini and VanceAI rechecked 2026-12-06)
 
-- Remini: in-app subscription with weekly, monthly and yearly options (App Store listing); phone app plus a web version at app.remini.ai
+- Remini: free download that contains advertising; in-app subscriptions Remini Pro Weekly $9.99, Remini Lite Weekly $4.99 to $7.99, 1 Month $9.99 (US App Store listing, 2026-12-06); phone app plus a web version at app.remini.ai
 - MyHeritage Photo Enhancer: unlimited use with the MyHeritage Photo subscription, or with the Complete or Omni plan (MyHeritage help center); price on MyHeritage's plans page
-- VanceAI: monthly credit plans from $15/month billed yearly (Starter, 260 credits a month) and pay-as-you-go packs; 10 credits to try (vanceai.com/pricing)
+- VanceAI: annual plans from $15/month billed annually, $180 a year (Starter, 260 credits a month) to $900 a year (Studio); subscription credits end with the subscription, pay-as-you-go credits valid one year; 10 credits to try (vanceai.com/pricing, 2026-12-06)
 - Fotor: free Basic plan with limited credits; Pro, Pro+ and Max subscriptions (fotor.com/pricing shows no prices)
 
 ## Product

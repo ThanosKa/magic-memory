@@ -33,21 +33,25 @@ export const competitors = {
       "Web version as well as the app",
     ],
     weaknesses: [
-      "Recurring in-app subscription (weekly, monthly and yearly options)",
+      "Recurring in-app subscription, from $4.99 to $9.99 a week in the US App Store (as of 2026-12-06)",
+      "The App Store listing says the app contains advertising",
       "Poor value if you only have a few photos",
     ],
-    pricing: "In-app subscription (weekly, monthly and yearly options)",
+    pricing:
+      "In-app subscription: Remini Pro Weekly $9.99, Remini Lite Weekly $4.99 to $7.99, 1 Month $9.99 (US App Store, as of 2026-12-06)",
     platform: "Phone app and web (app.remini.ai)",
     features: [
       {
         label: "Price",
         magicMemory: "One-time credits (€9.99–€29.99)",
-        competitor: "In-app subscription, weekly, monthly or yearly",
+        competitor:
+          "In-app subscription: Pro $9.99 a week, Lite $4.99 to $7.99 a week, or $9.99 a month (US App Store, as of 2026-12-06)",
       },
       {
         label: "Free tier",
         magicMemory: "None (a failed restoration costs no credit)",
-        competitor: "Limited free tier",
+        competitor:
+          "Free download with ads; recent App Store reviews report a subscription screen on opening (as of 2026-12-06)",
       },
       {
         label: "Platform",
@@ -142,13 +146,15 @@ export const competitors = {
       "More expensive for casual users",
       "Overwhelming for people who just want one-click restoration",
     ],
-    pricing: "Credit-based and subscription plans",
+    pricing:
+      "Yearly-billed credit plans from $15 a month ($180 a year), and pay-as-you-go credits valid for one year (as of 2026-12-06)",
     platform: "Web and desktop",
     features: [
       {
         label: "Price",
         magicMemory: "One-time credits (€9.99–€29.99)",
-        competitor: "Monthly credits from $15/month billed yearly",
+        competitor:
+          "Annual plans from $15 a month billed annually, $180 a year, for 260 credits a month (as of 2026-12-06)",
       },
       {
         label: "Free tier",
@@ -174,6 +180,12 @@ export const competitors = {
         label: "Batch processing",
         magicMemory: "Sequential",
         competitor: "Yes",
+      },
+      {
+        label: "Credits expire",
+        magicMemory: "Never",
+        competitor:
+          "Subscription credits end with the subscription; pay-as-you-go credits after one year",
       },
     ],
   },
