@@ -32,8 +32,8 @@ Money rules. Every section applies to any diff that touches `app/api/restore/`, 
 - A 100% discount session has no `payment_intent`; `verifyCheckoutSession` uses `session.id` as the payment id.
 - Grant credits only through the `grant_purchase_credits` SQL function (`scripts/006_atomic_purchase_grant.sql`), via `createCreditLedger().grantPurchase` in `lib/credits/ledger.ts`. It records the purchase and adds the credits in one transaction, and the unique index on `purchases.stripe_payment_id` makes a redelivered event change nothing.
 - A failed grant answers 500 so Stripe redelivers it. Answering 200 would leave a paid customer without credits.
-- The API version is pinned with `@ts-expect-error` in `app/api/stripe/webhook/route.ts` and `app/api/stripe/create-checkout/route.ts`; change the two together.
+- Both routes get their Stripe client from `createStripeClient()` in `lib/billing/stripe.ts`, which pins the API version with `@ts-expect-error`.
 
 ## Credit packs
 
-Packs live in `CREDIT_PACKAGES` in `lib/constants.ts`: 20, 60 and 120 credits at €9.99, €19.99 and €29.99, priced in cents. A pack change touches the Stripe prices (`NEXT_PUBLIC_STRIPE_PRICE_*`), the tests and the copy in `app/`, `lib/seo/`, `lib/blog/`, `public/pricing.md` and `public/llms.txt`; `git show --stat bf41562` is the model diff. Renaming a pack also touches the `package_type` check in `scripts/003_create_purchases_table.sql` and the enums in `lib/validations/`.
+Packs live in `CREDIT_PACKAGES` in `lib/constants.ts`: 20, 60 and 120 credits at €9.99, €19.99 and €29.99, priced in cents. A pack change touches the Stripe prices (`NEXT_PUBLIC_STRIPE_PRICE_*`), the tests and the copy in `app/`, `lib/seo/`, `lib/blog/`, `public/pricing.md` and `public/llms.txt`; `git show --stat bf41562` is the model diff. Renaming a pack also touches the `package_type` check in `scripts/003_create_purchases_table.sql`. The checkout request schema in `lib/validations/api.ts` reads the pack names from `CREDIT_PACKAGES`, so it needs no change.

@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { isPackageType } from "@/lib/constants";
+
+const invalidPackageType = { message: "Invalid package type" };
 
 export const createCheckoutRequestSchema = z.object({
-  packageType: z.enum(["starter", "growth", "premium"], {
-    errorMap: () => ({ message: "Invalid package type" }),
-  }),
+  packageType: z
+    .string({ errorMap: () => invalidPackageType })
+    .refine(isPackageType, invalidPackageType),
 });
-
-export type CreateCheckoutRequest = z.infer<typeof createCheckoutRequestSchema>;

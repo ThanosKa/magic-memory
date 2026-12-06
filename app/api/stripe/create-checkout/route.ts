@@ -6,20 +6,7 @@ import { parseRequestBody } from "@/lib/validations/utils";
 import { createCheckoutRequestSchema } from "@/lib/validations/api";
 import { CREDIT_PACKAGES } from "@/lib/constants";
 import { checkoutMetadata } from "@/lib/billing/verify-checkout-session";
-import Stripe from "stripe";
-
-function getStripeClient() {
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-
-  if (!secretKey) {
-    throw new Error("STRIPE_SECRET_KEY is not configured");
-  }
-
-  return new Stripe(secretKey, {
-    // @ts-expect-error stripe-node types accept only the latest API version, see https://github.com/stripe/stripe-node#using-old-api-versions-with-typescript
-    apiVersion: "2025-11-17.clover",
-  });
-}
+import { createStripeClient } from "@/lib/billing/stripe";
 
 export async function POST(request: NextRequest) {
   try {
@@ -90,7 +77,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { user } = found;
-    const stripe = getStripeClient();
+    const stripe = createStripeClient();
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items: [

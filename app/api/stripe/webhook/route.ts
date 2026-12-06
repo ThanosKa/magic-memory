@@ -1,5 +1,4 @@
 import { type NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
 import { createCreditLedger } from "@/lib/credits/ledger";
 import { asUserId } from "@/lib/users";
 import {
@@ -7,21 +6,9 @@ import {
   REJECTION_LOG_MESSAGE,
   verifyCheckoutSession,
 } from "@/lib/billing/verify-checkout-session";
+import { createStripeClient } from "@/lib/billing/stripe";
 import { sendPurchaseEmail } from "@/lib/email";
 import { logger } from "@/lib/logger";
-
-function getStripeClient() {
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-
-  if (!secretKey) {
-    throw new Error("STRIPE_SECRET_KEY is not configured");
-  }
-
-  return new Stripe(secretKey, {
-    // @ts-expect-error stripe-node types accept only the latest API version, see https://github.com/stripe/stripe-node#using-old-api-versions-with-typescript
-    apiVersion: "2025-11-17.clover",
-  });
-}
 
 export async function POST(request: NextRequest) {
   const body = await request.text();
@@ -46,7 +33,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const stripe = getStripeClient();
+    const stripe = createStripeClient();
     const event = await stripe.webhooks.constructEventAsync(
       body,
       signature,
