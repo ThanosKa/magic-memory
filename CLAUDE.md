@@ -25,6 +25,7 @@ AI photo restoration SaaS: a signed-in user uploads an old photo, GFPGAN on Repl
 - Done means `pnpm check` passes (lint, format check, typecheck, tests). The `.githooks/pre-push` hook runs it before every push; `pnpm install` turns the hook on.
 - CI (`.github/workflows/ci.yml`): a PR into `dev` runs lint, format check and typecheck; a PR into `main` runs the `check` steps, `pnpm build` and `pnpm build:vinext`. Nothing runs on a push.
 - `pnpm seo:audit` audits the running dev server, so start `pnpm dev` first.
+- Local database: `pnpm db:reset` starts a local Supabase stack, applies `scripts/` and loads a seed; `pnpm test:db` runs `__tests__/db/` against it (`.claude/docs/database.md`).
 - Redis (Upstash) only rate-limits `/api/restore`, and the route works without it.
 
 ## Deploy

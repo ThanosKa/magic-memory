@@ -5,14 +5,10 @@ import type { LedgerDb, LedgerFunction } from "@/lib/credits/ledger-db";
 
 const SCRIPTS_DIR = path.resolve(__dirname, "../../../scripts");
 
-const SUPABASE_STUBS = `
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
-  CREATE ROLE service_role NOLOGIN;
-  CREATE SCHEMA auth;
-  CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
-  CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT 'service_role'::text $$;
-`;
+const SUPABASE_STUBS = readFileSync(
+  path.join(SCRIPTS_DIR, "db/supabase-stubs.sql"),
+  "utf8",
+);
 
 const SCALAR_FUNCTIONS: ReadonlySet<LedgerFunction> = new Set([
   "grant_purchase_credits",
