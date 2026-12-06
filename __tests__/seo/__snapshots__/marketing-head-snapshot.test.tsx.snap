@@ -362,7 +362,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Magic Memory is a web app that works in any mobile browser — no app download required. Open your browser on your phone, go to the site, and upload directly from your camera roll. It works on iOS and Android without any installation.",
+                "text": "Yes. Magic Memory is a web app, so there is nothing to install. Open the site in your phone's browser and upload a photo from your camera roll.",
               },
               "name": "Does Magic Memory work on mobile without an app?",
             },
@@ -370,7 +370,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Remini is a recurring in-app subscription with weekly, monthly and yearly options. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. For occasional users who restore a few photos per month, Magic Memory is significantly cheaper. For daily heavy use, compare the per-photo cost.",
+                "text": "As of 2026-12-06, the US App Store lists Remini Pro Weekly at $9.99, Remini Lite Weekly at $4.99 to $7.99, and 1 Month at $9.99. Kept for a year, the $9.99 weekly plan comes to about $519. Magic Memory charges €9.99 to €29.99 once for 20 to 120 restorations, and the credits never expire. For a few photos, Magic Memory costs less. For daily editing of new phone photos, compare the per-photo cost.",
               },
               "name": "What does Remini cost compared to Magic Memory?",
             },
@@ -378,7 +378,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Magic Memory does not store your photos after processing. Your original and restored photos are available in your account history but are not retained indefinitely. This is different from Remini, which stores photos in cloud accounts.",
+                "text": "Magic Memory does not save the original on its own storage. It keeps a record with the filename and the link to the result. The photo goes to Replicate to run the model, and Replicate hosts the result under its own terms. For Remini, see its privacy policy.",
               },
               "name": "Does Magic Memory store my photos?",
             },
@@ -386,13 +386,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Magic Memory has no free tier: sign in with Google, buy a one-time credit pack (from €9.99 for 20 restorations) and each restoration uses one credit. A failed restoration costs no credit. There is no subscription, no commitment, and no auto-renewal.",
+                "text": "No. Magic Memory has no free tier: you sign in, buy a one-time credit pack (from €9.99 for 20 restorations), and each restoration uses one credit. A failed restoration costs no credit. There is no subscription, no commitment, and no auto-renewal.",
               },
               "name": "Can I try Magic Memory before paying?",
             },
           ],
         },
-        "sha256": "091f51145094c44e5be8307c0edd6c2fd36600c7d634f777e54bed0a2c256b0b",
+        "sha256": "671415ff8c3e730ea876c6d50ba5a7b8b34429704e6be050ed8131f444bf4aba",
       },
       {
         "data": {
@@ -426,9 +426,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/alternatives/remini",
       },
-      "description": "Looking for a Remini alternative? Compare Magic Memory vs Remini: pricing, platform, privacy, and restoration quality. Magic Memory is web-based with one-time credits.",
+      "description": "Remini Pro costs $9.99 a week in the US App Store (Dec 2026). Magic Memory restores old photos in the browser: no ads, one-time packs from €9.99.",
       "openGraph": {
-        "description": "Magic Memory vs Remini comparison. One-time credits vs a recurring subscription.",
+        "description": "Remini Pro is $9.99 a week. Magic Memory is one-time packs from €9.99, no ads, nothing to cancel.",
         "images": [
           {
             "alt": "Remini Alternative",
@@ -474,7 +474,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "VanceAI offers monthly credit plans from $15/month billed yearly (260 credits a month) and pay-as-you-go packs, as of 2026-11-16. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. Pricing depends on usage frequency — compare the per-photo cost for your expected usage.",
+                "text": "As of 2026-12-06, VanceAI's pricing page shows annual plans: Starter is $15 a month billed annually, $180 a year, for 260 credits a month, up to Studio at $900 a year. It also offers monthly billing and pay-as-you-go packs, without prices in the page text. Subscription credits end when the subscription ends, and pay-as-you-go credits stay valid for one year. Magic Memory charges €9.99 to €29.99 once for 20 to 120 restorations, and the credits never expire. If you restore hundreds of images a month, compare the per-image cost.",
               },
               "name": "What does VanceAI cost compared to Magic Memory?",
             },
@@ -490,13 +490,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Professional photographers, genealogists, archivists, and restoration specialists all use Magic Memory. For batch processing large numbers of photos, VanceAI's batch tools may be faster. For individual portrait restoration where quality matters most, Magic Memory's GFPGAN results are excellent.",
+                "text": "Yes, for portraits one at a time: Magic Memory sharpens faces and upscales 2x with GFPGAN. It does not colorize, repair scratches, or process batches, so for a large archive VanceAI's batch tools may suit you better.",
               },
               "name": "Can professionals use Magic Memory?",
             },
           ],
         },
-        "sha256": "143a1207b7d04c7fc38ccfbf5a04eaabed65816c0384068de37bc0816faa6e94",
+        "sha256": "048541ca34e4a92c46a2ca53dfe11abba19151383fd0f7f5172f0ce06020c95d",
       },
       {
         "data": {
@@ -530,9 +530,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/alternatives/vanceai",
       },
-      "description": "Looking for a simpler VanceAI alternative? Magic Memory offers one-click AI photo restoration without the complex interface. Compare features, pricing, and ease of use.",
+      "description": "VanceAI's annual plans start at $180 a year (Dec 2026). Magic Memory restores old photos in one click, from €9.99 once, with nothing to cancel.",
       "openGraph": {
-        "description": "One-click photo restoration vs VanceAI's complex tools. Compare Magic Memory vs VanceAI.",
+        "description": "VanceAI's annual plans start at $180 a year. Magic Memory is one-time packs from €9.99, nothing to cancel.",
         "images": [
           {
             "alt": "VanceAI Alternative",
@@ -3866,7 +3866,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory works in Safari on iPhone — no app download required. Sign in with Google and upload photos directly from your camera roll. Remini requires the iOS or Android app. MyHeritage has a mobile app but the photo enhancer also works in the browser if you have a paid plan.",
+                "text": "Magic Memory works in Safari on iPhone with no app download: sign in and upload photos from your camera roll. Remini is best known as an iPhone and Android app and also has a web version at app.remini.ai. MyHeritage has a mobile app but the photo enhancer also works in the browser if you have a paid plan.",
               },
               "name": "Can you use Magic Memory or Remini on iPhone?",
             },
@@ -3874,7 +3874,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory has no free tier: each restoration uses one credit from a one-time pack (from €9.99 for 20), and a failed restoration costs no credit. Remini offers limited free trials (typically ~3 enhances before paywall).",
+                "text": "Magic Memory has no free tier: each restoration uses one credit from a one-time pack (from €9.99 for 20), and a failed restoration costs no credit. Remini is a free download whose US App Store listing says it contains advertising; its paid plans run from $4.99 to $9.99 a week (as of 2026-12-06), and since late November 2026 some App Store reviewers report a subscription screen when they open the app.",
               },
               "name": "Do Remini or Magic Memory have a free tier?",
             },
@@ -3888,7 +3888,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "0d0e45d66e82d858cceb2a5b13893d552f4df4d93d8209caa72699d71a4a77bb",
+        "sha256": "e449ad05cac999e1f834cbf46a98fa0c09825f8b40778857c430cd8083009a3b",
       },
       {
         "data": {
@@ -3956,7 +3956,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory is cheaper for occasional users. The smallest credit pack is €9.99 for 20 credits that never expire. VanceAI's monthly plans start at $15/month billed yearly for 260 credits a month (vanceai.com/pricing, 2026-11-16), and it gives 10 credits to try.",
+                "text": "Magic Memory is cheaper for occasional users. The smallest credit pack is €9.99 for 20 credits that never expire. VanceAI's annual plans start at $15 a month billed annually, $180 a year, for 260 credits a month (vanceai.com/pricing, as of 2026-12-06), and it gives 10 credits to try.",
               },
               "name": "Which is cheaper for occasional use: Magic Memory or VanceAI?",
             },
@@ -3980,13 +3980,13 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory does not store any photos — images are processed in memory and discarded. VanceAI stores processed images temporarily on their servers. If photo privacy is a concern, Magic Memory has a stricter no-storage policy.",
+                "text": "Magic Memory does not save the original on its own storage. It keeps a record with the filename and the link to the result. The photo goes to Replicate to run the model, and Replicate hosts the result under its own terms. For VanceAI, see its privacy policy.",
               },
               "name": "Does Magic Memory or VanceAI store my photos?",
             },
           ],
         },
-        "sha256": "117fb6a332fe61b6367b9190a54bf1322a353a69218bdd9539493c01d06af42c",
+        "sha256": "eaafe57fcb17f20869624013e5a43b7a7388b75a34e03f88cd7305c605dc276e",
       },
       {
         "data": {

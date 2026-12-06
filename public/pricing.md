@@ -40,9 +40,9 @@ Free tier: none. Every restoration uses one credit from a pack below.
 
 ## Comparison to competitors
 
-- Remini: in-app subscription with weekly, monthly and yearly options
+- Remini: in-app subscription, Remini Pro Weekly $9.99, Remini Lite Weekly $4.99 to $7.99, 1 Month $9.99 (US App Store, as of 2026-12-06)
 - MyHeritage Photo Enhancer: Photo subscription, or the Complete or Omni plan
-- VanceAI: monthly credit plans from $15 per month billed yearly (as of 2026-11-16)
+- VanceAI: annual plans from $15 per month billed annually, $180 a year (as of 2026-12-06)
 - Magic Memory Premium: €29.99 one-time, no recurring charge
 
 ## Contact

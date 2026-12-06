@@ -7,6 +7,7 @@ import { faqPageJsonLd, breadcrumbJsonLd } from "@/lib/seo/metadata-helpers";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { ComparisonTable } from "@/components/competitor/comparison-table";
+import { PayOnceSection } from "@/components/competitor/pay-once-section";
 import { competitors } from "@/lib/competitors/data";
 import type { FAQItem } from "@/lib/seo/faq-data";
 
@@ -23,11 +24,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/alternatives/vanceai",
   title: "VanceAI Alternative for Photo Restoration (One-Click)",
   description:
-    "Looking for a simpler VanceAI alternative? Magic Memory offers one-click AI photo restoration without the complex interface. Compare features, pricing, and ease of use.",
+    "VanceAI's annual plans start at $180 a year (Dec 2026). Magic Memory restores old photos in one click, from €9.99 once, with nothing to cancel.",
   social: {
     title: "VanceAI Alternative for Photo Restoration — Magic Memory",
     description:
-      "One-click photo restoration vs VanceAI's complex tools. Compare Magic Memory vs VanceAI.",
+      "VanceAI's annual plans start at $180 a year. Magic Memory is one-time packs from €9.99, nothing to cancel.",
     imageAlt: "VanceAI Alternative",
   },
 });
@@ -48,7 +49,7 @@ const faqs: FAQItem[] = [
   {
     question: "What does VanceAI cost compared to Magic Memory?",
     answer:
-      "VanceAI offers monthly credit plans from $15/month billed yearly (260 credits a month) and pay-as-you-go packs, as of 2026-11-16. Magic Memory charges €9.99–€29.99 for one-time credit packages that never expire. Pricing depends on usage frequency — compare the per-photo cost for your expected usage.",
+      "As of 2026-12-06, VanceAI's pricing page shows annual plans: Starter is $15 a month billed annually, $180 a year, for 260 credits a month, up to Studio at $900 a year. It also offers monthly billing and pay-as-you-go packs, without prices in the page text. Subscription credits end when the subscription ends, and pay-as-you-go credits stay valid for one year. Magic Memory charges €9.99 to €29.99 once for 20 to 120 restorations, and the credits never expire. If you restore hundreds of images a month, compare the per-image cost.",
   },
   {
     question: "Which tool has better face restoration quality?",
@@ -58,7 +59,7 @@ const faqs: FAQItem[] = [
   {
     question: "Can professionals use Magic Memory?",
     answer:
-      "Yes. Professional photographers, genealogists, archivists, and restoration specialists all use Magic Memory. For batch processing large numbers of photos, VanceAI's batch tools may be faster. For individual portrait restoration where quality matters most, Magic Memory's GFPGAN results are excellent.",
+      "Yes, for portraits one at a time: Magic Memory sharpens faces and upscales 2x with GFPGAN. It does not colorize, repair scratches, or process batches, so for a large archive VanceAI's batch tools may suit you better.",
   },
 ];
 
@@ -98,10 +99,12 @@ export default function VanceAIAlternativePage() {
               </h1>
 
               <p className="text-lg leading-[1.6] text-paper/70 mb-12">
-                VanceAI is a powerful tool suite for professionals who want
-                manual control over many AI image operations. Magic Memory is
-                for people who want one thing done simply: restore old portrait
-                photos.
+                If you want a VanceAI alternative for old photos, Magic Memory
+                restores faces in one click and costs €9.99 once for 20 photos,
+                with no plan to cancel. As of 2026-12-06, VanceAI&apos;s annual
+                plans start at $15 a month billed annually, which is $180 a
+                year. VanceAI is a broad tool suite for people who want control
+                over many AI image operations; Magic Memory does one job.
               </p>
 
               <div className="rounded-2xl border border-border bg-card p-6 mb-12">
@@ -114,7 +117,7 @@ export default function VanceAIAlternativePage() {
                   </li>
                   <li>
                     <strong className="text-paper">VanceAI:</strong> Multi-tool
-                    AI suite, monthly credits from $15/month billed yearly,
+                    AI suite, annual plans from $180 a year (as of 2026-12-06),
                     powerful but complex
                   </li>
                 </ul>
@@ -146,6 +149,26 @@ export default function VanceAIAlternativePage() {
                   features={vanceai.features}
                 />
               </div>
+
+              <PayOnceSection
+                competitorName="VanceAI"
+                costs={[
+                  {
+                    plan: "Starter (260 credits a month)",
+                    price: "$15 a month, billed annually",
+                    overAYear: "$180, paid up front",
+                  },
+                  {
+                    plan: "Popular (650 credits a month)",
+                    price: "$30 a month, billed annually",
+                    overAYear: "$360, paid up front",
+                  },
+                ]}
+                source={{
+                  href: "https://vanceai.com/pricing/",
+                  label: "vanceai.com/pricing, as of 2026-12-06",
+                }}
+              />
 
               <div className="grid gap-6 sm:grid-cols-2 mb-12">
                 <div className="rounded-2xl border border-border bg-card p-6">
