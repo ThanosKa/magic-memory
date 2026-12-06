@@ -9,10 +9,11 @@ import {
   it,
   vi,
 } from "vitest";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { POST } from "@/app/api/restore/route";
 import { getRedisClient } from "@/lib/redis";
+import { logger } from "@/lib/logger";
 import {
   createPgliteLedger,
   type PgliteLedger,
@@ -425,6 +426,49 @@ describe("POST /api/restore on real SQL", () => {
       status: 500,
       body: { success: false, error: RECORD_FAILED },
     });
+    expect(await restorations()).toHaveLength(0);
+  });
+});
+
+describe("Reversal prototype: what must throw after the Charge", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.mocked(logger.info).mockReset();
+  });
+
+  it("a throwing success log line reverses the Charge", async () => {
+    replicateSucceeds();
+    await insertUser(3);
+    vi.mocked(logger.info).mockImplementation(
+      (_context: unknown, message?: string) => {
+        if (message === "Restoration completed successfully")
+          throw new Error("log sink broke");
+      },
+    );
+
+    expect(await send()).toEqual({
+      status: 500,
+      body: { success: false, error: "log sink broke" },
+    });
+    expect(await balance()).toBe(3);
+    expect(await restorations()).toHaveLength(0);
+  });
+
+  it("a throwing success response reverses the Charge", async () => {
+    replicateSucceeds();
+    await insertUser(3);
+    const json = NextResponse.json.bind(NextResponse);
+    vi.spyOn(NextResponse, "json").mockImplementation((body, init) => {
+      if ((body as { success?: boolean }).success)
+        throw new Error("serialise broke");
+      return json(body, init);
+    });
+
+    expect(await send()).toEqual({
+      status: 500,
+      body: { success: false, error: "serialise broke" },
+    });
+    expect(await balance()).toBe(3);
     expect(await restorations()).toHaveLength(0);
   });
 });
