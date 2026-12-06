@@ -1,15 +1,32 @@
-import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
+// @vitest-environment node
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { auth, clerkClient } from "@clerk/nextjs/server";
-import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendWelcomeEmail } from "@/lib/email";
 import { GET } from "@/app/api/credits/route";
 import { POST } from "@/app/api/clerk/webhook/route";
 import type { NextRequest } from "next/server";
+import {
+  createPgliteLedger,
+  type PgliteLedger,
+} from "@/__tests__/lib/credits/pglite-ledger-db";
+
+let pg: PgliteLedger;
 
 vi.mock("@clerk/nextjs/server");
-vi.mock("@/lib/supabase/server");
 vi.mock("@/lib/logger");
 vi.mock("@/lib/email", () => ({ sendWelcomeEmail: vi.fn() }));
+vi.mock("@/lib/users/users-db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/users/users-db")>()),
+  supabaseUsersDb: () => pg.users,
+}));
 
 const mockWebhookVerify = vi.fn();
 vi.mock("svix", () => ({
@@ -18,41 +35,15 @@ vi.mock("svix", () => ({
   },
 }));
 
-type Row = {
-  id: string;
-  clerk_user_id: string;
-  email: string;
-  name: string | null;
-  paid_credits: number;
-};
-
-function fakeUsersTable() {
-  const rows = new Map<string, Row>();
-  const table = {
-    upsert: (row: Omit<Row, "id">) => ({
-      select: () => ({
-        maybeSingle: async () => {
-          if (rows.has(row.clerk_user_id)) return { data: null, error: null };
-          const created = { id: `u${rows.size + 1}`, ...row };
-          rows.set(row.clerk_user_id, created);
-          return { data: created, error: null };
-        },
-      }),
-    }),
-    select: () => ({
-      eq: (_column: string, clerkUserId: string) => ({
-        maybeSingle: async () => ({
-          data: rows.get(clerkUserId) ?? null,
-          error: null,
-        }),
-      }),
-    }),
-  };
-  return { supabase: { from: () => table }, rows };
+async function rowCount() {
+  const [row] = await pg.query<{ n: number }>(
+    "SELECT COUNT(*)::int AS n FROM users",
+  );
+  return row?.n;
 }
 
 function clerkHasUser() {
-  vi.mocked(auth).mockResolvedValue({ userId: "clerk_new" } as Awaited<
+  vi.mocked(auth).mockResolvedValue({ userId: "user_new" } as Awaited<
     ReturnType<typeof auth>
   >);
   vi.mocked(clerkClient).mockResolvedValue({
@@ -87,7 +78,7 @@ function webhookRequest(): NextRequest {
 const userCreated = {
   type: "user.created",
   data: {
-    id: "clerk_new",
+    id: "user_new",
     email_addresses: [
       {
         id: "e1",
@@ -105,24 +96,27 @@ const userCreated = {
 describe("the welcome email goes out from whichever path created the User", () => {
   const originalSecret = process.env.CLERK_WEBHOOK_SECRET;
 
-  beforeEach(() => {
+  beforeAll(async () => {
+    pg = await createPgliteLedger();
+  }, 60_000);
+
+  beforeEach(async () => {
     vi.clearAllMocks();
+    await pg.query("TRUNCATE users CASCADE");
     process.env.CLERK_WEBHOOK_SECRET = "whsec_test";
   });
-  afterAll(() => {
+
+  afterAll(async () => {
     process.env.CLERK_WEBHOOK_SECRET = originalSecret;
+    await pg.close();
   });
 
   it("GET /api/credits creating the User sends exactly one email, and a later user.created sends none", async () => {
-    const { supabase, rows } = fakeUsersTable();
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      supabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
-    );
     clerkHasUser();
 
     const credits = await GET();
     expect(credits.status).toBe(200);
-    expect(rows.size).toBe(1);
+    expect(await rowCount()).toBe(1);
     expect(sendWelcomeEmail).toHaveBeenCalledTimes(1);
     expect(sendWelcomeEmail).toHaveBeenCalledWith({
       to: "ada@example.com",
@@ -136,16 +130,13 @@ describe("the welcome email goes out from whichever path created the User", () =
   });
 
   it("user.created winning the race sends one email, and a later GET /api/credits sends none", async () => {
-    const { supabase } = fakeUsersTable();
-    vi.mocked(getSupabaseAdminClient).mockReturnValue(
-      supabase as unknown as ReturnType<typeof getSupabaseAdminClient>,
-    );
     clerkHasUser();
 
     mockWebhookVerify.mockReturnValue(userCreated);
     await POST(webhookRequest());
     await GET();
 
+    expect(await rowCount()).toBe(1);
     expect(sendWelcomeEmail).toHaveBeenCalledTimes(1);
     expect(sendWelcomeEmail).toHaveBeenCalledWith({
       to: "ada@example.com",

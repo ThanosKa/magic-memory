@@ -1,9 +1,6 @@
 import { logger } from "@/lib/logger";
-import {
-  createCreditLedger,
-  type ClerkUserId,
-  type CreditLedger,
-} from "@/lib/credits/ledger";
+import { createCreditLedger, type CreditLedger } from "@/lib/credits/ledger";
+import type { ClerkUserId } from "@/lib/users";
 import { restorePhoto, type RestorerDeps } from "@/lib/restore/restorer";
 
 export type RestorationResult =

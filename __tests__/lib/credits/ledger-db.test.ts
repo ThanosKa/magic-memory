@@ -2,12 +2,9 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
-import {
-  asClerkUserId,
-  asUserId,
-  createCreditLedger,
-} from "@/lib/credits/ledger";
+import { createCreditLedger } from "@/lib/credits/ledger";
 import { supabaseLedgerDb } from "@/lib/credits/ledger-db";
+import { asClerkUserId, asUserId } from "@/lib/users";
 
 vi.mock("@/lib/supabase/server");
 vi.mock("@/lib/logger", () => ({
@@ -15,8 +12,13 @@ vi.mock("@/lib/logger", () => ({
 }));
 
 type Lookup = {
-  data: { id: string } | null;
+  data: { id: string; email: string; paid_credits: number } | null;
   error: { message: string } | null;
+};
+const ROW = {
+  id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
+  email: "a@b.c",
+  paid_credits: 3,
 };
 type RpcAnswer = { data: unknown; error: { message: string } | null };
 
@@ -41,34 +43,40 @@ describe("supabaseLedgerDb", () => {
     vi.clearAllMocks();
   });
 
-  it("finds users.id by clerk_user_id", async () => {
+  it("finds the User by clerk_user_id", async () => {
     const client = fakeAdminClient({
-      data: { id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c" },
+      data: ROW,
       error: null,
     });
 
-    await expect(supabaseLedgerDb().findUserId("user_123")).resolves.toEqual({
-      id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
+    await expect(
+      supabaseLedgerDb().findUser(asClerkUserId("user_123")),
+    ).resolves.toEqual({
+      status: "found",
+      user: {
+        id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c",
+        email: "a@b.c",
+        paidCredits: 3,
+      },
     });
     expect(client.from).toHaveBeenCalledWith("users");
-    expect(client.select).toHaveBeenCalledWith("id");
     expect(client.eq).toHaveBeenCalledWith("clerk_user_id", "user_123");
   });
 
   it("answers missing when no row has the Clerk id", async () => {
     fakeAdminClient({ data: null, error: null });
 
-    await expect(supabaseLedgerDb().findUserId("user_123")).resolves.toEqual({
-      missing: true,
-    });
+    await expect(
+      supabaseLedgerDb().findUser(asClerkUserId("user_123")),
+    ).resolves.toEqual({ status: "missing" });
   });
 
-  it("answers the error message when the lookup fails", async () => {
+  it("answers error, never missing, when the lookup fails", async () => {
     fakeAdminClient({ data: null, error: { message: "connection reset" } });
 
-    await expect(supabaseLedgerDb().findUserId("user_123")).resolves.toEqual({
-      error: "connection reset",
-    });
+    await expect(
+      supabaseLedgerDb().findUser(asClerkUserId("user_123")),
+    ).resolves.toEqual({ status: "error", message: "connection reset" });
   });
 
   it("calls the SQL function through rpc and answers the error message", async () => {
@@ -121,7 +129,7 @@ describe("createCreditLedger() on the Supabase adapter", () => {
 
   it("obtains one admin client per operation, as the old functions do", async () => {
     const client = fakeAdminClient(
-      { data: { id: "3f2b8c1e-5a4d-4e7a-9b6c-1d2e3f4a5b6c" }, error: null },
+      { data: ROW, error: null },
       { data: [{ paid_credits: 3 }], error: null },
     );
     const ledger = createCreditLedger();

@@ -8,11 +8,8 @@ import {
   it,
   vi,
 } from "vitest";
-import {
-  asClerkUserId,
-  asUserId,
-  createCreditLedger,
-} from "@/lib/credits/ledger";
+import { createCreditLedger } from "@/lib/credits/ledger";
+import { asClerkUserId, asUserId } from "@/lib/users";
 import { createPgliteLedger, type PgliteLedger } from "./pglite-ledger-db";
 
 vi.mock("@/lib/logger", () => ({

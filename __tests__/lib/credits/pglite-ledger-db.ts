@@ -2,6 +2,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import type { LedgerDb, LedgerFunction } from "@/lib/credits/ledger-db";
+import type { UsersDb } from "@/lib/users";
+import { pgliteUsersDb } from "@/__tests__/lib/users/pglite-users-db";
 
 const SCRIPTS_DIR = path.resolve(__dirname, "../../../scripts");
 
@@ -16,6 +18,7 @@ const SCALAR_FUNCTIONS: ReadonlySet<LedgerFunction> = new Set([
 
 export type PgliteLedger = {
   db: LedgerDb;
+  users: UsersDb;
   query<T = Record<string, unknown>>(
     sql: string,
     params?: unknown[],
@@ -37,20 +40,10 @@ export async function createPgliteLedger(): Promise<PgliteLedger> {
   const query = async <T>(sql: string, params: unknown[] = []) =>
     (await pg.query<T>(sql, params)).rows;
 
+  const users = pgliteUsersDb(query);
+
   const db: LedgerDb = {
-    async findUserId(clerkUserId) {
-      try {
-        const rows = await query<{ id: string }>(
-          "SELECT id FROM users WHERE clerk_user_id = $1",
-          [clerkUserId],
-        );
-        return rows[0] ? { id: rows[0].id } : { missing: true };
-      } catch (error) {
-        return {
-          error: error instanceof Error ? error.message : String(error),
-        };
-      }
-    },
+    findUser: users.findUser,
 
     async call(fn, args) {
       const names = Object.keys(args);
@@ -74,5 +67,5 @@ export async function createPgliteLedger(): Promise<PgliteLedger> {
     },
   };
 
-  return { db, query, close: () => pg.close() };
+  return { db, users, query, close: () => pg.close() };
 }

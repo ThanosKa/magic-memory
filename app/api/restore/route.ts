@@ -6,7 +6,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { getRedisClient } from "@/lib/redis";
 import { logger } from "@/lib/logger";
 import { createRestoration, describeError } from "@/lib/restore/restoration";
-import { asClerkUserId } from "@/lib/credits/ledger";
+import { asClerkUserId } from "@/lib/users";
 import type { RestoreReply } from "@/lib/validations/replies";
 
 const restore = createRestoration();

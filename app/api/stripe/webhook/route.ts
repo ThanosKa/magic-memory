@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import { asUserId, createCreditLedger } from "@/lib/credits/ledger";
+import { createCreditLedger } from "@/lib/credits/ledger";
+import { asUserId } from "@/lib/users";
 import {
   CREDITS_MISMATCH_LOG_MESSAGE,
   REJECTION_LOG_MESSAGE,
