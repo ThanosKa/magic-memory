@@ -268,3 +268,32 @@ describe("RestoreUploader restore failures", () => {
     expect(text()).toContain(FRIENDLY_RESTORE_ERROR);
   });
 });
+
+describe("RestoreUploader rejected drops", () => {
+  it.each([
+    [
+      "file-too-large",
+      "The file you selected is too large. Please upload an image under 20MB.",
+    ],
+    [
+      "file-invalid-type",
+      "Please upload a valid image file (JPG, PNG, or WebP).",
+    ],
+  ])("states the dropzone's own rule on %s", async (code, message) => {
+    await act(async () => {
+      root.render(
+        <SWRConfig value={{ provider: () => new Map() }}>
+          <RestoreUploader />
+        </SWRConfig>,
+      );
+    });
+    await act(async () => {
+      await capturedOnDrop!(
+        [],
+        [{ file: new File(["x"], "big.jpg"), errors: [{ code }] }],
+      );
+    });
+
+    expect(text()).toContain(message);
+  });
+});

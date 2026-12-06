@@ -16,6 +16,12 @@ import { Button } from "@/components/ui/button";
 import { ErrorAlert, type ErrorType } from "@/components/ui/error-alert";
 import { useBalance } from "@/hooks/use-balance";
 import { useMountEffect } from "@/hooks/use-mount-effect";
+import {
+  COMPRESSION_TARGET,
+  DROPZONE_ACCEPT,
+  DROPZONE_MAX_BYTES,
+  DROPZONE_TEXT,
+} from "@/lib/restore/upload-rules";
 import { cn } from "@/lib/utils";
 import { restoreReplySchema } from "@/lib/validations/replies";
 
@@ -26,9 +32,6 @@ const FRIENDLY_RESTORE_ERROR =
   "We couldn't restore your photo this time. Please try again shortly.";
 
 const CREDITS_LOAD_ERROR = "We couldn't load your credits.";
-
-const MAX_UPLOAD_SIZE = 3.5 * 1024 * 1024;
-const RESIZE_MAX_DIMENSION = 1536;
 
 async function loadImage(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -46,10 +49,11 @@ async function compressImage(
   const origWidth = img.width;
   const origHeight = img.height;
 
+  const maxDim = COMPRESSION_TARGET.maxDimension;
   const needsResize =
-    origWidth > RESIZE_MAX_DIMENSION ||
-    origHeight > RESIZE_MAX_DIMENSION ||
-    file.size > MAX_UPLOAD_SIZE;
+    origWidth > maxDim ||
+    origHeight > maxDim ||
+    file.size > COMPRESSION_TARGET.maxBytes;
 
   if (!needsResize) {
     URL.revokeObjectURL(img.src);
@@ -58,7 +62,6 @@ async function compressImage(
 
   let targetWidth = origWidth;
   let targetHeight = origHeight;
-  const maxDim = RESIZE_MAX_DIMENSION;
 
   if (targetWidth > maxDim || targetHeight > maxDim) {
     if (targetWidth >= targetHeight) {
@@ -254,10 +257,7 @@ export function RestoreUploader() {
       if (rejection?.errors[0]?.code === "file-too-large") {
         setError({ type: "file_too_large" });
       } else if (rejection?.errors[0]?.code === "file-invalid-type") {
-        setError({
-          type: "generic",
-          message: "Please upload a valid image file (JPG, PNG, or WebP).",
-        });
+        setError({ type: "generic", message: DROPZONE_TEXT.invalidType });
       }
       return;
     }
@@ -294,13 +294,9 @@ export function RestoreUploader() {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop: (acceptedFiles, rejectedFiles) =>
       void onDrop({ acceptedFiles, rejectedFiles }),
-    accept: {
-      "image/jpeg": [".jpg", ".jpeg"],
-      "image/png": [".png"],
-      "image/webp": [".webp"],
-    },
+    accept: DROPZONE_ACCEPT,
     maxFiles: 1,
-    maxSize: 20 * 1024 * 1024,
+    maxSize: DROPZONE_MAX_BYTES,
     disabled: stage !== "idle",
   });
 
