@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { z, ZodError } from "zod";
+import type { z } from "zod";
 import { logger } from "@/lib/logger";
 
 export async function parseRequestBody<
@@ -46,30 +46,4 @@ export async function parseRequestBody<
       ),
     };
   }
-}
-
-export function createApiResponse<T>({
-  data,
-  status = 200,
-}: {
-  data: T;
-  status?: number;
-}): NextResponse {
-  return NextResponse.json({ success: true, data }, { status });
-}
-
-export function createErrorResponse({
-  message,
-  status = 500,
-}: {
-  message: string;
-  status?: number;
-}): NextResponse {
-  return NextResponse.json({ success: false, error: message }, { status });
-}
-
-export function formatZodError(error: ZodError): string {
-  return error.errors
-    .map((e) => `${e.path.join(".")}: ${e.message}`)
-    .join(", ");
 }
