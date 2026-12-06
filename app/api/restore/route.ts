@@ -5,10 +5,10 @@ import { z } from "zod";
 import { Ratelimit } from "@upstash/ratelimit";
 import { getRedisClient } from "@/lib/redis";
 import { logger } from "@/lib/logger";
-import { restorePhoto } from "@/lib/restore/restorer";
-import { asClerkUserId, createCreditLedger } from "@/lib/credits/ledger";
+import { createRestoration, describeError } from "@/lib/restore/restoration";
+import { asClerkUserId } from "@/lib/credits/ledger";
 
-const ledger = createCreditLedger();
+const restore = createRestoration();
 
 function getRateLimiter() {
   const redis = getRedisClient();
@@ -47,13 +47,6 @@ async function validateImageDimensions(
   }
 
   return { valid: true };
-}
-
-function describeCause(cause: unknown): string | undefined {
-  if (cause === undefined || cause === null) return undefined;
-  if (typeof cause === "string") return cause || undefined;
-  if (cause instanceof Error) return cause.message;
-  return JSON.stringify(cause);
 }
 
 export async function POST(request: NextRequest) {
@@ -172,81 +165,61 @@ export async function POST(request: NextRequest) {
       "Restoration request received",
     );
 
-    const clerkUserId = asClerkUserId(userId);
-    const creditCheck = await ledger.balance(clerkUserId);
-
-    if (!creditCheck.ok && creditCheck.reason === "db_error") {
-      logger.error(
-        { userId, error: creditCheck.message },
-        "Failed to check credits",
-      );
-      return NextResponse.json(
-        {
-          success: false,
-          error: "We couldn't check your credits. Please try again.",
-        },
-        { status: 503 },
-      );
-    }
-
-    if (!creditCheck.ok || creditCheck.paidCredits <= 0) {
-      logger.warn({ userId, creditCheck }, "No paid credits available");
-      return NextResponse.json(
-        {
-          success: false,
-          error: "No credits available. Purchase more credits to continue.",
-        },
-        { status: 403 },
-      );
-    }
-
-    logger.info({ userId }, "Starting AI restoration");
-
-    const restoredImageUrl = await restorePhoto({
-      photo: { bytes: buffer, mimeType: file.type },
-    });
-
-    logger.info({ userId }, "AI restoration complete");
-
-    const charge = await ledger.chargeRestoration(clerkUserId, {
-      originalUrl: `ephemeral:${originalFilename}`,
-      restoredUrl: restoredImageUrl,
-    });
-
-    if (!charge.ok) {
-      const chargeError =
-        charge.reason === "db_error" ? charge.message : charge.reason;
-      logger.error({ userId, error: chargeError }, "Failed to deduct credit");
-      return NextResponse.json(
-        { success: false, error: "Failed to record restoration" },
-        { status: 500 },
-      );
-    }
-
-    logger.info(
-      { userId, restorationId: charge.restorationId },
-      "Restoration completed successfully",
-    );
-
-    return NextResponse.json({
-      success: true,
-      data: {
-        restoredImageUrl,
-        remainingPaidCredits: charge.remainingCredits,
+    const result = await restore({
+      user: asClerkUserId(userId),
+      photo: {
+        bytes: buffer,
+        mimeType: file.type,
+        filename: originalFilename,
       },
     });
+
+    switch (result.status) {
+      case "restored":
+        return NextResponse.json({
+          success: true,
+          data: {
+            restoredImageUrl: result.restoredImageUrl,
+            remainingPaidCredits: result.remainingCredits,
+          },
+        });
+      case "no_credits":
+        return NextResponse.json(
+          {
+            success: false,
+            error: "No credits available. Purchase more credits to continue.",
+          },
+          { status: 403 },
+        );
+      case "balance_unknown":
+        return NextResponse.json(
+          {
+            success: false,
+            error: "We couldn't check your credits. Please try again.",
+          },
+          { status: 503 },
+        );
+      case "restore_failed":
+        return NextResponse.json(
+          { success: false, error: result.message },
+          { status: 500 },
+        );
+      case "charge_failed":
+        return NextResponse.json(
+          { success: false, error: "Failed to record restoration" },
+          { status: 500 },
+        );
+      default: {
+        const _exhaustive: never = result;
+        return _exhaustive;
+      }
+    }
   } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to restore image";
-    const errorCause =
-      error instanceof Error ? describeCause(error.cause) : undefined;
-    logger.error(
-      { userId, error: errorMessage, cause: errorCause },
-      "Restoration error",
-    );
+    const { message, cause } = describeError(error);
+    logger.error({ userId, error: message, cause }, "Restoration error");
 
     return NextResponse.json(
-      { success: false, error: errorMessage },
+      { success: false, error: message },
       { status: 500 },
     );
   }

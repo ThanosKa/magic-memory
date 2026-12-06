@@ -250,6 +250,23 @@ describe("POST /api/restore on real SQL", () => {
     expect(await restorations()).toHaveLength(0);
   });
 
+  it("answers 403 at a Balance of 0 even when SQL still reports a daily free credit", async () => {
+    await insertUser(0);
+    const [credits] = await pg.query<{ has_free_daily: boolean }>(
+      "SELECT c.has_free_daily FROM users u, check_user_credits(u.id) c WHERE u.clerk_user_id = $1",
+      [CLERK_ID],
+    );
+    expect(credits?.has_free_daily).toBe(true);
+
+    expect(await send()).toEqual({
+      status: 403,
+      body: { success: false, error: NO_CREDITS },
+    });
+    expect(replicate.create).not.toHaveBeenCalled();
+    expect(await balance()).toBe(0);
+    expect(await restorations()).toHaveLength(0);
+  });
+
   it("answers 403 to a User with no row, before the Restorer runs", async () => {
     expect(await send()).toEqual({
       status: 403,
