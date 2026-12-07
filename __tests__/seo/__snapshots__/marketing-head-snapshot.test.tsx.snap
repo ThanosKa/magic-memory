@@ -679,10 +679,10 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "name": "Magic Memory",
             "url": "https://magic-memory.dev",
           },
-          "dateModified": "2026-11-13",
+          "dateModified": "2026-12-07",
           "datePublished": "2026-02-23",
-          "description": "Remini, MyHeritage, VanceAI, Fotor and Magic Memory side by side: how each one charges, free options, platforms, and which to pick for a few old family photos.",
-          "headline": "Best AI Photo Restoration Tools 2026: 5 Compared",
+          "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
+          "headline": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
           ],
@@ -700,7 +700,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "aa9b7a797d8e9a73eb58bc3b43c239744f405a21736dc77a72191d7d32187fe3",
+        "sha256": "4a6bc343a4802c832302c576b597146676096c6a61da6c0d1b1f657a03bcd6be",
       },
       {
         "data": {
@@ -722,12 +722,12 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "ListItem",
               "item": "https://magic-memory.dev/blog/best-ai-photo-restoration",
-              "name": "Best AI Photo Restoration Tools 2026: 5 Compared",
+              "name": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
               "position": 3,
             },
           ],
         },
-        "sha256": "f2cb29d3d53fa58b2e276f45667282ce799635804fd12366b26572040f85841b",
+        "sha256": "7a5531fd05e508299c808e87b6c1a7fb573ed6c028e1a4acea6cc3b88ffa4524",
       },
       {
         "data": {
@@ -922,20 +922,20 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/blog/best-ai-photo-restoration",
       },
-      "description": "Remini, MyHeritage, VanceAI, Fotor and Magic Memory side by side: how each one charges, free options, platforms, and which to pick for a few old family photos.",
+      "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
       "openGraph": {
-        "description": "Remini, MyHeritage, VanceAI, Fotor and Magic Memory side by side: how each one charges, free options, platforms, and which to pick for a few old family photos.",
+        "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
         "images": [
           {
-            "alt": "Best AI Photo Restoration Tools 2026: 5 Compared",
+            "alt": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
             "height": 630,
             "url": "https://magic-memory.dev/og-image-restore.png",
             "width": 1200,
           },
         ],
-        "modifiedTime": "2026-11-13",
+        "modifiedTime": "2026-12-07",
         "publishedTime": "2026-02-23",
-        "title": "Best AI Photo Restoration Tools 2026: 5 Compared",
+        "title": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
         "type": "article",
         "url": "https://magic-memory.dev/blog/best-ai-photo-restoration",
       },
@@ -943,14 +943,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "Best AI Photo Restoration Tools 2026: 5 Compared",
+      "title": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
       "twitter": {
         "card": "summary_large_image",
-        "description": "Remini, MyHeritage, VanceAI, Fotor and Magic Memory side by side: how each one charges, free options, platforms, and which to pick for a few old family photos.",
+        "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
-        "title": "Best AI Photo Restoration Tools 2026: 5 Compared",
+        "title": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
       },
     },
   },
