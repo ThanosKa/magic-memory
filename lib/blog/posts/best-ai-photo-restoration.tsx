@@ -9,8 +9,8 @@ export function BestAIPhotoRestorationContent() {
           Quick answer (November 2026)
         </p>
         <p className="text-muted-foreground mb-4">
-          For a few old family photos, the best AI photo restoration tool is one
-          that is built for faces and does not tie you to a subscription:{" "}
+          For restoring a few old family photos, the best AI tool is one that is
+          built for faces and does not tie you to a subscription:{" "}
           <strong>Magic Memory</strong> runs the GFPGAN face-restoration model
           in your browser, costs €9.99 for 20 photos, and its credits never
           expire. Pick <strong>Remini</strong> if you want a phone app,{" "}
