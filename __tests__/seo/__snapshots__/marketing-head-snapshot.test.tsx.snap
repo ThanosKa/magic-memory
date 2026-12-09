@@ -2137,7 +2137,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/glossary/gfpgan",
       },
-      "description": "GFPGAN is Tencent ARC's open-source AI model for restoring faces in old, blurry photos. How it works, how it compares to CodeFormer, and where to use it.",
+      "description": "GFPGAN (Generative Facial Prior GAN) is Tencent ARC's open-source model that restores faces in old, blurry photos. How it works, GFPGAN vs CodeFormer.",
       "openGraph": {
         "description": "Learn how GFPGAN uses generative adversarial networks to restore faces in old, blurry, and damaged photos.",
         "images": [
@@ -2148,14 +2148,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "What Is GFPGAN? How It Restores Old Photos With AI",
+        "title": "GFPGAN: What It Stands For and How It Restores Faces",
         "url": "https://magic-memory.dev/glossary/gfpgan",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "What Is GFPGAN? How It Restores Old Photos With AI",
+      "title": "GFPGAN: What It Stands For and How It Restores Faces",
     },
   },
   "/glossary/image-upscaling": {
