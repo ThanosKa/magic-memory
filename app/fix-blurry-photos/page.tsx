@@ -26,13 +26,13 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/fix-blurry-photos",
-  title: "Fix Blurry Photos Online — AI Sharpening in Seconds",
+  title: "Fix Blurry Photos Online With AI Face Sharpening",
   description:
-    "Fix blurry photos with AI in seconds. Magic Memory sharpens faces using GFPGAN, recovering detail lost to motion blur, focus blur, and compression. No subscription.",
+    "Fix blurry photos with AI. Magic Memory sharpens faces with GFPGAN, recovering detail lost to motion blur, focus blur and compression. No subscription.",
   social: {
     title: "Fix Blurry Photos Online — AI Sharpening | Magic Memory",
     description:
-      "Fix blurry photos in seconds. AI sharpens faces and recovers lost detail. No subscription.",
+      "Fix blurry photos online. AI sharpens faces and recovers lost detail. No subscription.",
     imageAlt: "Fix Blurry Photos",
   },
   twitter: {
@@ -79,7 +79,7 @@ export default function FixBlurryPhotosPage() {
   const softwareJsonLd = useCaseSoftwareJsonLd({
     name: "Magic Memory — Fix Blurry Photos with AI",
     description:
-      "Fix blurry photos online with GFPGAN AI sharpening. Recovers focus blur, film grain, and compression artifacts in seconds. No subscription.",
+      "Fix blurry photos online with GFPGAN AI sharpening. Recovers focus blur, film grain, and compression artifacts. No subscription.",
     url: "/fix-blurry-photos",
   });
 
@@ -89,7 +89,7 @@ export default function FixBlurryPhotosPage() {
       <Header />
       <main className="flex-1">
         <UseCaseHero
-          headline="Fix Blurry Photos Online — AI Sharpening in Seconds"
+          headline="Fix Blurry Photos Online With AI Face Sharpening"
           subheadline="Blurry portrait photos lose the expressions, details, and personality that make them worth keeping. Magic Memory uses GFPGAN AI to reconstruct sharp facial detail from blurry photos — not just edge sharpening, but genuine detail recovery. Results usually in under a minute."
           keyword="fix blurry photos"
         />
