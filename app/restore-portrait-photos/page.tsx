@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/restore-portrait-photos",
   title: "AI Portrait Photo Restoration — Restore Old Portraits",
   description:
-    "Restore old portrait photos with AI precision. GFPGAN was designed for faces — professional portraits, school photos, and formal portraits all benefit. No subscription.",
+    "Restore old portrait photos with AI. GFPGAN was built for faces, so studio portraits, school photos and formal portraits all benefit. No subscription.",
   social: {
     title: "AI Portrait Photo Restoration | Magic Memory",
     description:

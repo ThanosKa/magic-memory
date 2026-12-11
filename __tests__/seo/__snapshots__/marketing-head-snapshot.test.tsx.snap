@@ -1551,7 +1551,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "@type": "SoftwareApplication",
           "applicationCategory": "PhotographyApplication",
           "applicationSubCategory": "PhotoRestoration",
-          "description": "Fix blurry photos online with GFPGAN AI sharpening. Recovers focus blur, film grain, and compression artifacts in seconds. No subscription.",
+          "description": "Fix blurry photos online with GFPGAN AI sharpening. Recovers focus blur, film grain, and compression artifacts. No subscription.",
           "name": "Magic Memory — Fix Blurry Photos with AI",
           "offers": {
             "@type": "AggregateOffer",
@@ -1564,16 +1564,16 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "operatingSystem": "Web",
           "url": "https://magic-memory.dev/fix-blurry-photos",
         },
-        "sha256": "d232d8072596c8970d406b4041775a7525caac8fa561cf031d7469af1bba2121",
+        "sha256": "5da2e45eec3374e73417af41bf41a62f7562d7a91596443d06dc19ed856cb259",
       },
     ],
     "metadata": {
       "alternates": {
         "canonical": "https://magic-memory.dev/fix-blurry-photos",
       },
-      "description": "Fix blurry photos with AI in seconds. Magic Memory sharpens faces using GFPGAN, recovering detail lost to motion blur, focus blur, and compression. No subscription.",
+      "description": "Fix blurry photos with AI. Magic Memory sharpens faces with GFPGAN, recovering detail lost to motion blur, focus blur and compression. No subscription.",
       "openGraph": {
-        "description": "Fix blurry photos in seconds. AI sharpens faces and recovers lost detail. No subscription.",
+        "description": "Fix blurry photos online. AI sharpens faces and recovers lost detail. No subscription.",
         "images": [
           {
             "alt": "Fix Blurry Photos",
@@ -1589,7 +1589,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "Fix Blurry Photos Online — AI Sharpening in Seconds",
+      "title": "Fix Blurry Photos Online With AI Face Sharpening",
       "twitter": {
         "card": "summary_large_image",
         "description": "Fix blurry photos with AI. Results usually in under a minute.",
@@ -3450,7 +3450,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/restore-portrait-photos",
       },
-      "description": "Restore old portrait photos with AI precision. GFPGAN was designed for faces — professional portraits, school photos, and formal portraits all benefit. No subscription.",
+      "description": "Restore old portrait photos with AI. GFPGAN was built for faces, so studio portraits, school photos and formal portraits all benefit. No subscription.",
       "openGraph": {
         "description": "Restore old portrait photos with AI precision. GFPGAN designed for faces. No subscription.",
         "images": [
@@ -3704,7 +3704,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/restore-wedding-photos",
       },
-      "description": "Restore your parents' or grandparents' wedding photos with AI. Perfect for anniversaries, digitizing albums, and preserving formal portraits. No subscription.",
+      "description": "Restore your parents' or grandparents' wedding photos with AI. Good for anniversaries, digitized albums and formal portraits. No subscription.",
       "openGraph": {
         "description": "Restore wedding photos from any era. Perfect anniversary gift. No subscription.",
         "images": [
