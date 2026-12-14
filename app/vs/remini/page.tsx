@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/vs/remini",
-  title: "Remini vs Magic Memory vs MyHeritage 2026: Pricing & Quality",
+  title: "Remini vs Magic Memory vs MyHeritage: Price & Quality",
   description:
     "Remini and MyHeritage sell subscriptions; Magic Memory sells one-time packs from €9.99. A 2026 side-by-side on pricing, free tiers, platform and privacy.",
   social: {
-    title: "Remini vs Magic Memory vs MyHeritage 2026 — Pricing & Quality",
+    title: "Remini vs Magic Memory vs MyHeritage: Price & Quality",
     description:
       "Pricing, free tiers, and platform comparison for the three most-searched AI photo restoration tools in 2026.",
     imageAlt: "Magic Memory vs Remini vs MyHeritage",

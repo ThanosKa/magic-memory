@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/glossary/face-restoration",
-  title: "What Is Face Restoration? AI-Powered Face Enhancement Explained",
+  title: "Face Restoration: What It Is and How AI Does It",
   description:
     "Face restoration recovers facial detail in degraded photos using AI. Learn how models like GFPGAN detect and restore faces in old and blurry photographs.",
   social: {
-    title: "What Is Face Restoration? AI-Powered Face Enhancement Explained",
+    title: "Face Restoration: What It Is and How AI Does It",
     description:
       "Learn how AI face restoration recovers facial detail in old, blurry, and damaged photographs using models like GFPGAN.",
     imageAlt: "What Is Face Restoration",
