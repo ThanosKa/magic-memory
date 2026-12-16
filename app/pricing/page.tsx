@@ -133,7 +133,7 @@ const WHICH_PLAN = [
 ];
 
 export const metadata: Metadata = {
-  title: "AI Photo Restoration Pricing: €9.99–€29.99, No Subscription",
+  title: "Photo Restoration Pricing: From €9.99, No Subscription",
   description: `Pay once, restore forever. Credits never expire — ${starter.priceDisplay} for ${starter.credits} restorations, down to ${perPhotoPrice(premium)}/photo. No subscription.`,
   alternates: {
     canonical: getCanonicalUrl("/pricing"),
