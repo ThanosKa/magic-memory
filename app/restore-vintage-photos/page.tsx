@@ -26,7 +26,7 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/restore-vintage-photos",
-  title: "Restore Vintage Photos — AI That Understands Old Photography",
+  title: "Restore Vintage Photos With AI: Film Grain and Sepia",
   description:
     "Restore vintage photos from the 1920s through 1970s with AI. GFPGAN handles film grain, sepia tones, and period portrait conventions. No subscription.",
   social: {

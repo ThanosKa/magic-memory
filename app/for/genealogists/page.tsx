@@ -21,7 +21,7 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/for/genealogists",
-  title: "AI Photo Restoration for Genealogists — Restore Ancestor Photos",
+  title: "Restore Ancestor Photos: AI for Genealogists",
   description:
     "Restore old ancestor photos for genealogy. Magic Memory uses GFPGAN AI to sharpen faces in degraded historical photos. One-time credits, no subscription.",
   social: {

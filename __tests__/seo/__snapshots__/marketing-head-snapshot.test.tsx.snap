@@ -1687,7 +1687,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "AI Photo Restoration for Genealogists — Restore Ancestor Photos",
+      "title": "Restore Ancestor Photos: AI for Genealogists",
     },
   },
   "/for/photographers": {
@@ -2608,7 +2608,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "AI Photo Restoration Pricing: €9.99–€29.99, No Subscription",
+      "title": "Photo Restoration Pricing: From €9.99, No Subscription",
       "twitter": {
         "card": "summary_large_image",
         "description": "Pay once, restore forever. Credits never expire — €9.99 for 20 restorations. No subscription, no monthly fees.",
@@ -3595,7 +3595,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "Restore Vintage Photos — AI That Understands Old Photography",
+      "title": "Restore Vintage Photos With AI: Film Grain and Sepia",
       "twitter": {
         "card": "summary_large_image",
         "description": "Restore 1920s–1970s vintage photos. Film grain and sepia handled well.",
