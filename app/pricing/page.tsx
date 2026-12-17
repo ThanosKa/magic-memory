@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { auth } from "@clerk/nextjs/server";
 import {
   getCanonicalUrl,
   getOgImageUrl,
@@ -164,9 +163,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function PricingPage() {
-  const { userId } = await auth();
-
+export default function PricingPage() {
   const jsonLd = offerCatalogJsonLd(PRICING_OFFERS);
   const faqJsonLd = faqPageJsonLd(pricingFaqs);
 
@@ -252,7 +249,7 @@ export default async function PricingPage() {
           </section>
 
           <StackedSection tone="paper">
-            <PricingCards isSignedIn={!!userId} />
+            <PricingCards />
           </StackedSection>
 
           <StackedSection className="space-y-24 md:space-y-32">

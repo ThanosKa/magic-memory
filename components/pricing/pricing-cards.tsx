@@ -15,10 +15,6 @@ import {
 import { cn } from "@/lib/utils";
 import { checkoutReplySchema } from "@/lib/validations/replies";
 
-type PricingCardsProps = {
-  isSignedIn: boolean;
-};
-
 type FeatureListProps = {
   items: string[];
   popular?: boolean;
@@ -78,9 +74,9 @@ async function startCheckout(packageType: CreditPackName) {
   }
 }
 
-export function PricingCards({ isSignedIn }: PricingCardsProps) {
+export function PricingCards() {
   const [loading, setLoading] = useState<CreditPackName | null>(null);
-  const { isLoaded } = useUser();
+  const { isLoaded, isSignedIn } = useUser();
 
   const handlePurchase = async (packageType: CreditPackName) => {
     if (!isSignedIn) return;
