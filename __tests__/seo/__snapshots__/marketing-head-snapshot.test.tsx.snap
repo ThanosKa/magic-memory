@@ -584,7 +584,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "dateModified": "2026-05-19",
           "datePublished": "2026-02-23",
           "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
-          "headline": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+          "headline": "AI Photo Restoration vs Photoshop for Old Photos",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
           ],
@@ -602,7 +602,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "2925475dfe82e9efe9649d017a9d34595a23aa1ed3e1357f4ecfad603beef076",
+        "sha256": "1bab46ce9a5a26239cccfe590e51c126b2ba6bdccab93a305fa32de7386ffdf7",
       },
       {
         "data": {
@@ -624,12 +624,12 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "ListItem",
               "item": "https://magic-memory.dev/blog/ai-photo-restoration-vs-photoshop",
-              "name": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+              "name": "AI Photo Restoration vs Photoshop for Old Photos",
               "position": 3,
             },
           ],
         },
-        "sha256": "0956d47bf5e3d652dd784ab673e33c6f530d3afb6978a5c384997b0cd50dbbf0",
+        "sha256": "42466dd0ed9be6970bf8b8787ce6240019ff3c4cb7e670a86f2ab1b1a3e1a766",
       },
     ],
     "metadata": {
@@ -641,7 +641,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
         "images": [
           {
-            "alt": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+            "alt": "AI Photo Restoration vs Photoshop for Old Photos",
             "height": 630,
             "url": "https://magic-memory.dev/og-image-restore.png",
             "width": 1200,
@@ -649,7 +649,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         ],
         "modifiedTime": "2026-05-19",
         "publishedTime": "2026-02-23",
-        "title": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+        "title": "AI Photo Restoration vs Photoshop for Old Photos",
         "type": "article",
         "url": "https://magic-memory.dev/blog/ai-photo-restoration-vs-photoshop",
       },
@@ -657,14 +657,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+      "title": "AI Photo Restoration vs Photoshop for Old Photos",
       "twitter": {
         "card": "summary_large_image",
         "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
-        "title": "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+        "title": "AI Photo Restoration vs Photoshop for Old Photos",
       },
     },
   },
@@ -3821,14 +3821,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "Magic Memory vs MyHeritage Photo Enhancer — Which Is Better?",
+        "title": "Magic Memory vs MyHeritage Photo Enhancer",
         "url": "https://magic-memory.dev/vs/myheritage",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "Magic Memory vs MyHeritage Photo Enhancer — Which Is Better?",
+      "title": "Magic Memory vs MyHeritage Photo Enhancer",
     },
   },
   "/vs/remini": {
@@ -4025,14 +4025,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "Magic Memory vs VanceAI — Simple Restoration vs Pro Suite",
+        "title": "Magic Memory vs VanceAI: Restoration Compared",
         "url": "https://magic-memory.dev/vs/vanceai",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "Magic Memory vs VanceAI — Simple Restoration vs Pro Suite",
+      "title": "Magic Memory vs VanceAI: Restoration Compared",
     },
   },
 }
