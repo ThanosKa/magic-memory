@@ -1,7 +1,10 @@
+// @vitest-environment node
+import "next/dist/server/node-environment-baseline";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type NextFetchEvent, NextRequest } from "next/server";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { logger } from "@/lib/logger";
-import { proxy } from "@/proxy";
+import { config, proxy } from "@/proxy";
 
 async function runProxy(path: string) {
   const request = new NextRequest(new URL(path, "https://magic-memory.dev"));
@@ -62,4 +65,46 @@ describe("proxy when Clerk is unavailable", () => {
       expect(response.headers.get("x-middleware-next")).toBe("1");
     },
   );
+});
+
+describe("proxy matcher", () => {
+  function runsOn(url: string) {
+    return unstable_doesMiddlewareMatch({ config, url });
+  }
+
+  it.each([
+    "/restore",
+    "/restore/anything",
+    "/profile",
+    "/profile/security",
+    "/api/credits",
+    "/api/restore",
+    "/api/stripe/create-checkout",
+    "/api/stripe/webhook",
+    "/api/clerk/webhook",
+    "/api/vitals",
+    "/trpc/anything",
+  ])("runs on %s", (url) => {
+    expect(runsOn(url)).toBe(true);
+  });
+
+  it.each([
+    "/",
+    "/pricing",
+    "/blog",
+    "/blog/how-to-restore-old-photos",
+    "/restore-old-photos",
+    "/restore-wedding-photos",
+    "/restoration",
+    "/profiles",
+    "/vs/remini",
+    "/glossary/gfpgan",
+    "/privacy",
+    "/does-not-exist",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/_next/static/chunk.js",
+  ])("does not run on %s", (url) => {
+    expect(runsOn(url)).toBe(false);
+  });
 });
