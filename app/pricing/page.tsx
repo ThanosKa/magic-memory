@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { auth } from "@clerk/nextjs/server";
 import {
   getCanonicalUrl,
   getOgImageUrl,
@@ -133,7 +132,7 @@ const WHICH_PLAN = [
 ];
 
 export const metadata: Metadata = {
-  title: "AI Photo Restoration Pricing: €9.99–€29.99, No Subscription",
+  title: "Photo Restoration Pricing: From €9.99, No Subscription",
   description: `Pay once, restore forever. Credits never expire — ${starter.priceDisplay} for ${starter.credits} restorations, down to ${perPhotoPrice(premium)}/photo. No subscription.`,
   alternates: {
     canonical: getCanonicalUrl("/pricing"),
@@ -164,9 +163,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function PricingPage() {
-  const { userId } = await auth();
-
+export default function PricingPage() {
   const jsonLd = offerCatalogJsonLd(PRICING_OFFERS);
   const faqJsonLd = faqPageJsonLd(pricingFaqs);
 
@@ -252,7 +249,7 @@ export default async function PricingPage() {
           </section>
 
           <StackedSection tone="paper">
-            <PricingCards isSignedIn={!!userId} />
+            <PricingCards />
           </StackedSection>
 
           <StackedSection className="space-y-24 md:space-y-32">

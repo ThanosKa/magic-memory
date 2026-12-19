@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/vs/vanceai",
-  title: "Magic Memory vs VanceAI — Simple Restoration vs Pro Suite",
+  title: "Magic Memory vs VanceAI: Restoration Compared",
   description:
-    "Compare Magic Memory and VanceAI for AI photo restoration. Magic Memory offers one-click restoration from €9.99. VanceAI is a professional suite with batch processing. See which tool fits your workflow.",
+    "Magic Memory vs VanceAI: one-click photo restoration from €9.99 compared with a professional image suite with batch processing. See which fits your workflow.",
   social: {
-    title: "Magic Memory vs VanceAI — Simple Restoration vs Pro Suite",
+    title: "Magic Memory vs VanceAI: Restoration Compared",
     description:
       "One-click AI photo restoration vs professional image suite. Compare pricing, ease of use, and features.",
     imageAlt: "Magic Memory vs VanceAI",

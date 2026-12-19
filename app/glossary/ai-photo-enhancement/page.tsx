@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/glossary/ai-photo-enhancement",
   title: "What Is AI Photo Enhancement? Tools, Models, and Use Cases",
   description:
-    "AI photo enhancement uses neural networks to automatically improve photo quality — fixing blur, noise, low resolution, and color issues. Learn how it works, which models power it, and how it compares to manual editing.",
+    "AI photo enhancement uses neural networks to fix blur, noise, low resolution and color. Learn how it works and how it compares to manual editing.",
   social: {
     title: "What Is AI Photo Enhancement? Tools, Models, and Use Cases",
     description:

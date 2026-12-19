@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/for/real-estate",
   title: "AI Photo Enhancement for Real Estate — Improve Listing Photos",
   description:
-    "Enhance real estate listing photos with AI. Magic Memory uses GFPGAN to sharpen faces in agent headshots and team photos. Improve photo quality for property listings, agent profiles, and marketing materials.",
+    "Magic Memory uses GFPGAN to sharpen faces in real estate agent headshots and team photos for listings and agent profiles. It targets faces, not interiors.",
   social: {
     title: "AI Photo Enhancement for Real Estate — Improve Listing Photos",
     description:

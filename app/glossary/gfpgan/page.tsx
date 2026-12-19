@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/glossary/gfpgan",
-  title: "What Is GFPGAN? How It Restores Old Photos With AI",
+  title: "GFPGAN: What It Stands For and How It Restores Faces",
   description:
-    "GFPGAN is Tencent ARC's open-source AI model for restoring faces in old, blurry photos. How it works, how it compares to CodeFormer, and where to use it.",
+    "GFPGAN (Generative Facial Prior GAN) is Tencent ARC's open-source model that restores faces in old, blurry photos. How it works, GFPGAN vs CodeFormer.",
   social: {
-    title: "What Is GFPGAN? How It Restores Old Photos With AI",
+    title: "GFPGAN: What It Stands For and How It Restores Faces",
     description:
       "Learn how GFPGAN uses generative adversarial networks to restore faces in old, blurry, and damaged photos.",
     imageAlt: "What Is GFPGAN",
@@ -87,12 +87,12 @@ export default function GlossaryGFPGANPage() {
               </h1>
 
               <p className="text-lg text-paper/70 mb-8">
-                GFPGAN (Generative Facial Prior GAN) is an open-source AI model
-                developed by Tencent ARC that restores faces in old, blurry, and
-                damaged photographs. Published at CVPR 2021, it has become one
-                of the most widely used face restoration models, powering tools
-                like Magic Memory. For a longer walkthrough, including how to
-                run it yourself, read our{" "}
+                GFPGAN stands for Generative Facial Prior GAN: an open-source AI
+                model developed by Tencent ARC that restores faces in old,
+                blurry, and damaged photographs. Published at CVPR 2021, it has
+                become one of the most widely used face restoration models,
+                powering tools like Magic Memory. For a longer walkthrough,
+                including how to run it yourself, read our{" "}
                 <Link
                   href="/blog/gfpgan-explained"
                   className="text-paper underline underline-offset-4 hover:text-ember"

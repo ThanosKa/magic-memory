@@ -21,12 +21,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-ai-photo-restoration",
-    title: "Best AI Photo Restoration Tools 2026: 5 Compared",
+    title: "Best AI to Restore Old Photos (2026): 5 Tools Compared",
     description:
-      "Remini, MyHeritage, VanceAI, Fotor and Magic Memory side by side: how each one charges, free options, platforms, and which to pick for a few old family photos.",
+      "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
     date: "November 13, 2026",
     datePublished: "2026-02-23",
-    dateModified: "2026-11-13",
+    dateModified: "2026-12-07",
     readingTime: 8,
   },
   {
@@ -61,8 +61,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ai-photo-restoration-vs-photoshop",
-    title:
-      "AI Photo Restoration vs Photoshop — Which Is Better for Old Photos?",
+    title: "AI Photo Restoration vs Photoshop for Old Photos",
     description:
       "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
     date: "May 19, 2026",

@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/restore-wedding-photos",
   title: "Restore Old Wedding Photos With AI",
   description:
-    "Restore your parents' or grandparents' wedding photos with AI. Perfect for anniversaries, digitizing albums, and preserving formal portraits. No subscription.",
+    "Restore your parents' or grandparents' wedding photos with AI. Good for anniversaries, digitized albums and formal portraits. No subscription.",
   social: {
     title: "Restore Old Wedding Photos With AI — Magic Memory",
     description:

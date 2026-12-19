@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/glossary/image-upscaling",
   title: "What Is Image Upscaling? AI Super-Resolution Explained",
   description:
-    "Image upscaling increases the resolution of a photo by adding new pixels using AI. Learn how super-resolution models like Real-ESRGAN work, when to use upscaling vs face restoration, and which tools deliver the best results.",
+    "Image upscaling raises a photo's resolution by adding pixels with AI. Learn how super-resolution models like Real-ESRGAN work and when to restore faces instead.",
   social: {
     title: "What Is Image Upscaling? AI Super-Resolution Explained",
     description:

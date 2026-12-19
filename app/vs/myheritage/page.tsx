@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/vs/myheritage",
-  title: "Magic Memory vs MyHeritage Photo Enhancer — Which Is Better?",
+  title: "Magic Memory vs MyHeritage Photo Enhancer",
   description:
-    "Compare Magic Memory and MyHeritage Photo Enhancer for AI photo restoration. Magic Memory is a standalone tool from €9.99. MyHeritage Photo Enhancer comes with a recurring Photo subscription. See which fits your needs.",
+    "Magic Memory vs MyHeritage Photo Enhancer: a standalone tool from €9.99 versus a recurring MyHeritage Photo subscription. See which fits your needs.",
   social: {
-    title: "Magic Memory vs MyHeritage Photo Enhancer — Which Is Better?",
+    title: "Magic Memory vs MyHeritage Photo Enhancer",
     description:
       "Standalone AI photo restoration vs genealogy-bundled enhancer. Compare pricing, features, and privacy.",
     imageAlt: "Magic Memory vs MyHeritage",
