@@ -3,7 +3,8 @@
 ## Route protection
 
 - `proxy.ts` protects the `/restore` and `/profile` pages. It lets everything through when the Clerk env vars are missing or Clerk fails to load, so it is never the check an API route relies on.
-- A new protected page goes in the `createRouteMatcher` list in `proxy.ts`.
+- `proxy.ts` runs only on `/restore`, `/profile` and `/api/*` (its `config.matcher`). Every other page is prerendered at build time and served from the static cache (`x-vinext-cache: HIT`), so marketing pages run no server code and read the session in the browser. Clerk's middleware on a page makes vinext render it on every request.
+- A new protected page goes in both the `createRouteMatcher` list and `config.matcher` in `proxy.ts`, and the matcher test in `__tests__/proxy.test.ts`. A page that calls server `auth()` needs the matcher too.
 
 ## Two user ids
 
