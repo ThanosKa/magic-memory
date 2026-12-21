@@ -110,6 +110,9 @@ export function Footer() {
               <FooterLink href="/alternatives/vanceai">
                 VanceAI alternative
               </FooterLink>
+              <FooterLink href="/alternatives/memorypanda">
+                MemoryPanda alternative
+              </FooterLink>
             </nav>
           </div>
 

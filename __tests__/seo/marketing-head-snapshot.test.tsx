@@ -52,6 +52,8 @@ const PAGES: Record<string, () => Promise<PageModule>> = {
   "/alternatives/myheritage": () =>
     import("@/app/alternatives/myheritage/page"),
   "/alternatives/vanceai": () => import("@/app/alternatives/vanceai/page"),
+  "/alternatives/memorypanda": () =>
+    import("@/app/alternatives/memorypanda/page"),
   "/for/real-estate": () => import("@/app/for/real-estate/page"),
   "/for/genealogists": () => import("@/app/for/genealogists/page"),
   "/for/photographers": () => import("@/app/for/photographers/page"),
@@ -112,8 +114,8 @@ async function headOf(path: string, slug?: string) {
 }
 
 describe("marketing page head snapshot", () => {
-  it("covers the 29 marketing pages", () => {
-    expect(Object.keys(PAGES)).toHaveLength(29);
+  it("covers the 30 marketing pages", () => {
+    expect(Object.keys(PAGES)).toHaveLength(30);
   });
 
   it("records metadata and structured data for every page", async () => {
