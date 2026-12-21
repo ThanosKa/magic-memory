@@ -122,6 +122,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${BASE_URL}/alternatives/memorypanda`,
+      lastModified: LAST_REVIEWED,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/vs/remini`,
       lastModified: LAST_REVIEWED,
       changeFrequency: "monthly",

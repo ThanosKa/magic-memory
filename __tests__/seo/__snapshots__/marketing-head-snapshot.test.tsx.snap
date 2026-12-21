@@ -223,6 +223,110 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "title": "AI Photo Restoration Alternatives Compared (2026)",
     },
   },
+  "/alternatives/memorypanda": {
+    "jsonLd": [
+      {
+        "data": {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. As of 2026-12-21, memorypanda.com/pricing says "No Subscriptions, No Hidden Fees, Pay Once" and sells three packs: 10 restorations for $29.99, 20 for $39.99 and 50 for $49.99, each shown as a discount from $59.99, $79.99 and $99.99 for new users. Magic Memory also has no subscription: €9.99 for 20 restorations, €19.99 for 60 and €29.99 for 120.",
+              },
+              "name": "Does MemoryPanda need a subscription?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At the prices listed on 2026-12-21, MemoryPanda works out to $3.00, $2.00 and $1.00 per restoration across its three packs. Magic Memory is €0.50, €0.33 and €0.25 per restoration. The currencies differ (dollars and euros), and MemoryPanda's prices are shown as a limited discount, so check both pricing pages before you buy.",
+              },
+              "name": "Which is cheaper per photo, MemoryPanda or Magic Memory?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Magic Memory sharpens faces and upscales the photo 2x with GFPGAN; it does not add color or repair scratches and tears. MemoryPanda says its AI can "restore, colorize, increase quality of your old photos", so choose it if you want color added.",
+              },
+              "name": "Does Magic Memory colorize black-and-white photos?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Magic Memory holds the photo in memory while it is restored and does not store it; only the restoration record and the result link are kept. MemoryPanda's FAQ says it uses uploaded photos solely for restoration and does not share them, but its page does not say how long they are kept.",
+              },
+              "name": "What happens to my photo?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Magic Memory credits never expire. MemoryPanda's pricing page does not say whether its restorations expire.",
+              },
+              "name": "Do the credits expire?",
+            },
+          ],
+        },
+        "sha256": "f39875b9592d29ffabf903d305c7c1d336ebcddb00e4077050da2454d3c80c58",
+      },
+      {
+        "data": {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "item": "https://magic-memory.dev/",
+              "name": "Home",
+              "position": 1,
+            },
+            {
+              "@type": "ListItem",
+              "item": "https://magic-memory.dev/alternatives",
+              "name": "Alternatives",
+              "position": 2,
+            },
+            {
+              "@type": "ListItem",
+              "item": "https://magic-memory.dev/alternatives/memorypanda",
+              "name": "MemoryPanda Alternative",
+              "position": 3,
+            },
+          ],
+        },
+        "sha256": "f11147032bba926f513be72383101bf644ae2c5ba01024cc7320e46824cb8892",
+      },
+    ],
+    "metadata": {
+      "alternates": {
+        "canonical": "https://magic-memory.dev/alternatives/memorypanda",
+      },
+      "description": "MemoryPanda and Magic Memory both sell one-time packs. Compare cost per photo, what each restores and what each page does not say (Dec 2026).",
+      "openGraph": {
+        "description": "Both pay once, no subscription. Cost per restoration, colorizing and what each page leaves unsaid.",
+        "images": [
+          {
+            "alt": "MemoryPanda Alternative",
+            "height": 630,
+            "url": "https://magic-memory.dev/og-image-restore.png",
+            "width": 1200,
+          },
+        ],
+        "title": "MemoryPanda Alternative — Magic Memory",
+        "url": "https://magic-memory.dev/alternatives/memorypanda",
+      },
+      "robots": {
+        "follow": true,
+        "index": true,
+      },
+      "title": "MemoryPanda Alternative: Pay-Once Photo Restoration",
+    },
+  },
   "/alternatives/myheritage": {
     "jsonLd": [
       {

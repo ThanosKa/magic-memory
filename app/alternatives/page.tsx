@@ -255,6 +255,10 @@ export default function AlternativesPage() {
                       href: "/alternatives/vanceai",
                       label: "VanceAI Alternative",
                     },
+                    {
+                      href: "/alternatives/memorypanda",
+                      label: "MemoryPanda Alternative",
+                    },
                     { href: "/vs/remini", label: "Magic Memory vs Remini" },
                     {
                       href: "/blog/best-ai-photo-restoration",
