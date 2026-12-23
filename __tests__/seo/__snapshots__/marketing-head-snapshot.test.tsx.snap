@@ -426,7 +426,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/alternatives/myheritage",
       },
-      "description": "MyHeritage Photo Enhancer needs a Photo subscription for unlimited use. Magic Memory restores faces in old photos with one-time packs from €9.99 that never expire.",
+      "description": "MyHeritage Photo Enhancer needs a subscription for unlimited use. Magic Memory restores faces in old photos with one-time packs from €9.99 that never expire.",
       "openGraph": {
         "description": "MyHeritage Photo Enhancer needs a Photo subscription for unlimited use. Magic Memory: one-time packs from €9.99.",
         "images": [
@@ -548,7 +548,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "Remini Alternative for Photo Restoration (No Subscription)",
+      "title": "Remini Alternative: Photo Restoration, No Subscription",
     },
   },
   "/alternatives/vanceai": {
@@ -685,9 +685,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "name": "Magic Memory",
             "url": "https://magic-memory.dev",
           },
-          "dateModified": "2026-05-19",
+          "dateModified": "2026-12-23",
           "datePublished": "2026-02-23",
-          "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+          "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for family photos.",
           "headline": "AI Photo Restoration vs Photoshop for Old Photos",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
@@ -706,7 +706,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "1bab46ce9a5a26239cccfe590e51c126b2ba6bdccab93a305fa32de7386ffdf7",
+        "sha256": "50d845b3bc02c56e417af69b8ceb676737edc72041e29f9e99aa9abd623fbc39",
       },
       {
         "data": {
@@ -740,9 +740,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/blog/ai-photo-restoration-vs-photoshop",
       },
-      "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+      "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for family photos.",
       "openGraph": {
-        "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+        "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for family photos.",
         "images": [
           {
             "alt": "AI Photo Restoration vs Photoshop for Old Photos",
@@ -751,7 +751,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "modifiedTime": "2026-05-19",
+        "modifiedTime": "2026-12-23",
         "publishedTime": "2026-02-23",
         "title": "AI Photo Restoration vs Photoshop for Old Photos",
         "type": "article",
@@ -764,7 +764,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "title": "AI Photo Restoration vs Photoshop for Old Photos",
       "twitter": {
         "card": "summary_large_image",
-        "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+        "description": "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for family photos.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
@@ -783,10 +783,10 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "name": "Magic Memory",
             "url": "https://magic-memory.dev",
           },
-          "dateModified": "2026-12-07",
+          "dateModified": "2026-12-23",
           "datePublished": "2026-02-23",
           "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
-          "headline": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+          "headline": "Best AI Photo Restoration Tools for Old Photos (2026)",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
           ],
@@ -804,7 +804,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "4a6bc343a4802c832302c576b597146676096c6a61da6c0d1b1f657a03bcd6be",
+        "sha256": "41b843fe69dd61894286cf27097cfcf54fd9825a63b66af3af85c778db104b8c",
       },
       {
         "data": {
@@ -826,12 +826,12 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "ListItem",
               "item": "https://magic-memory.dev/blog/best-ai-photo-restoration",
-              "name": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+              "name": "Best AI Photo Restoration Tools for Old Photos (2026)",
               "position": 3,
             },
           ],
         },
-        "sha256": "7a5531fd05e508299c808e87b6c1a7fb573ed6c028e1a4acea6cc3b88ffa4524",
+        "sha256": "b29dfbffbafb14c1db721bb26e457a37149ecfbe01bd5cd66c4c31cce4284bc6",
       },
       {
         "data": {
@@ -1031,15 +1031,15 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
         "images": [
           {
-            "alt": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+            "alt": "Best AI Photo Restoration Tools for Old Photos (2026)",
             "height": 630,
             "url": "https://magic-memory.dev/og-image-restore.png",
             "width": 1200,
           },
         ],
-        "modifiedTime": "2026-12-07",
+        "modifiedTime": "2026-12-23",
         "publishedTime": "2026-02-23",
-        "title": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+        "title": "Best AI Photo Restoration Tools for Old Photos (2026)",
         "type": "article",
         "url": "https://magic-memory.dev/blog/best-ai-photo-restoration",
       },
@@ -1047,14 +1047,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+      "title": "Best AI Photo Restoration Tools for Old Photos (2026)",
       "twitter": {
         "card": "summary_large_image",
         "description": "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
-        "title": "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+        "title": "Best AI Photo Restoration Tools for Old Photos (2026)",
       },
     },
   },
@@ -1167,7 +1167,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "name": "Magic Memory",
             "url": "https://magic-memory.dev",
           },
-          "dateModified": "2026-02-23",
+          "dateModified": "2026-12-23",
           "datePublished": "2026-02-23",
           "description": "Learn how to restore old, damaged, and faded photos using AI tools. Covers scanning tips, AI restoration steps, and how to get the best results.",
           "headline": "How to Restore Old Photos: A Complete Guide (2026)",
@@ -1188,7 +1188,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "37bbfcbb0fc63a900c030d13844520d2fc775bf7b699ee797c54395fac7bdea3",
+        "sha256": "c0389b14ff0067b8e6c323c24984c83950bb797b95effa185280aa9969fb8ac7",
       },
       {
         "data": {
@@ -1233,7 +1233,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "modifiedTime": "2026-02-23",
+        "modifiedTime": "2026-12-23",
         "publishedTime": "2026-02-23",
         "title": "How to Restore Old Photos: A Complete Guide (2026)",
         "type": "article",
@@ -1363,10 +1363,10 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "name": "Magic Memory",
             "url": "https://magic-memory.dev",
           },
-          "dateModified": "2026-02-23",
+          "dateModified": "2026-12-23",
           "datePublished": "2026-02-23",
           "description": "A practical guide to scanning, restoring, organizing, and preserving old family photos. Includes AI restoration tips and long-term storage advice.",
-          "headline": "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+          "headline": "How to Restore and Preserve Old Family Photos",
           "image": [
             "https://magic-memory.dev/og-image-restore.png",
           ],
@@ -1384,7 +1384,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "url": "https://magic-memory.dev",
           },
         },
-        "sha256": "53027d06933450491461ae3d6b1b6860254b3b936b9980938ec265b384c3f598",
+        "sha256": "13c8290e089f624923301ad465e58f235abb1f30f76515f5c7a3a9ca603f790f",
       },
       {
         "data": {
@@ -1406,12 +1406,12 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "ListItem",
               "item": "https://magic-memory.dev/blog/restore-old-family-photos-tips",
-              "name": "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+              "name": "How to Restore and Preserve Old Family Photos",
               "position": 3,
             },
           ],
         },
-        "sha256": "fe1196ef172f37caeab2eae7bd3d053c9008f2945f1da9762b3f7bf93e752811",
+        "sha256": "b3cffa9bd01865b90b9d4913159987d9e396ab13886244aa88a4d41ab6426bbc",
       },
     ],
     "metadata": {
@@ -1423,15 +1423,15 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "description": "A practical guide to scanning, restoring, organizing, and preserving old family photos. Includes AI restoration tips and long-term storage advice.",
         "images": [
           {
-            "alt": "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+            "alt": "How to Restore and Preserve Old Family Photos",
             "height": 630,
             "url": "https://magic-memory.dev/og-image-restore.png",
             "width": 1200,
           },
         ],
-        "modifiedTime": "2026-02-23",
+        "modifiedTime": "2026-12-23",
         "publishedTime": "2026-02-23",
-        "title": "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+        "title": "How to Restore and Preserve Old Family Photos",
         "type": "article",
         "url": "https://magic-memory.dev/blog/restore-old-family-photos-tips",
       },
@@ -1439,14 +1439,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
         "follow": true,
         "index": true,
       },
-      "title": "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+      "title": "How to Restore and Preserve Old Family Photos",
       "twitter": {
         "card": "summary_large_image",
         "description": "A practical guide to scanning, restoring, organizing, and preserving old family photos. Includes AI restoration tips and long-term storage advice.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
-        "title": "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+        "title": "How to Restore and Preserve Old Family Photos",
       },
     },
   },
@@ -1548,9 +1548,9 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "alternates": {
         "canonical": "https://magic-memory.dev/enhance-old-photos",
       },
-      "description": "Enhance old photos with AI to improve clarity, sharpness, and facial detail. Magic Memory uses GFPGAN to upgrade photo quality in seconds. No subscription.",
+      "description": "Enhance old photos with AI to improve clarity, sharpness, and facial detail. Magic Memory uses GFPGAN to upgrade photo quality. No subscription.",
       "openGraph": {
-        "description": "Enhance old photos with AI. Improve clarity and detail in seconds. No subscription.",
+        "description": "Enhance old photos with AI. Improve clarity and detail. No subscription.",
         "images": [
           {
             "alt": "Enhance Old Photos",
@@ -1569,7 +1569,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       "title": "Enhance Old Photos With AI — Improve Clarity and Detail",
       "twitter": {
         "card": "summary_large_image",
-        "description": "Improve clarity and detail in old photos. Results in seconds.",
+        "description": "Improve clarity and detail in old photos, usually in under a minute.",
         "images": [
           "https://magic-memory.dev/og-image-restore.png",
         ],
@@ -1775,7 +1775,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       },
       "description": "Restore old ancestor photos for genealogy. Magic Memory uses GFPGAN AI to sharpen faces in degraded historical photos. One-time credits, no subscription.",
       "openGraph": {
-        "description": "Restore old ancestor photos for family tree research. GFPGAN AI sharpens faces in degraded historical photos in seconds.",
+        "description": "Restore old ancestor photos for family tree research. GFPGAN AI sharpens faces in degraded historical photos, usually in under a minute.",
         "images": [
           {
             "alt": "Photo Restoration for Genealogists",
@@ -1865,7 +1865,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       },
       "description": "Restore old client photos with GFPGAN AI. Magic Memory helps photographers rescue blurry portraits and deliver restored versions. No subscription.",
       "openGraph": {
-        "description": "Restore old client photos with GFPGAN AI. Fix blurry portraits and damaged prints in seconds.",
+        "description": "Restore old client photos with GFPGAN AI. Fix blurry portraits and damaged prints, usually in under a minute.",
         "images": [
           {
             "alt": "Photo Restoration for Photographers",
@@ -1874,14 +1874,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "AI Photo Restoration for Photographers — Fix Old Client Photos",
+        "title": "AI Photo Restoration for Photographers",
         "url": "https://magic-memory.dev/for/photographers",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "AI Photo Restoration for Photographers — Fix Old Client Photos",
+      "title": "AI Photo Restoration for Photographers",
     },
   },
   "/for/real-estate": {
@@ -1964,14 +1964,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "AI Photo Enhancement for Real Estate — Improve Listing Photos",
+        "title": "AI Photo Enhancement for Real Estate Photos",
         "url": "https://magic-memory.dev/for/real-estate",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "AI Photo Enhancement for Real Estate — Improve Listing Photos",
+      "title": "AI Photo Enhancement for Real Estate Photos",
     },
   },
   "/glossary/ai-photo-enhancement": {
@@ -1985,7 +1985,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "AI photo enhancement is the use of neural networks to automatically improve the quality of photographs. It covers a range of tasks including denoising, deblurring, super-resolution (upscaling), color correction, and face restoration. Unlike manual editing in Photoshop, AI enhancement processes photos in seconds with no technical skill required.",
+                "text": "AI photo enhancement is the use of neural networks to automatically improve the quality of photographs. It covers a range of tasks including denoising, deblurring, super-resolution (upscaling), color correction, and face restoration. Unlike manual editing in Photoshop, AI enhancement processes photos far faster, with no technical skill required.",
               },
               "name": "What is AI photo enhancement?",
             },
@@ -2001,7 +2001,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "For face restoration in old photos, GFPGAN is the most widely used model. It produces sharp, identity-preserving results in seconds. For general image upscaling, Real-ESRGAN is the standard. Magic Memory uses GFPGAN to offer one-click face restoration with one-time credits and no subscription.",
+                "text": "For face restoration in old photos, GFPGAN is the most widely used model. It produces sharp, identity-preserving results. For general image upscaling, Real-ESRGAN is the standard. Magic Memory uses GFPGAN to offer one-click face restoration with one-time credits and no subscription.",
               },
               "name": "What is the best AI for enhancing old photos?",
             },
@@ -2015,7 +2015,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "b19cfa8083f2a33206478cc135eecf4ef1dec94961191cb930a423c7ce8a8175",
+        "sha256": "28168368fbcd72c73107a7084ebbdfbc4f2e509ce6893b57db76ee16a67b8a9c",
       },
       {
         "data": {
@@ -2060,14 +2060,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "What Is AI Photo Enhancement? Tools, Models, and Use Cases",
+        "title": "What Is AI Photo Enhancement? Tools and Use Cases",
         "url": "https://magic-memory.dev/glossary/ai-photo-enhancement",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "What Is AI Photo Enhancement? Tools, Models, and Use Cases",
+      "title": "What Is AI Photo Enhancement? Tools and Use Cases",
     },
   },
   "/glossary/face-restoration": {
@@ -2460,14 +2460,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "What Is Photo Restoration? Definition, Methods, and Tools",
+        "title": "What Is Photo Restoration? Methods, Tools and Costs",
         "url": "https://magic-memory.dev/glossary/photo-restoration",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "What Is Photo Restoration? Definition, Methods, and Tools",
+      "title": "What Is Photo Restoration? Methods, Tools and Costs",
     },
   },
   "/pricing": {
@@ -2858,7 +2858,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "@type": "SoftwareApplication",
           "applicationCategory": "PhotographyApplication",
           "applicationSubCategory": "PhotoRestoration",
-          "description": "Restore and sharpen black and white photos with GFPGAN AI. Recovers facial detail and reduces grain in seconds. Output stays B&W. No subscription.",
+          "description": "Restore and sharpen black and white photos with GFPGAN AI. Recovers facial detail and reduces grain. Output stays B&W. No subscription.",
           "name": "Magic Memory — Restore Black and White Photos",
           "offers": {
             "@type": "AggregateOffer",
@@ -2871,7 +2871,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
           "operatingSystem": "Web",
           "url": "https://magic-memory.dev/restore-black-and-white-photos",
         },
-        "sha256": "387e5415440e4000b1fdb87a36f4a637a875b9c30f9e6aabaf29fe95742ff390",
+        "sha256": "2f9e50d92d7ea0541fa5f2c84db40fe5fef3466144cde03708a50ab571079f44",
       },
     ],
     "metadata": {
@@ -2880,7 +2880,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
       },
       "description": "Restore and sharpen old black and white photos with AI. GFPGAN recovers facial detail and reduces grain. One-time credits, no subscription.",
       "openGraph": {
-        "description": "Restore black and white photos. AI sharpens faces and reduces grain in seconds.",
+        "description": "Restore black and white photos. AI sharpens faces and reduces grain.",
         "images": [
           {
             "alt": "Restore Black and White Photos",
@@ -3151,14 +3151,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "Restore Faded Photos — Bring Color and Contrast Back | Magic Memory",
+        "title": "Restore Faded Photos: Sharper Faces and Detail | Magic Memory",
         "url": "https://magic-memory.dev/restore-faded-photos",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "Restore Faded Photos — Bring Color and Contrast Back",
+      "title": "Restore Faded Photos: Sharper Faces and Detail",
       "twitter": {
         "card": "summary_large_image",
         "description": "Fix faded photos. Restore contrast and detail. No subscription.",
@@ -3278,14 +3278,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
             "width": 1200,
           },
         ],
-        "title": "AI Family Photo Restoration — Bring Memories Back to Life",
+        "title": "AI Family Photo Restoration for Old Photos",
         "url": "https://magic-memory.dev/restore-family-photos",
       },
       "robots": {
         "follow": true,
         "index": true,
       },
-      "title": "AI Family Photo Restoration — Bring Memories Back to Life",
+      "title": "AI Family Photo Restoration for Old Photos",
       "twitter": {
         "card": "summary_large_image",
         "description": "Restore old family photos. Perfect for genealogy and family history.",

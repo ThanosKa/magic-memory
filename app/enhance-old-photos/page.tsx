@@ -28,17 +28,17 @@ export const metadata: Metadata = pageMetadata({
   path: "/enhance-old-photos",
   title: "Enhance Old Photos With AI — Improve Clarity and Detail",
   description:
-    "Enhance old photos with AI to improve clarity, sharpness, and facial detail. Magic Memory uses GFPGAN to upgrade photo quality in seconds. No subscription.",
+    "Enhance old photos with AI to improve clarity, sharpness, and facial detail. Magic Memory uses GFPGAN to upgrade photo quality. No subscription.",
   social: {
     title: "Enhance Old Photos With AI | Magic Memory",
     description:
-      "Enhance old photos with AI. Improve clarity and detail in seconds. No subscription.",
+      "Enhance old photos with AI. Improve clarity and detail. No subscription.",
     imageAlt: "Enhance Old Photos",
   },
   twitter: {
     title: "Enhance Old Photos With AI",
     description:
-      "Improve clarity and detail in old photos. Results in seconds.",
+      "Improve clarity and detail in old photos, usually in under a minute.",
   },
 });
 

@@ -22,11 +22,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/glossary/photo-restoration",
-  title: "What Is Photo Restoration? Definition, Methods, and Tools",
+  title: "What Is Photo Restoration? Methods, Tools and Costs",
   description:
     "Photo restoration repairs old, faded, blurry or damaged photos. The steps, manual vs AI methods, what each costs per photo, and what AI cannot fix yet.",
   social: {
-    title: "What Is Photo Restoration? Definition, Methods, and Tools",
+    title: "What Is Photo Restoration? Methods, Tools and Costs",
     description:
       "Learn what photo restoration is, how it works, and which methods produce the best results for old and damaged photographs.",
     imageAlt: "What Is Photo Restoration",
