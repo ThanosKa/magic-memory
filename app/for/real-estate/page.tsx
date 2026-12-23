@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/for/real-estate",
-  title: "AI Photo Enhancement for Real Estate — Improve Listing Photos",
+  title: "AI Photo Enhancement for Real Estate Photos",
   description:
     "Magic Memory uses GFPGAN to sharpen faces in real estate agent headshots and team photos for listings and agent profiles. It targets faces, not interiors.",
   social: {
-    title: "AI Photo Enhancement for Real Estate — Improve Listing Photos",
+    title: "AI Photo Enhancement for Real Estate Photos",
     description:
       "Enhance agent headshots and team photos for real estate listings with GFPGAN AI.",
     imageAlt: "Photo Enhancement for Real Estate",

@@ -21,13 +21,13 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/for/photographers",
-  title: "AI Photo Restoration for Photographers — Fix Old Client Photos",
+  title: "AI Photo Restoration for Photographers",
   description:
     "Restore old client photos with GFPGAN AI. Magic Memory helps photographers rescue blurry portraits and deliver restored versions. No subscription.",
   social: {
-    title: "AI Photo Restoration for Photographers — Fix Old Client Photos",
+    title: "AI Photo Restoration for Photographers",
     description:
-      "Restore old client photos with GFPGAN AI. Fix blurry portraits and damaged prints in seconds.",
+      "Restore old client photos with GFPGAN AI. Fix blurry portraits and damaged prints, usually in under a minute.",
     imageAlt: "Photo Restoration for Photographers",
   },
 });
@@ -131,8 +131,8 @@ export default function ForPhotographersPage() {
                       <p className="text-sm text-paper/70">
                         Run a client&apos;s photo through Magic Memory to
                         generate a quick preview. Show them what AI restoration
-                        can achieve in seconds, then deliver a refined version
-                        with your professional touch.
+                        can achieve, usually in under a minute, then deliver a
+                        refined version with your professional touch.
                       </p>
                     </div>
                     <div className="rounded-2xl border border-paper/10 bg-paper/[0.04] p-6">

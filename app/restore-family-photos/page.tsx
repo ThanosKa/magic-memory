@@ -26,11 +26,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/restore-family-photos",
-  title: "AI Family Photo Restoration — Bring Memories Back to Life",
+  title: "AI Family Photo Restoration for Old Photos",
   description:
     "Restore old family photos with AI. Perfect for genealogy, family reunions, and passing restored memories to future generations. No subscription.",
   social: {
-    title: "AI Family Photo Restoration — Bring Memories Back to Life",
+    title: "AI Family Photo Restoration for Old Photos",
     description:
       "Restore your old family photos with AI. One-time credits, no subscription.",
     imageAlt: "Restore Family Photos",
@@ -90,7 +90,7 @@ export default function RestoreFamilyPhotosPage() {
       <Header />
       <main className="flex-1">
         <UseCaseHero
-          headline="AI Family Photo Restoration — Bring Memories Back to Life"
+          headline="AI Family Photo Restoration for Old Photos"
           subheadline="Family photos span generations. Magic Memory uses GFPGAN AI to restore the faces in your family portraits — from great-grandparents to childhood photos — so you can share them at family reunions, build genealogy archives, and pass them on to future generations."
           keyword="restore family photos"
         />

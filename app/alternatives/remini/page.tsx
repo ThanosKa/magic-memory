@@ -22,7 +22,7 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/alternatives/remini",
-  title: "Remini Alternative for Photo Restoration (No Subscription)",
+  title: "Remini Alternative: Photo Restoration, No Subscription",
   description:
     "Remini Pro costs $9.99 a week in the US App Store (Dec 2026). Magic Memory restores old photos in the browser: no ads, one-time packs from €9.99.",
   social: {

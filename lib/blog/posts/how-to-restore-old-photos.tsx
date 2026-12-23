@@ -16,6 +16,18 @@ export function HowToRestoreOldPhotosContent() {
         </p>
       </div>
 
+      <p>
+        To try it on your own scan, use our{" "}
+        <Link
+          href="/restore-old-photos"
+          className="text-primary hover:underline"
+        >
+          AI old photo restoration tool
+        </Link>
+        . It sharpens faces and upscales the photo 2x; it does not repair
+        scratches or tears, and it does not colorize.
+      </p>
+
       <h2>Why Old Photos Degrade</h2>
       <p>
         Old photographs deteriorate due to four primary causes, each requiring a

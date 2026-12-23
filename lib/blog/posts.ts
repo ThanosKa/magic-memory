@@ -16,17 +16,17 @@ export const blogPosts: BlogPost[] = [
       "Learn how to restore old, damaged, and faded photos using AI tools. Covers scanning tips, AI restoration steps, and how to get the best results.",
     date: "February 23, 2026",
     datePublished: "2026-02-23",
-    dateModified: "2026-02-23",
+    dateModified: "2026-12-23",
     readingTime: 8,
   },
   {
     slug: "best-ai-photo-restoration",
-    title: "Best AI to Restore Old Photos (2026): 5 Tools Compared",
+    title: "Best AI Photo Restoration Tools for Old Photos (2026)",
     description:
       "The best AI tools for old photos, compared: Remini, MyHeritage, VanceAI, Fotor and Magic Memory. How each charges, free options, and which to pick.",
     date: "November 13, 2026",
     datePublished: "2026-02-23",
-    dateModified: "2026-12-07",
+    dateModified: "2026-12-23",
     readingTime: 8,
   },
   {
@@ -41,12 +41,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "restore-old-family-photos-tips",
-    title: "How to Restore and Preserve Old Family Photos (Step-by-Step)",
+    title: "How to Restore and Preserve Old Family Photos",
     description:
       "A practical guide to scanning, restoring, organizing, and preserving old family photos. Includes AI restoration tips and long-term storage advice.",
     date: "February 23, 2026",
     datePublished: "2026-02-23",
-    dateModified: "2026-02-23",
+    dateModified: "2026-12-23",
     readingTime: 9,
   },
   {
@@ -63,10 +63,10 @@ export const blogPosts: BlogPost[] = [
     slug: "ai-photo-restoration-vs-photoshop",
     title: "AI Photo Restoration vs Photoshop for Old Photos",
     description:
-      "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for old portraits, damage, and family photos.",
+      "AI restores a face in under a minute at €0.33/photo. Photoshop takes 1–4 hours plus a $20.99/month subscription. See which wins for family photos.",
     date: "May 19, 2026",
     datePublished: "2026-02-23",
-    dateModified: "2026-05-19",
+    dateModified: "2026-12-23",
     readingTime: 7,
   },
 ];

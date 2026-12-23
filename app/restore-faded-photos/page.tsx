@@ -26,12 +26,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/restore-faded-photos",
-  title: "Restore Faded Photos — Bring Color and Contrast Back",
+  title: "Restore Faded Photos: Sharper Faces and Detail",
   description:
     "Fix faded photos with AI. GFPGAN restores facial detail and contrast lost to UV exposure, time, and poor storage. One-time credits, no subscription.",
   social: {
-    title:
-      "Restore Faded Photos — Bring Color and Contrast Back | Magic Memory",
+    title: "Restore Faded Photos: Sharper Faces and Detail | Magic Memory",
     description:
       "Fix faded photos with AI. Restore contrast and facial detail. No subscription.",
     imageAlt: "Restore Faded Photos",
@@ -90,7 +89,7 @@ export default function RestoreFadedPhotosPage() {
       <Header />
       <main className="flex-1">
         <UseCaseHero
-          headline="Restore Faded Photos — Bring Color and Contrast Back"
+          headline="Restore Faded Photos: Sharper Faces and Detail"
           subheadline="Fading is different from blur — it is the gradual loss of contrast, color depth, and fine detail as photo dyes break down over decades. Magic Memory uses GFPGAN AI to restore the facial detail and clarity that fading steals from your most important photos."
           keyword="restore faded photos"
         />

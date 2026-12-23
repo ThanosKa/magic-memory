@@ -21,11 +21,11 @@ const Footer = dynamic(
 
 export const metadata: Metadata = pageMetadata({
   path: "/glossary/ai-photo-enhancement",
-  title: "What Is AI Photo Enhancement? Tools, Models, and Use Cases",
+  title: "What Is AI Photo Enhancement? Tools and Use Cases",
   description:
     "AI photo enhancement uses neural networks to fix blur, noise, low resolution and color. Learn how it works and how it compares to manual editing.",
   social: {
-    title: "What Is AI Photo Enhancement? Tools, Models, and Use Cases",
+    title: "What Is AI Photo Enhancement? Tools and Use Cases",
     description:
       "Learn how AI photo enhancement uses neural networks to fix blur, noise, and low resolution in photographs automatically.",
     imageAlt: "What Is AI Photo Enhancement",
@@ -36,7 +36,7 @@ const faqs: FAQItem[] = [
   {
     question: "What is AI photo enhancement?",
     answer:
-      "AI photo enhancement is the use of neural networks to automatically improve the quality of photographs. It covers a range of tasks including denoising, deblurring, super-resolution (upscaling), color correction, and face restoration. Unlike manual editing in Photoshop, AI enhancement processes photos in seconds with no technical skill required.",
+      "AI photo enhancement is the use of neural networks to automatically improve the quality of photographs. It covers a range of tasks including denoising, deblurring, super-resolution (upscaling), color correction, and face restoration. Unlike manual editing in Photoshop, AI enhancement processes photos far faster, with no technical skill required.",
   },
   {
     question: "How is AI photo enhancement different from filters?",
@@ -46,7 +46,7 @@ const faqs: FAQItem[] = [
   {
     question: "What is the best AI for enhancing old photos?",
     answer:
-      "For face restoration in old photos, GFPGAN is the most widely used model. It produces sharp, identity-preserving results in seconds. For general image upscaling, Real-ESRGAN is the standard. Magic Memory uses GFPGAN to offer one-click face restoration with one-time credits and no subscription.",
+      "For face restoration in old photos, GFPGAN is the most widely used model. It produces sharp, identity-preserving results. For general image upscaling, Real-ESRGAN is the standard. Magic Memory uses GFPGAN to offer one-click face restoration with one-time credits and no subscription.",
   },
   {
     question: "Does AI photo enhancement work on all types of photos?",
@@ -92,7 +92,7 @@ export default function GlossaryAIPhotoEnhancementPage() {
                 denoising, deblurring, upscaling, color correction, and face
                 restoration — each powered by specialized models trained on
                 millions of images. The result is professional-quality
-                improvements in seconds, with no manual editing required.
+                improvements quickly, with no manual editing required.
               </p>
 
               <div className="space-y-8 mb-12">
@@ -182,7 +182,7 @@ export default function GlossaryAIPhotoEnhancementPage() {
                         </h3>
                         <ul className="space-y-2 text-sm text-paper/70">
                           <li>- Automatic, no technical skill needed</li>
-                          <li>- Processes in seconds</li>
+                          <li>- Processes photos quickly</li>
                           <li>
                             - Can generate missing detail (faces, texture)
                           </li>

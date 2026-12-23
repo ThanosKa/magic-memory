@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
   social: {
     title: "AI Photo Restoration for Genealogists — Restore Ancestor Photos",
     description:
-      "Restore old ancestor photos for family tree research. GFPGAN AI sharpens faces in degraded historical photos in seconds.",
+      "Restore old ancestor photos for family tree research. GFPGAN AI sharpens faces in degraded historical photos, usually in under a minute.",
     imageAlt: "Photo Restoration for Genealogists",
   },
 });

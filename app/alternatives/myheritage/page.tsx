@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/alternatives/myheritage",
   title: "MyHeritage Photo Enhancer Alternative: No Subscription",
   description:
-    "MyHeritage Photo Enhancer needs a Photo subscription for unlimited use. Magic Memory restores faces in old photos with one-time packs from €9.99 that never expire.",
+    "MyHeritage Photo Enhancer needs a subscription for unlimited use. Magic Memory restores faces in old photos with one-time packs from €9.99 that never expire.",
   social: {
     title: "MyHeritage Photo Enhancer Alternative: No Subscription",
     description:

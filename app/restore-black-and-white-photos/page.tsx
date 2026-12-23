@@ -32,7 +32,7 @@ export const metadata: Metadata = pageMetadata({
   social: {
     title: "Restore Black and White Photos With AI | Magic Memory",
     description:
-      "Restore black and white photos. AI sharpens faces and reduces grain in seconds.",
+      "Restore black and white photos. AI sharpens faces and reduces grain.",
     imageAlt: "Restore Black and White Photos",
   },
   twitter: {
@@ -82,7 +82,7 @@ export default function RestoreBlackAndWhitePhotosPage() {
   const softwareJsonLd = useCaseSoftwareJsonLd({
     name: "Magic Memory — Restore Black and White Photos",
     description:
-      "Restore and sharpen black and white photos with GFPGAN AI. Recovers facial detail and reduces grain in seconds. Output stays B&W. No subscription.",
+      "Restore and sharpen black and white photos with GFPGAN AI. Recovers facial detail and reduces grain. Output stays B&W. No subscription.",
     url: "/restore-black-and-white-photos",
   });
 
