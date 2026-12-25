@@ -16,7 +16,7 @@ jobs:
   fast:
     name: Lint, Format and Typecheck
     if: ${{ github.base_ref == 'dev' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -40,10 +40,11 @@ jobs:
       - name: Lint, format and types, at the same time
         run: pnpm run --no-bail "/^(lint|format:check|typecheck)$/"
 
+  # The full check is two jobs on two machines at the same time (free for a public repository).
   full:
-    name: Check and Build
+    name: Lint, format, types and tests
     if: ${{ github.base_ref == 'main' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -75,9 +76,41 @@ jobs:
       - name: Lint, format, types and tests, at the same time
         run: pnpm run --no-bail "/^(lint|format:check|typecheck|test)$/"
 
+  build:
+    name: Next build and Worker build
+    if: ${{ github.base_ref == 'main' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholders so the build can inline NEXT_PUBLIC_* values. Not real credentials.
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "dummy-key"
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS5jb20k"
+      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+      NEXT_PUBLIC_STRIPE_PRICE_STARTER: "price_dummy_starter"
+      NEXT_PUBLIC_STRIPE_PRICE_GROWTH: "price_dummy_growth"
+      NEXT_PUBLIC_STRIPE_PRICE_PREMIUM: "price_dummy_premium"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       # Production runs the vinext build on Cloudflare Workers (Node 26 from .nvmrc).
       # This is the build that `cf deploy` ships.
-      # CHECK_BUILD skips the type check inside next build: the step above already ran it.
+      # CHECK_BUILD skips the type check inside next build: the job above runs it.
       - name: Next build and Worker build (vinext), at the same time
         run: pnpm run --no-bail "/^(build|build:vinext)$/"
         env:
