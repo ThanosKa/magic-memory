@@ -43,7 +43,7 @@ jobs:
   # The full check is two jobs on two machines at the same time (free for a public repository).
   full:
     name: Lint, format, types and tests
-    if: ${{ github.base_ref == 'main' }}
+    if: github.base_ref == 'main' || github.base_ref == 'dev'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     env:
@@ -78,7 +78,7 @@ jobs:
 
   build:
     name: Next build and Worker build
-    if: ${{ github.base_ref == 'main' }}
+    if: github.base_ref == 'main' || github.base_ref == 'dev'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     env:
