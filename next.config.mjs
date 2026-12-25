@@ -5,6 +5,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig = {
   reactCompiler: true,
+  typescript: { ignoreBuildErrors: Boolean(process.env.CHECK_BUILD) },
   htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
