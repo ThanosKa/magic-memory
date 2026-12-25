@@ -3,7 +3,7 @@ import { blogPosts } from "@/lib/blog/posts";
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://magic-memory.dev";
 
-const LAST_REVIEWED = new Date("2026-12-23");
+const LAST_REVIEWED = new Date("2026-12-25");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [

@@ -63,6 +63,65 @@ export function GFPGANExplainedContent() {
         </li>
       </ul>
 
+      <h2>GFPGAN GitHub, Download and Online Demo</h2>
+      <p>
+        These links come from the README of the Tencent ARC repository, which
+        releases GFPGAN under the Apache License 2.0. Magic Memory is a separate
+        app that uses the model and is not affiliated with Tencent.
+      </p>
+      <ul>
+        <li>
+          <strong>Source code (GitHub):</strong>{" "}
+          <a
+            href="https://github.com/TencentARC/GFPGAN"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            github.com/TencentARC/GFPGAN
+          </a>
+        </li>
+        <li>
+          <strong>Project page:</strong>{" "}
+          <a
+            href="https://xinntao.github.io/projects/gfpgan"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            xinntao.github.io/projects/gfpgan
+          </a>
+        </li>
+        <li>
+          <strong>Paper:</strong>{" "}
+          <a
+            href="https://arxiv.org/abs/2101.04061"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            arXiv 2101.04061
+          </a>
+        </li>
+        <li>
+          <strong>Online demo:</strong>{" "}
+          <a
+            href="https://replicate.com/tencentarc/gfpgan"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GFPGAN on Replicate
+          </a>
+        </li>
+        <li>
+          <strong>Model download:</strong>{" "}
+          <a
+            href="https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GFPGANv1.4.pth from the GitHub releases
+          </a>
+        </li>
+      </ul>
+
       <h2>How GFPGAN Works (Plain English)</h2>
       <p>GFPGAN&apos;s architecture has two components working together:</p>
 
