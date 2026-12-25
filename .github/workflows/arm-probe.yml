@@ -1,0 +1,44 @@
+name: ARM probe (temporary)
+on:
+  pull_request:
+    branches: [dev]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - run: |
+          mkdir p && cd p && npm init -y >/dev/null && npm i playwright@1.64.0 >/dev/null
+          time npx playwright install --only-shell chromium
+          cat > t.mjs <<'J'
+          import { chromium } from "playwright";
+          const b = await chromium.launch(); const p = await b.newPage();
+          await p.setContent("<h1>ok</h1>"); console.log(await p.textContent("h1"), b.version()); await b.close();
+          J
+          node t.mjs || { time npx playwright install-deps chromium-headless-shell; node t.mjs; }
+  runtimes:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.2", python: "3.10", dotnet: "8.0", java: "11" }
+          - { php: "8.5", python: "3.15", dotnet: "11.0", java: "27" }
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "${{ matrix.php }}", tools: composer }
+      - uses: actions/setup-python@v7
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/setup-dotnet@v6
+        with:
+          { dotnet-version: 11.0.x, dotnet-runtime: "${{ matrix.dotnet }}.x" }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: "${{ matrix.java }}" }
+      - run: php -v; php -m | tr '\n' ' '; composer --version; python3 --version; dotnet --list-runtimes; java -version; docker --version
+      - run: |
+          for i in mariadb:11.8 wordpress:cli-php7.4 wordpress:cli-php8.5; do docker pull -q $i & done; wait
+          docker run --rm --entrypoint php wordpress:cli-php7.4 -d zend_extension=opcache -d opcache.enable_cli=1 -r 'echo PHP_VERSION, php_uname("m"), opcache_get_status()["opcache_enabled"];'
+          docker run --rm --entrypoint php wordpress:cli-php8.5 -d opcache.enable_cli=1 -r 'echo PHP_VERSION, php_uname("m"), opcache_get_status()["opcache_enabled"];'
