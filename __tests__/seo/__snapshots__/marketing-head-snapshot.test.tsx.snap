@@ -370,6 +370,14 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
+                "text": "Yes. MyHeritage Photo Repair fixes scratches, tears, holes, stains and other damage, free for several photos, and more with a subscription (MyHeritage help center, checked 2026-12-28). Magic Memory does not repair scratches or tears: it sharpens faces.",
+              },
+              "name": "Does MyHeritage repair scratched or torn photos?",
+            },
+            {
+              "@type": "Question",
+              "acceptedAnswer": {
+                "@type": "Answer",
                 "text": "No. Magic Memory is a standalone photo restoration tool. It does not include genealogy, DNA testing, or family tree features. This makes it significantly cheaper for users who only want photo restoration. Many genealogists use Magic Memory to restore ancestor photos and then attach those restored images to family trees in Ancestry, MyHeritage, or FamilySearch — you are not locked into one tool.",
               },
               "name": "Does Magic Memory offer genealogy features?",
@@ -392,7 +400,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "51cd6bb0f2f454c7a05b83479b61231c00f72b146e1e81deff17e471df23b224",
+        "sha256": "1d4161e8be64760295d1b87cd1ab78e41e50be747fa47c520d0025b2603cceb1",
       },
       {
         "data": {
