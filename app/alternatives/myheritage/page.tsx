@@ -58,6 +58,11 @@ const faqs: FAQItem[] = [
       "Magic Memory is a standalone alternative with no subscription — one-time credit packs from €9.99 (20 credits, never expire) up to €29.99 (120 credits, €0.25/photo). Unlimited use on MyHeritage needs a recurring subscription. 100 photos on Magic Memory cost €25 in credits if you use the largest pack, with nothing to cancel afterwards.",
   },
   {
+    question: "Does MyHeritage repair scratched or torn photos?",
+    answer:
+      "Yes. MyHeritage Photo Repair fixes scratches, tears, holes, stains and other damage, free for several photos, and more with a subscription (MyHeritage help center, checked 2026-12-28). Magic Memory does not repair scratches or tears: it sharpens faces.",
+  },
+  {
     question: "Does Magic Memory offer genealogy features?",
     answer:
       "No. Magic Memory is a standalone photo restoration tool. It does not include genealogy, DNA testing, or family tree features. This makes it significantly cheaper for users who only want photo restoration. Many genealogists use Magic Memory to restore ancestor photos and then attach those restored images to family trees in Ancestry, MyHeritage, or FamilySearch — you are not locked into one tool.",
@@ -110,20 +115,52 @@ export default function MyHeritageAlternativePage() {
               </h1>
 
               <p className="text-lg leading-[1.6] text-paper/70 mb-4">
-                Unlimited use of MyHeritage Photo Enhancer comes with the
-                MyHeritage Photo subscription or the Omni plan, and the Complete
-                genealogy plan also includes it. All of them renew until you
-                cancel. If you only have a few old photos to fix, Magic Memory
-                restores faces with one-time credit packs: €9.99 for 20 photos,
-                and the credits never expire.
+                To restore old photos, MyHeritage has Photo Enhancer to sharpen
+                blurry faces and Photo Repair to fix scratches, tears, holes and
+                stains. A free account gets a limited number of photos, and
+                unlimited use needs a subscription. If you only need sharper
+                faces in a few old photos, Magic Memory does that with one-time
+                credit packs: €9.99 for 20 photos, and the credits never expire.
               </p>
               <p className="text-sm text-paper/70 mb-10">
                 <em>
-                  As of 2026-11-16. MyHeritage: its help center articles on the
-                  Photo subscription and the Complete plan; prices are on
-                  MyHeritage&apos;s plans page. Magic Memory: our own price
-                  list.
+                  As of 2026-12-28. MyHeritage: its help center articles on
+                  Photo Repair, the Photo subscription and the Complete plan;
+                  prices are on MyHeritage&apos;s plans page. Magic Memory: our
+                  own price list.
                 </em>
+              </p>
+
+              <h2 className="font-serif mb-6 text-3xl leading-[1.05] tracking-[-0.01em] text-paper md:text-4xl">
+                How to Restore or Repair a Photo on MyHeritage
+              </h2>
+              <ol className="mb-4 list-decimal space-y-2 pl-5 text-paper/70">
+                <li>
+                  Open the Photos tab and click the photo you want to fix.
+                </li>
+                <li>
+                  If MyHeritage detects damage, a Repair button appears above
+                  the photo. If not, choose Repair from the three-dot menu.
+                </li>
+                <li>
+                  Compare before and after with the slider. You can switch the
+                  repair model in the photo settings.
+                </li>
+                <li>Download the repaired photo.</li>
+              </ol>
+              <p className="mb-10 text-sm text-paper/60">
+                Steps from{" "}
+                <a
+                  href="https://www.myheritage.com/help-center/en/article/how-do-i-use-photo-repair"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  className="underline underline-offset-4 hover:text-ember"
+                >
+                  MyHeritage&apos;s help center
+                </a>
+                , checked 2026-12-28. For scratches and tears, use Photo Repair
+                or manual editing: Magic Memory sharpens faces and does not
+                repair physical damage.
               </p>
 
               <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6 mb-10">
