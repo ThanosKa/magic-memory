@@ -108,7 +108,7 @@ export default function RestoreDamagedPhotosPage() {
               },
               {
                 type: "Low-resolution scans",
-                outcome: "Yes: output is 2x the original size",
+                outcome: "Yes: output is 2x, up to 3072 pixels",
               },
               {
                 type: "Faded, soft faces",

@@ -391,9 +391,9 @@ export default function GlossaryPhotoRestorationPage() {
                     What Magic Memory Does and Does Not Do
                   </ArticleHeading>
                   <p className="text-paper/70 mb-4">
-                    Magic Memory runs GFPGAN v1.4 and returns your photo at
-                    twice the resolution with restored faces. Be clear about its
-                    limits before you buy:
+                    Magic Memory runs GFPGAN v1.4 and returns your photo at 2x
+                    (up to 3072 pixels on the longer side) with restored faces.
+                    Be clear about its limits before you buy:
                   </p>
                   <ul className="space-y-3 text-paper/70">
                     <li className="flex gap-3">

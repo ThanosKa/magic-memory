@@ -67,7 +67,7 @@ const faqs: FAQItem[] = [
   {
     question: "How do I get the best results from old photo restoration?",
     answer:
-      "For best results: scan at 600 DPI or higher using a flatbed scanner, ensure faces are clearly visible and not cropped out, upload as JPEG or PNG at the highest resolution available, and avoid heavily compressed files. The AI works best on portrait-oriented photos where faces are the primary subject.",
+      "For best results: scan at 600 DPI or higher using a flatbed scanner, ensure faces are clearly visible and not cropped out, upload as JPEG or PNG at the highest resolution available, and avoid heavily compressed files. Photos longer than 1536 pixels are shrunk to that size before restoring. The AI works best on portrait-oriented photos where faces are the primary subject.",
   },
   {
     question: "What file formats are supported for old photo restoration?",
@@ -94,7 +94,7 @@ const howToJsonLd = {
     {
       "@type": "HowToStep",
       name: "Compare and Download",
-      text: "Compare before and after with the slider, then download the restored photo at twice the original width and height.",
+      text: "Compare before and after with the slider, then download the restored photo at 2x, up to 3072 pixels on the longer side.",
     },
   ],
 };
@@ -162,8 +162,8 @@ export default function RestoreOldPhotosPage() {
             </li>
             <li className="flex gap-3">
               <span className="text-ember font-bold">→</span> Fixes: low
-              resolution, since the whole photo comes back at twice the width
-              and height
+              resolution, since the whole photo comes back at 2x (up to 3072
+              pixels on the longer side)
             </li>
             <li className="flex gap-3">
               <span className="text-ember font-bold">→</span> Does not fix:

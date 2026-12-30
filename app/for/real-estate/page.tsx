@@ -166,8 +166,8 @@ export default function ForRealEstatePage() {
                     <li className="flex gap-3">
                       <span className="text-ember font-bold">3.</span>{" "}
                       <strong className="text-paper">Download and use</strong> —
-                      Get the enhanced version in full resolution. Use it on
-                      listings, business cards, and marketing materials.
+                      Get the enhanced version. Use it on listings, business
+                      cards, and marketing materials.
                     </li>
                   </ul>
                 </div>

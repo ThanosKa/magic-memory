@@ -119,7 +119,7 @@ export function HowToRestoreOldPhotosContent() {
         </li>
         <li>
           <strong>Review and download.</strong> Compare the before and after
-          using the slider. Download your restored photo in full resolution.
+          using the slider. Download your restored photo.
         </li>
       </ol>
 
@@ -131,8 +131,9 @@ export function HowToRestoreOldPhotosContent() {
           not heavily obscured) produce the best results.
         </li>
         <li>
-          <strong>Higher resolution input = better output.</strong> A 4000-pixel
-          source photo will produce better results than an 800-pixel scan.
+          <strong>Higher resolution helps, up to a point.</strong> A 1500-pixel
+          scan gives the model more to work with than an 800-pixel one. Photos
+          longer than 1536 pixels are shrunk to that size before restoring.
         </li>
         <li>
           <strong>Clean the scan.</strong> Remove dust from the photo surface

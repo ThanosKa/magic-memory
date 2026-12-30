@@ -50,7 +50,7 @@ const faqs: FAQItem[] = [
   {
     question: "Can AI make black and white photos higher resolution?",
     answer:
-      "GFPGAN enhances the apparent sharpness and detail of faces in black and white photos, which can feel like a resolution increase even when the pixel count stays the same. The AI reconstructs fine facial detail — pores, eyelashes, hair strands — that were lost to film grain or poor scanning.",
+      "Yes. Magic Memory returns the photo at 2x, up to 3072 pixels on the longer side, and GFPGAN sharpens the faces. The AI reconstructs fine facial detail — pores, eyelashes, hair strands — that were lost to film grain or poor scanning.",
   },
   {
     question: "What is the best resolution to upload a black and white photo?",
