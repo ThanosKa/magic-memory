@@ -70,7 +70,7 @@ const howToJsonLd = {
     {
       "@type": "HowToStep",
       name: "Download Your Result",
-      text: "Download your restored photo in full resolution.",
+      text: "Download your restored photo.",
     },
   ],
 };

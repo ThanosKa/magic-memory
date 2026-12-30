@@ -20,8 +20,7 @@ const steps = [
     icon: Download,
     step: "3",
     title: "Download Your Result",
-    description:
-      "Download your restored photo in full resolution, ready to share or print.",
+    description: "Download your restored photo, ready to share or print.",
   },
 ];
 

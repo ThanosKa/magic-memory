@@ -2,6 +2,11 @@
 
 <h1>✨ Magic Memory ✨</h1>
 
+<p><strong>AI face restoration for old, blurry photos, built on GFPGAN v1.4.</strong><br />
+Upload a photo, compare before and after, download the result upscaled 2x.</p>
+
+<p><a href="https://magic-memory.dev"><strong>Use the hosted app at magic-memory.dev</strong></a> · <a href="#getting-started">Self-host it</a></p>
+
 [![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -17,8 +22,6 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/ThanosKa/magic-memory?style=for-the-badge&logo=github)](https://github.com/ThanosKa/magic-memory/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
-
-<p>AI-powered photo restoration SaaS that revives old, blurry, or damaged photos with GFPGAN, safe-by-default uploads, no persistent image storage, and a transparent credit system.</p>
 
 [Report Bug](https://github.com/ThanosKa/magic-memory/issues/new?template=bug_report.md) · [Request Feature](https://github.com/ThanosKa/magic-memory/issues/new?template=feature_request.md) · [Discussions](https://github.com/ThanosKa/magic-memory/discussions)
 
@@ -36,6 +39,7 @@
 
 ## Table of Contents
 
+- [What It Fixes, and What It Does Not](#what-it-fixes-and-what-it-does-not)
 - [About](#about)
 - [Features](#features)
   - [SEO and Performance](#seo-and-performance)
@@ -70,9 +74,23 @@
 
 ---
 
+## What It Fixes, and What It Does Not
+
+The whole restoration is one [GFPGAN](https://github.com/TencentARC/GFPGAN) v1.4 run on Replicate at 2x scale.
+
+| Good for                                 | Not built for                        |
+| ---------------------------------------- | ------------------------------------ |
+| Blurry or soft faces in old photos       | Repairing tears, holes, or scratches |
+| Portraits and family photos              | Adding color to black and white      |
+| A 2x larger copy of a JPEG, PNG, or WebP | Video, or batches of photos          |
+
+The browser shrinks photos longer than 1536 px before upload, so results are at most 3072 px on the longer side. Photos are processed in memory and are not stored by the app. A run usually finishes in under a minute. Background on the model is in the [GFPGAN guide](https://magic-memory.dev/blog/gfpgan-explained).
+
+---
+
 ## About
 
-Magic Memory lets anyone restore old, blurry, or damaged photos in seconds. Upload a photo, pay with credits, and download a sharper, cleaner result processed with GFPGAN on Replicate. Auth is handled by Clerk, payments by Stripe, data by Supabase, and safety by Upstash Redis rate limits.
+Magic Memory lets anyone restore the faces in old or blurry photos. Upload a photo, pay with credits, and download a sharper result processed with GFPGAN on Replicate. Auth is handled by Clerk, payments by Stripe, data by Supabase, and safety by Upstash Redis rate limits.
 
 ## Features
 
@@ -99,6 +117,7 @@ Magic Memory lets anyone restore old, blurry, or damaged photos in seconds. Uplo
 
 ## Demo
 
+- Hosted app: [magic-memory.dev](https://magic-memory.dev).
 - Run locally with `pnpm dev` at `http://localhost:3000`.
 - Deploy to Cloudflare Workers with the steps under [Deployment](#deployment).
 

@@ -1485,7 +1485,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Magic Memory accepts photos up to 10MB in file size. There is no fixed pixel dimension limit. GFPGAN processes the photo at its input resolution and outputs an enhanced version. For very high-resolution inputs (above 4000x4000), the facial enhancement is applied to detected face regions and composited back.",
+                "text": "Magic Memory accepts JPEG, PNG, and WebP photos. Before restoring, your browser shrinks any photo longer than 1536 pixels on its longer side to that size, and GFPGAN returns it at 2x, so the result is at most 3072 pixels on the longer side.",
               },
               "name": "What maximum resolution does Magic Memory support?",
             },
@@ -1507,7 +1507,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "4f80878a3d10f20eb1fb790c9f70c7189e8970a8131edf09992faad986d673eb",
+        "sha256": "f115daabfadebd454a3ab827abc7b016a0fbe6d5e9ddf567485657040a29549f",
       },
       {
         "data": {
@@ -2807,7 +2807,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "GFPGAN enhances the apparent sharpness and detail of faces in black and white photos, which can feel like a resolution increase even when the pixel count stays the same. The AI reconstructs fine facial detail — pores, eyelashes, hair strands — that were lost to film grain or poor scanning.",
+                "text": "Yes. Magic Memory returns the photo at 2x, up to 3072 pixels on the longer side, and GFPGAN sharpens the faces. The AI reconstructs fine facial detail — pores, eyelashes, hair strands — that were lost to film grain or poor scanning.",
               },
               "name": "Can AI make black and white photos higher resolution?",
             },
@@ -2837,7 +2837,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "3992a611dd14eb9a5814a635af39a7d25ccdb211d9c656bd515b10f5d7850854",
+        "sha256": "200a3e1ccbf5f779b6a1b065cbfe4e626a183b4d3abf6236de3e6dacb112b5df",
       },
       {
         "data": {
@@ -3347,7 +3347,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "For best results: scan at 600 DPI or higher using a flatbed scanner, ensure faces are clearly visible and not cropped out, upload as JPEG or PNG at the highest resolution available, and avoid heavily compressed files. The AI works best on portrait-oriented photos where faces are the primary subject.",
+                "text": "For best results: scan at 600 DPI or higher using a flatbed scanner, ensure faces are clearly visible and not cropped out, upload as JPEG or PNG at the highest resolution available, and avoid heavily compressed files. Photos longer than 1536 pixels are shrunk to that size before restoring. The AI works best on portrait-oriented photos where faces are the primary subject.",
               },
               "name": "How do I get the best results from old photo restoration?",
             },
@@ -3361,7 +3361,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "c9d9a3242fef80f5e354f2d638906fb9db5d18ac5d2f8edfa3227e4b7f4e8b0b",
+        "sha256": "71922fbadfa43993a93d23f46069e3250d890111ba19ebed90607b9dc8f4ab5c",
       },
       {
         "data": {
@@ -3424,11 +3424,11 @@ exports[`marketing page head snapshot > records metadata and structured data for
             {
               "@type": "HowToStep",
               "name": "Compare and Download",
-              "text": "Compare before and after with the slider, then download the restored photo at twice the original width and height.",
+              "text": "Compare before and after with the slider, then download the restored photo at 2x, up to 3072 pixels on the longer side.",
             },
           ],
         },
-        "sha256": "f49769ce116b67cafa59737933c81625c69b7486678cdb9a817e49ac7a5ca3f2",
+        "sha256": "2b960b6e75e3ec8ac22111784a391a10d2222f1743d4171e122504ce9e111327",
       },
     ],
     "metadata": {
@@ -3753,7 +3753,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
               "@type": "Question",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Restored photos from Magic Memory can be reprinted at standard photo sizes (4x6, 5x7, 8x10). For very large prints (16x20 and above), the source photo resolution matters — start with the highest resolution scan available. We recommend scanning at 600 DPI or higher for photos you plan to reprint.",
+                "text": "Restored photos are at most 3072 pixels on the longer side, which is enough for 4x6, 5x7, and 8x10 prints at about 300 DPI. A 16x20 print would be under 160 DPI and look softer. Scan small prints at 600 DPI or higher so the model gets enough detail.",
               },
               "name": "Is restored wedding photo quality good enough to reprint?",
             },
@@ -3767,7 +3767,7 @@ exports[`marketing page head snapshot > records metadata and structured data for
             },
           ],
         },
-        "sha256": "6ec0137fe7e2380fa3e4e59cbb53033ce30433fb64b0d7f4af6b41ab962e61f3",
+        "sha256": "59b0f5fc9f10ebe96ae51ab7e6dc86c4e468556b09e9ada3b3bf018a8e32ff68",
       },
       {
         "data": {

@@ -61,7 +61,7 @@ const faqs: FAQItem[] = [
   {
     question: "Is restored wedding photo quality good enough to reprint?",
     answer:
-      "Restored photos from Magic Memory can be reprinted at standard photo sizes (4x6, 5x7, 8x10). For very large prints (16x20 and above), the source photo resolution matters — start with the highest resolution scan available. We recommend scanning at 600 DPI or higher for photos you plan to reprint.",
+      "Restored photos are at most 3072 pixels on the longer side, which is enough for 4x6, 5x7, and 8x10 prints at about 300 DPI. A 16x20 print would be under 160 DPI and look softer. Scan small prints at 600 DPI or higher so the model gets enough detail.",
   },
   {
     question: "Can I restore a group wedding photo with many people?",

@@ -57,7 +57,7 @@ const faqs: FAQItem[] = [
   {
     question: "What maximum resolution does Magic Memory support?",
     answer:
-      "Magic Memory accepts photos up to 10MB in file size. There is no fixed pixel dimension limit. GFPGAN processes the photo at its input resolution and outputs an enhanced version. For very high-resolution inputs (above 4000x4000), the facial enhancement is applied to detected face regions and composited back.",
+      "Magic Memory accepts JPEG, PNG, and WebP photos. Before restoring, your browser shrinks any photo longer than 1536 pixels on its longer side to that size, and GFPGAN returns it at 2x, so the result is at most 3072 pixels on the longer side.",
   },
   {
     question: "Can I enhance a photo I already have on my phone?",

@@ -183,8 +183,9 @@ export function BestAIPhotoRestorationContent() {
           GFPGAN
         </Link>{" "}
         v1.4 (Generative Facial Prior GAN), a model published at CVPR 2021 by
-        researchers at Tencent ARC, and returns the photo at twice its original
-        resolution. It is one of the strongest openly available models for{" "}
+        researchers at Tencent ARC, and returns the photo at 2x, up to 3072
+        pixels on the longer side. It is one of the strongest openly available
+        models for{" "}
         <Link
           href="/glossary/face-restoration"
           className="text-primary hover:underline"
