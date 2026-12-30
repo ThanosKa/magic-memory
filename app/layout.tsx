@@ -3,22 +3,12 @@ import type { Metadata, Viewport } from "next";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { CloudflareWebAnalytics } from "@/components/cloudflare-web-analytics";
+import { ConditionalClerkProvider } from "@/components/providers/clerk-provider";
 import { LoadingSpinner } from "@/components/ui/loading-states";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { ThemeColorScript } from "@/components/theme/theme-color-script";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemedToaster } from "@/components/theme/themed-toaster";
-
-const ConditionalClerkProvider = dynamic(
-  () =>
-    import("@/components/providers/clerk-provider").then(
-      (m) => m.ConditionalClerkProvider,
-    ),
-  {
-    ssr: true,
-    loading: () => <LoadingSpinner className="mx-auto my-6" />,
-  },
-);
 
 const WebVitalsTracker = dynamic(
   () =>
