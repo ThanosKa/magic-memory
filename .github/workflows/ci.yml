@@ -3,6 +3,7 @@ name: CI
 # PR into dev: the fast job (lint, format check, typecheck).
 # PR into main: the full job (`pnpm check` steps, the Next.js build and the vinext build).
 # Nothing runs on a push; deploy.yml handles main. `[skip ci]` in the head commit skips a run.
+# No pnpm cache: a new PR starts without one, so every run paid to save it and none got it back.
 on:
   pull_request:
     branches: ["main", "dev"]
@@ -15,40 +16,35 @@ jobs:
   fast:
     name: Lint, Format and Typecheck
     if: ${{ github.base_ref == 'dev' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
     env:
       NEXT_TELEMETRY_DISABLED: "1"
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: "pnpm"
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm run lint
+      - name: Lint, format and types, at the same time
+        run: pnpm run --no-bail "/^(lint|format:check|typecheck)$/"
 
-      - name: Format Check
-        run: pnpm run format:check
-
-      - name: Type Check
-        run: pnpm run typecheck
-
+  # The full check is two jobs on two machines at the same time (free for a public repository).
   full:
-    name: Check and Build
+    name: Lint, format, types and tests
     if: ${{ github.base_ref == 'main' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -63,35 +59,64 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: "pnpm"
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm run lint
+      - name: Lint, format, types and tests, at the same time
+        run: pnpm run --no-bail "/^(lint|format:check|typecheck|test)$/"
 
-      - name: Format Check
-        run: pnpm run format:check
+  build:
+    name: Next build and Worker build
+    if: ${{ github.base_ref == 'main' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholders so the build can inline NEXT_PUBLIC_* values. Not real credentials.
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "dummy-key"
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS5jb20k"
+      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+      NEXT_PUBLIC_STRIPE_PRICE_STARTER: "price_dummy_starter"
+      NEXT_PUBLIC_STRIPE_PRICE_GROWTH: "price_dummy_growth"
+      NEXT_PUBLIC_STRIPE_PRICE_PREMIUM: "price_dummy_premium"
 
-      - name: Type Check
-        run: pnpm run typecheck
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - name: Run Tests
-        run: pnpm run test
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
 
-      - name: Build
-        run: pnpm run build
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Production runs the vinext build on Cloudflare Workers (Node 26 from .nvmrc).
+      # This is the build that `cf deploy` ships.
+      # CHECK_BUILD skips the type check inside next build: the job above runs it.
+      - name: Next build and Worker build (vinext), at the same time
+        run: pnpm run --no-bail "/^(build|build:vinext)$/"
         env:
+          CHECK_BUILD: "true"
+          # Keep the Cloudflare Vite plugin off the account: no remote bindings in CI.
+          CLOUDFLARE_VITE_FORCE_LOCAL: "true"
           # Placeholders so `next build` can evaluate modules that read env
           # vars at import time. Not real credentials.
           SKIP_ENV_VALIDATION: "true"
@@ -108,11 +133,3 @@ jobs:
           UPSTASH_REDIS_REST_URL: https://ci-placeholder.upstash.io
           UPSTASH_REDIS_REST_TOKEN: ci-placeholder-token
           RESEND_API_KEY: re_ci_placeholder
-
-      # Production runs the vinext build on Cloudflare Workers (Node 26 from .nvmrc).
-      # This is the build that `cf deploy` ships.
-      - name: Build for Workers
-        run: pnpm run build:vinext
-        env:
-          # Keep the Cloudflare Vite plugin off the account: no remote bindings in CI.
-          CLOUDFLARE_VITE_FORCE_LOCAL: "true"
